@@ -25,7 +25,6 @@ import {
     Summary,
     SummaryRow,
 } from '@/components/CartContents/CartContents.styles';
-import { CartContentsProps } from '@/components/CartContents/CartContents.types';
 import { EmptyState } from '@/components/EmptyState.component';
 import { DISCOVER_ROUTE } from '@/constant';
 import {
@@ -37,10 +36,7 @@ import {
 import { RootState } from '@/state/store';
 import { formatPrice } from '@/utils/format';
 
-export const CartContents = ({
-    onPlaceOrder,
-    isPlacing = false,
-}: CartContentsProps) => {
+export const CartContents = () => {
     const dispatch = useDispatch();
     const cartItems = useSelector(CartItems);
     const cartTotal = useSelector(subTotal);
@@ -144,9 +140,7 @@ export const CartContents = ({
                 variant="contained"
                 color="secondary"
                 size="large"
-                loading={isPlacing}
                 disabled={stockMismatch}
-                onClick={onPlaceOrder}
             >
                 Place Order
             </Button>

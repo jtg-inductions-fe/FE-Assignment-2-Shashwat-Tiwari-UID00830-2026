@@ -4,4 +4,4 @@
 
 import { CartContents } from '@/components/CartContents/CartContents.component';
 
-export const Cart = () => <CartContents onPlaceOrder={() => undefined} />;
+export const Cart = () => <CartContents />;
