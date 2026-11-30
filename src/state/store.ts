@@ -2,6 +2,7 @@
  * This file contains the redux store configuration
  */
 import authReducer from '@/state/slices/authSlice';
+import cartReducer from '@/state/slices/cartSlice';
 import menuReducer from '@/state/slices/menuSlice';
 import restaurantReducer from '@/state/slices/restaurantSlice';
 
@@ -16,6 +17,7 @@ export const store = configureStore({
         auth: authReducer,
         restaurants: restaurantReducer,
         menu: menuReducer,
+        cart: cartReducer,
     },
 });
 

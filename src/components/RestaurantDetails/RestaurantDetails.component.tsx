@@ -40,9 +40,15 @@ export const RestaurantDetails = ({
     isCustomer,
     isOwner,
     onAddToCart,
+    message,
+    setMessage,
+    confirmSwitch,
+    pendingItem,
+    setPendingItem,
+    warning,
+    setWarning,
 }: RestaurantDetailsProps) => {
     const dispatch = useDispatch();
-    const [message, setMessage] = useState('');
     const [itemFormOpen, setItemFormOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<MenuItem | null>(null);
@@ -71,10 +77,6 @@ export const RestaurantDetails = ({
         dispatch(deleteMenuItem(deleteTarget.id));
         setDeleteTarget(null);
         setMessage('Menu Item Deleted');
-    };
-    const handleAddToCart = (item: MenuItem) => {
-        onAddToCart(item);
-        setMessage(`${item.name} added to cart`);
     };
     return (
         <PageRoot>
@@ -138,7 +140,7 @@ export const RestaurantDetails = ({
                                     key={item.id}
                                     item={item}
                                     onAddToCart={
-                                        isCustomer ? handleAddToCart : undefined
+                                        isCustomer ? onAddToCart : undefined
                                     }
                                     onEdit={isOwner ? openEditItem : undefined}
                                     onDelete={
@@ -182,6 +184,26 @@ export const RestaurantDetails = ({
             >
                 <Alert severity="success" variant="filled">
                     {message}
+                </Alert>
+            </Snackbar>
+            {isCustomer && (
+                <ConfirmDialog
+                    open={pendingItem !== null}
+                    title="Start a new Cart"
+                    message={
+                        'Your cart has Items from another restaurant. Adding this item will clear it.'
+                    }
+                    onConfirm={confirmSwitch}
+                    onCancel={() => setPendingItem(null)}
+                />
+            )}
+            <Snackbar
+                open={warning !== ''}
+                autoHideDuration={3000}
+                onClose={() => setWarning('')}
+            >
+                <Alert severity="warning" variant="filled">
+                    {warning}
                 </Alert>
             </Snackbar>
         </PageRoot>
