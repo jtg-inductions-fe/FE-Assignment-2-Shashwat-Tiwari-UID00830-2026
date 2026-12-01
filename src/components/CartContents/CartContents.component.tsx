@@ -58,15 +58,17 @@ export const CartContents = () => {
     const dispatch = useDispatch();
     const user = useSelector((state: RootState) => state.auth.user);
     const [error, setError] = useState('');
+    const [isPlacing, setIsPlacing] = useState(false);
     const cartItems = useSelector(CartItems);
     const cartTotal = useSelector(subTotal);
     const restaurant = useSelector((state: RootState) =>
         state.restaurants.items.find((r) => r.id === state.cart.restaurantId),
     );
-    const handlePlaceOrder = () => {
+    const handlePlaceOrder = async () => {
+        setIsPlacing(true);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
         setError('');
-        if (!user || user.role !== 'Customer') {
-            setError('Only customers can place Orders');
+        if (!user) {
             return;
         }
         if (!restaurant) {
@@ -98,7 +100,7 @@ export const CartContents = () => {
                 quantity: quantity,
             })),
             total: cartTotal,
-            createdAt: new Date().toISOString(),
+            createdAt: new Date().toString(),
             status: 'Pending',
         };
         dispatch(addOrder(order));
@@ -115,6 +117,7 @@ export const CartContents = () => {
             replace: true,
             state: { placeOrderId: order.id },
         });
+        setIsPlacing(false);
     };
     if (cartItems.length === 0) {
         return (
