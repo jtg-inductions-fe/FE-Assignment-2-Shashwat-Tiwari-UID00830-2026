@@ -2,8 +2,10 @@
  * This file contains the cart contents: item rows,price summary and place order button
  */
 
+import { useState } from 'react';
+
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
@@ -37,23 +39,83 @@ import {
     SummaryRow,
 } from '@/components/CartContents/CartContents.styles';
 import { EmptyState } from '@/components/EmptyState.component';
-import { DISCOVER_ROUTE } from '@/constant';
+import { DISCOVER_ROUTE, ORDERS_ROUTE } from '@/constant';
 import {
     CartItems,
     changeQuantity,
     removeItem,
     subTotal,
 } from '@/state/slices/cartSlice';
+import { clearCart } from '@/state/slices/cartSlice';
+import { decreaseStock } from '@/state/slices/menuSlice';
+import { addOrder } from '@/state/slices/orderSlice';
 import { RootState } from '@/state/store';
+import { Order } from '@/state/types/orderSlice.types';
 import { formatPrice } from '@/utils/format';
 
 export const CartContents = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
+    const user = useSelector((state: RootState) => state.auth.user);
+    const [error, setError] = useState('');
     const cartItems = useSelector(CartItems);
     const cartTotal = useSelector(subTotal);
     const restaurant = useSelector((state: RootState) =>
         state.restaurants.items.find((r) => r.id === state.cart.restaurantId),
     );
+    const handlePlaceOrder = () => {
+        setError('');
+        if (!user || user.role !== 'Customer') {
+            setError('Only customers can place Orders');
+            return;
+        }
+        if (!restaurant) {
+            setError('This restaurant is no longer available');
+            return;
+        }
+        const unavailable = cartItems.find(
+            ({ item, quantity }) => quantity > item.stock,
+        );
+        if (unavailable) {
+            const { name, stock } = unavailable.item;
+            setError(
+                stock === 0
+                    ? `${name} is out of stock`
+                    : `Only ${stock} of ${name} left`,
+            );
+            return;
+        }
+        const order: Order = {
+            id: `O-${Date.now()}`,
+            customerId: user.id,
+            customerName: user.name,
+            restaurantId: restaurant.id,
+            restaurantName: restaurant.name,
+            items: cartItems.map(({ item, quantity }) => ({
+                itemId: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: quantity,
+            })),
+            total: cartTotal,
+            createdAt: new Date().toISOString(),
+            status: 'Pending',
+        };
+        dispatch(addOrder(order));
+        dispatch(
+            decreaseStock(
+                cartItems.map(({ item, quantity }) => ({
+                    itemId: item.id,
+                    quantity: quantity,
+                })),
+            ),
+        );
+        dispatch(clearCart());
+        void navigate(ORDERS_ROUTE, {
+            replace: true,
+            state: { placeOrderId: order.id },
+        });
+    };
     if (cartItems.length === 0) {
         return (
             <EmptyState>
