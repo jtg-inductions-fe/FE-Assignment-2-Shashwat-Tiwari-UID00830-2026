@@ -5,14 +5,13 @@
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material';
 
-import { BORDER_RADIUS } from '@/constant';
-
-export const CardBox = styled(Box)(() => ({
+export const CardBox = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    border: '1px solid black',
-    borderRadius: BORDER_RADIUS,
+    border: theme.borders.Border,
+    borderRadius: theme.customShape.borderRadius,
+    backgroundColor: theme.palette.primary.main,
 }));
 
 export const CardImage = styled('img')(() => ({
@@ -63,5 +62,5 @@ export const OwnerActions = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: theme.spacing(1, 2, 1, 3),
-    borderTop: `1px solid ${theme.palette.divider}`,
+    borderTop: theme.borders.Border,
 }));

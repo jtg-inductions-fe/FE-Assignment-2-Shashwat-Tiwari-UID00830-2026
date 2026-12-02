@@ -21,17 +21,16 @@ export const RestaurantDetailsContainer = () => {
     const isCustomer = user?.role === 'Customer';
     const isOwner = user?.role === 'Owner';
     const getCategories = () => {
-        const grouped = new Map<string, MenuItem[]>();
-
+        const grouped: Record<string, MenuItem[]> = {};
         menuItems
             .filter((item) => item.restaurantId === id)
             .forEach((item) => {
-                grouped.set(item.category, [
-                    ...(grouped.get(item.category) ?? []),
-                    item,
-                ]);
+                if (!grouped[item.category]) {
+                    grouped[item.category] = [];
+                }
+                grouped[item.category].push(item);
             });
-        return [...grouped.entries()];
+        return Object.entries(grouped);
     };
 
     const categories = getCategories();

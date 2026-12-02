@@ -7,10 +7,8 @@ import { styled } from '@mui/material';
 export const PageRoot = styled('div')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(5),
-    padding: theme.spacing(3, 2),
+    gap: theme.spacing(3),
     [theme.breakpoints.up('md')]: {
-        padding: theme.spacing(5, 8),
         gap: theme.spacing(6),
     },
 }));
@@ -19,39 +17,50 @@ export const Banner = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
+    minHeight: 400,
+    border: theme.borders.Border,
+    backgroundColor: theme.palette.secondary.dark,
+    margin: theme.spacing(4, 5),
     borderRadius: theme.customShape.borderRadius,
-    boxShadow: theme.shadows[2],
-
     [theme.breakpoints.up('md')]: {
+        margin: theme.spacing(10, 20),
+        alignItems: 'center',
         flexDirection: 'row',
     },
 }));
 
 export const BannerImage = styled('img')(({ theme }) => ({
-    flex: '0.3',
-    display: 'block',
-    width: '100%',
     height: 180,
     objectFit: 'cover',
     [theme.breakpoints.up('md')]: {
+        flex: '0.4',
         height: 280,
+        borderRadius: theme.customShape.borderRadius,
+        margin: theme.spacing(10),
     },
 }));
 
 export const BannerInfo = styled(Box)(({ theme }) => ({
-    flex: '0.7',
     display: 'flex',
     flexDirection: 'column',
-    justifyContent: 'space-evenly',
+    gap: theme.spacing(2),
     padding: theme.spacing(3),
-    backgroundColor: theme.palette.secondary.main,
-    color: theme.palette.primary.contrastText,
+    color: theme.palette.secondary.contrastText,
+    [theme.breakpoints.up('md')]: {
+        flex: '0.6',
+        height: 280,
+        justifyContent: 'space-between',
+    },
 }));
 
 export const Section = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(4),
+    margin: theme.spacing(4, 5),
+    [theme.breakpoints.up('md')]: {
+        margin: theme.spacing(2, 20),
+    },
 }));
 
 export const CategoryTitle = styled(Typography)(({ theme }) => ({
@@ -68,6 +77,9 @@ export const ItemGrid = styled(Box)(({ theme }) => ({
     [theme.breakpoints.up('md')]: {
         gridTemplateColumns: 'repeat(3,1fr)',
     },
+    [theme.breakpoints.up('lg')]: {
+        gridTemplateColumns: 'repeat(4,1fr)',
+    },
 }));
 
 export const MenuHeader = styled(Box)(({ theme }) => ({
@@ -76,6 +88,19 @@ export const MenuHeader = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: theme.spacing(3),
+    margin: theme.spacing(4, 5),
+    [theme.breakpoints.up('md')]: {
+        margin: theme.spacing(2, 20),
+    },
+}));
+
+export const Details = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(2),
+    [theme.breakpoints.up('md')]: {
+        marginLeft: theme.spacing(1),
+    },
 }));
 
 export const BannerActions = styled(Box)(({ theme }) => ({

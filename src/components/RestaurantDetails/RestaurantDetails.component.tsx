@@ -11,14 +11,17 @@ import AddIcon from '@mui/icons-material/Add';
 import StarIcon from '@mui/icons-material/Star';
 import { Alert, Button, Snackbar, Typography } from '@mui/material';
 
+import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
 import { EmptyState } from '@/components/EmptyState.component';
 import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
+import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
 import {
     Banner,
     BannerActions,
     BannerImage,
     BannerInfo,
     CategoryTitle,
+    Details,
     ItemGrid,
     MenuHeader,
     PageRoot,
@@ -30,9 +33,6 @@ import { StoreHourDialog } from '@/components/StoreHoursDialog/StoreHourDialog.c
 import { deleteMenuItem } from '@/state/slices/menuSlice';
 import { MenuItem } from '@/state/types/menuSlice.types';
 import { getOpenStatus } from '@/utils/hours';
-
-import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog.component';
-import { MenuItemFormDialog } from '../MenuItemFormDialog/MenuItemFormDialog.component';
 
 export const RestaurantDetails = ({
     restaurant,
@@ -82,16 +82,22 @@ export const RestaurantDetails = ({
                 <BannerImage src={restaurant.image} alt={restaurant.name} />
                 <BannerInfo>
                     <Typography variant="h3">{restaurant.name}</Typography>
-                    <Typography>Cuisine: {restaurant.cuisine}</Typography>
-                    <Rating>
-                        <StarIcon />
-                        {restaurant.rating}
-                    </Rating>
-                    <Typography variant="body1">
-                        {restaurant.address}
-                    </Typography>
+                    <Details>
+                        <Typography variant="body1">
+                            Cuisine: {restaurant.cuisine}
+                        </Typography>
+                        <Rating>
+                            Rating:
+                            <StarIcon />
+                            {restaurant.rating}
+                        </Rating>
+                        <Typography variant="body1">
+                            Location:&nbsp;
+                            {restaurant.address}
+                        </Typography>
+                    </Details>
                     <BannerActions>
-                        <Typography variant="body2">{status.label}</Typography>
+                        <Typography variant="body1">{status.label}</Typography>
                         {isOwner && (
                             <Button
                                 variant="contained"
@@ -123,7 +129,9 @@ export const RestaurantDetails = ({
             ) : (
                 categories.map(([category, items]) => (
                     <Section key={category}>
-                        <CategoryTitle>{category}</CategoryTitle>
+                        <CategoryTitle variant="subtitle1">
+                            {category}
+                        </CategoryTitle>
                         <ItemGrid>
                             {items.map((item) => (
                                 <MenuItemCard
