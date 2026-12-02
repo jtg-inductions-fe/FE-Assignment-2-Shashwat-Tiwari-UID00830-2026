@@ -11,7 +11,7 @@ export const CardBox = styled(Box)(({ theme }) => ({
     overflow: 'hidden',
     border: theme.borders.Border,
     borderRadius: theme.customShape.borderRadius,
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: theme.palette.background.default,
 }));
 
 export const CardImage = styled('img')(() => ({
