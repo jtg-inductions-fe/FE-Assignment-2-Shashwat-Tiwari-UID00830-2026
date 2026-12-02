@@ -12,7 +12,9 @@ import { Button, IconButton, Typography } from '@mui/material';
 
 import {
     BackLink,
+    Cart,
     Heading,
+    ItemContainer,
     ItemName,
     Line,
     LineBottom,
@@ -20,7 +22,6 @@ import {
     Muted,
     Qty,
     QtyControl,
-    Root,
     StockWarning,
     Summary,
     SummaryRow,
@@ -61,12 +62,12 @@ export const CartContents = () => {
         ({ item, quantity }) => quantity > item.stock,
     );
     return (
-        <Root>
+        <Cart>
             <BackLink to={DISCOVER_ROUTE}> ⬅ Back to Ordering</BackLink>
             <Heading variant="body1">
                 Your Order from {restaurant?.name ?? 'the restaurant'}
             </Heading>
-            <div>
+            <ItemContainer>
                 {cartItems.map(({ item, quantity }) => (
                     <Line key={item.id}>
                         <LineTop>
@@ -129,7 +130,7 @@ export const CartContents = () => {
                         )}
                     </Line>
                 ))}
-            </div>
+            </ItemContainer>
             <Summary>
                 <SummaryRow>
                     <Typography>Total</Typography>
@@ -144,6 +145,6 @@ export const CartContents = () => {
             >
                 Place Order
             </Button>
-        </Root>
+        </Cart>
     );
 };
