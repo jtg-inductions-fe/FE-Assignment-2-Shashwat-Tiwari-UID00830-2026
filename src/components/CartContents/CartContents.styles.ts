@@ -7,15 +7,25 @@ import { Link } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const Root = styled(Box)(({ theme }) => ({
+export const Cart = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    width: '100%',
-    maxWidth: 640,
-    margin: '0 auto',
     padding: theme.spacing(4, 2),
+    width: '100%',
+    maxWidth: theme.typography.pxToRem(640),
+    margin: '0 auto',
+    maxHeight: theme.typography.pxToRem(600),
+    backgroundColor: theme.palette.background.default,
+    gap: theme.spacing(10),
 }));
-
+export const ItemContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(5),
+    overflowY: 'auto',
+    minHeight: theme.typography.pxToRem(650),
+    borderBottom: theme.borders.Border,
+}));
 export const Heading = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
     fontWeight: theme.typography.fontWeightMedium,
@@ -25,8 +35,9 @@ export const Line = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(2),
-    padding: theme.spacing(3, 0),
-    borderBottom: theme.borders.Border,
+    padding: theme.spacing(3),
+    border: theme.borders.Border,
+    borderRadius: theme.customShape.borderRadius,
 }));
 
 export const LineTop = styled(Box)(({ theme }) => ({
