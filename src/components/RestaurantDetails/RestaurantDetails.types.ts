@@ -11,4 +11,11 @@ export interface RestaurantDetailsProps {
     isCustomer: boolean;
     isOwner: boolean;
     onAddToCart: (item: MenuItem) => void;
+    setMessage: (message: string) => void;
+    message: string;
+    warning: string;
+    setWarning: (message: string) => void;
+    confirmSwitch: () => void;
+    pendingItem: MenuItem | null;
+    setPendingItem: (item: MenuItem | null) => void;
 }

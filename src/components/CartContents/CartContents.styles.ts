@@ -1,0 +1,144 @@
+/**
+ * This file contains the styled components for the cartcontents component
+ */
+
+import { Box, Typography } from '@mui/material';
+import { styled } from '@mui/material/styles';
+
+export const Cart = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    [theme.breakpoints.up('md')]: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+    },
+}));
+export const ItemContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(5),
+    overflowY: 'auto',
+    borderBottom: theme.borders.Border,
+    height: theme.typography.pxToRem(600),
+    [theme.breakpoints.up('md')]: {
+        borderBottom: 'none',
+        height: 'auto',
+        maxHeight: theme.typography.pxToRem(770),
+    },
+}));
+export const Heading = styled(Typography)(({ theme }) => ({
+    color: theme.palette.secondary.dark,
+    fontWeight: theme.typography.fontWeightBold,
+    borderBottom: theme.borders.Border,
+}));
+
+export const Line = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.spacing(2),
+    padding: theme.spacing(3),
+    border: theme.borders.Border,
+    borderRadius: theme.customShape.borderRadius,
+}));
+export const LineImage = styled('img')(({ theme }) => ({
+    width: theme.spacing(20),
+    height: theme.spacing(20),
+    borderRadius: theme.customShape.borderRadius,
+    [theme.breakpoints.up('md')]: {
+        width: theme.spacing(30),
+        height: theme.spacing(30),
+    },
+}));
+export const LineDetails = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    flex: 1,
+    gap: theme.spacing(2),
+    padding: theme.spacing(3),
+}));
+export const LineTop = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(2),
+}));
+
+export const ItemName = styled(Typography)(({ theme }) => ({
+    fontWeight: theme.typography.fontWeightMedium,
+}));
+
+export const Muted = styled(Typography)(({ theme }) => ({
+    color: theme.palette.text.secondary,
+}));
+
+export const LineBottom = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.spacing(2),
+}));
+
+export const QtyControl = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    border: theme.borders.Border,
+    borderRadius: theme.customShape.borderRadius,
+}));
+
+export const Qty = styled(Typography)(({ theme }) => ({
+    minWidth: theme.spacing(4),
+    textAlign: 'center',
+    fontWeight: theme.typography.fontWeightMedium,
+}));
+
+export const StockWarning = styled(Typography)(({ theme }) => ({
+    color: theme.palette.error.main,
+}));
+
+export const Summary = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(2),
+}));
+
+export const SummaryRow = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: theme.spacing(2),
+}));
+
+export const Title = styled(Typography)(({ theme }) => ({
+    color: theme.palette.primary.main,
+}));
+
+export const CartDetails = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    padding: theme.spacing(4, 2),
+    width: '100%',
+    maxWidth: theme.typography.pxToRem(900),
+    gap: theme.spacing(10),
+    backgroundColor: theme.palette.background.default,
+}));
+
+export const CartSummary = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(10),
+    padding: theme.spacing(6, 10),
+    width: '100%',
+    borderRadius: theme.customShape.borderRadius,
+    backgroundColor: theme.palette.background.default,
+    [theme.breakpoints.up('md')]: {
+        height: theme.spacing(45),
+        marginTop: theme.spacing(40),
+        maxWidth: theme.typography.pxToRem(500),
+    },
+    [theme.breakpoints.up('xl')]: {
+        border: theme.borders.Border,
+    },
+}));
+
+export const RestaurantName = styled('span')(({ theme }) => ({
+    color: theme.palette.primary.main,
+}));

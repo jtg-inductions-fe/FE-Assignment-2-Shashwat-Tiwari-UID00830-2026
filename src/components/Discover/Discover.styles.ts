@@ -14,7 +14,7 @@ export const PageRoot = styled('main')(({ theme }) => ({
 export const Searchbar = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(3),
+    gap: theme.spacing(4),
     [theme.breakpoints.up('md')]: {
         flexDirection: 'row',
         alignItems: 'center',

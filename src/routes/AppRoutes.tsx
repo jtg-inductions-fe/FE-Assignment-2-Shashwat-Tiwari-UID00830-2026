@@ -12,7 +12,7 @@ import {
     REGISTER_ROUTE,
 } from '@/constant/index';
 import { Layout } from '@/layouts/Layout';
-import { Cart } from '@/pages/Cart.page';
+import { Cart } from '@/pages/Cart/Cart.page';
 import { DiscoverPage } from '@/pages/Discover/Discover.page';
 import { LoginPage } from '@/pages/Login/Login.page';
 import { NotFoundPage } from '@/pages/NotFound/NotFound.page';
