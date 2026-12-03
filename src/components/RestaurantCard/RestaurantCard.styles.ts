@@ -10,9 +10,9 @@ export const CardBox = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    border: theme.borders.Border,
     borderRadius: theme.customShape.borderRadius,
     backgroundColor: theme.palette.background.default,
+    border: theme.borders.Border,
 }));
 
 export const CardLink = styled(Link)({
