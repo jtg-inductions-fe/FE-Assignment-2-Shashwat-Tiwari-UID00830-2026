@@ -8,20 +8,30 @@ import { Link } from 'react-router-dom';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { Button, IconButton, Typography } from '@mui/material';
+import {
+    Breadcrumbs,
+    Button,
+    IconButton,
+    Link as MuiLink,
+    Typography,
+} from '@mui/material';
 
 import {
-    BackLink,
     Cart,
+    CartDetails,
+    CartSummary,
     Heading,
     ItemContainer,
     ItemName,
     Line,
     LineBottom,
+    LineDetails,
+    LineImage,
     LineTop,
     Muted,
     Qty,
     QtyControl,
+    RestaurantName,
     StockWarning,
     Summary,
     SummaryRow,
@@ -63,88 +73,111 @@ export const CartContents = () => {
     );
     return (
         <Cart>
-            <BackLink to={DISCOVER_ROUTE}> ⬅ Back to Ordering</BackLink>
-            <Heading variant="body1">
-                Your Order from {restaurant?.name ?? 'the restaurant'}
-            </Heading>
-            <ItemContainer>
-                {cartItems.map(({ item, quantity }) => (
-                    <Line key={item.id}>
-                        <LineTop>
-                            <div>
-                                <ItemName>{item.name}</ItemName>
-                                <Muted variant="body1">
-                                    {formatPrice(item.price)} each
-                                </Muted>
-                            </div>
-                            <ItemName>
-                                {formatPrice(item.price * quantity)}
-                            </ItemName>
-                        </LineTop>
-                        <LineBottom>
-                            <QtyControl>
-                                <IconButton
-                                    size="small"
-                                    aria-label={`Decrease Quantity of ${item.name}`}
-                                    onClick={() =>
-                                        dispatch(
-                                            changeQuantity({
-                                                itemId: item.id,
-                                                change: -1,
-                                            }),
-                                        )
-                                    }
-                                >
-                                    <RemoveIcon fontSize="small" />
-                                </IconButton>
-                                <Qty>{quantity}</Qty>
-                                <IconButton
-                                    size="small"
-                                    aria-label={`Increase quantity of ${item.name}`}
-                                    disabled={quantity >= item.stock}
-                                    onClick={() =>
-                                        dispatch(
-                                            changeQuantity({
-                                                itemId: item.id,
-                                                change: 1,
-                                            }),
-                                        )
-                                    }
-                                >
-                                    <AddIcon fontSize="small" />
-                                </IconButton>
-                            </QtyControl>
-                            <IconButton
-                                aria-label={`Remove ${item.name}`}
-                                onClick={() => dispatch(removeItem(item.id))}
-                            >
-                                <DeleteOutlineIcon />
-                            </IconButton>
-                        </LineBottom>
-                        {quantity > item.stock && (
-                            <StockWarning variant="body1">
-                                {item.stock === 0
-                                    ? 'Out of stock. Remove this item to continue.'
-                                    : `Only ${item.stock} left. Reduce the quantity to continue.`}
-                            </StockWarning>
-                        )}
-                    </Line>
-                ))}
-            </ItemContainer>
-            <Summary>
-                <SummaryRow>
-                    <Typography>Total</Typography>
-                    <Typography>{formatPrice(cartTotal)}</Typography>
-                </SummaryRow>
-            </Summary>
-            <Button
-                variant="contained"
-                color="secondary"
-                size="large"
-                disabled={stockMismatch}
-            >
-                Place Order
-            </Button>
+            <CartDetails>
+                <Breadcrumbs aria-label="breadcrumb">
+                    <MuiLink
+                        component={Link}
+                        to={DISCOVER_ROUTE}
+                        underline="hover"
+                        color="primary"
+                    >
+                        Discover
+                    </MuiLink>
+                    <Typography color="primary">Your Cart</Typography>
+                </Breadcrumbs>
+                <Heading variant="h3">
+                    Your Order from{' '}
+                    <RestaurantName>
+                        {restaurant?.name ?? 'the restaurant'}
+                    </RestaurantName>
+                </Heading>
+                <ItemContainer>
+                    {cartItems.map(({ item, quantity }) => (
+                        <Line key={item.id}>
+                            <LineImage src={item.image} alt="restaurant" />
+                            <LineDetails>
+                                <LineTop>
+                                    <div>
+                                        <ItemName>{item.name}</ItemName>
+                                        <Muted variant="body1">
+                                            {formatPrice(item.price)} each
+                                        </Muted>
+                                    </div>
+                                    <ItemName>
+                                        {formatPrice(item.price * quantity)}
+                                    </ItemName>
+                                </LineTop>
+                                <LineBottom>
+                                    <QtyControl>
+                                        <IconButton
+                                            size="small"
+                                            aria-label={`Decrease Quantity of ${item.name}`}
+                                            onClick={() =>
+                                                dispatch(
+                                                    changeQuantity({
+                                                        itemId: item.id,
+                                                        change: -1,
+                                                    }),
+                                                )
+                                            }
+                                        >
+                                            <RemoveIcon fontSize="small" />
+                                        </IconButton>
+                                        <Qty>{quantity}</Qty>
+                                        <IconButton
+                                            size="small"
+                                            aria-label={`Increase quantity of ${item.name}`}
+                                            disabled={quantity >= item.stock}
+                                            onClick={() =>
+                                                dispatch(
+                                                    changeQuantity({
+                                                        itemId: item.id,
+                                                        change: 1,
+                                                    }),
+                                                )
+                                            }
+                                        >
+                                            <AddIcon fontSize="small" />
+                                        </IconButton>
+                                    </QtyControl>
+                                    <IconButton
+                                        aria-label={`Remove ${item.name}`}
+                                        onClick={() =>
+                                            dispatch(removeItem(item.id))
+                                        }
+                                    >
+                                        <DeleteOutlineIcon color="warning" />
+                                    </IconButton>
+                                </LineBottom>
+
+                                {quantity > item.stock && (
+                                    <StockWarning variant="body1">
+                                        {item.stock === 0
+                                            ? 'Out of stock. Remove this item to continue.'
+                                            : `Only ${item.stock} left. Reduce the quantity to continue.`}
+                                    </StockWarning>
+                                )}
+                            </LineDetails>
+                        </Line>
+                    ))}
+                </ItemContainer>
+            </CartDetails>
+            <CartSummary>
+                <Summary>
+                    <SummaryRow>
+                        <Typography>Total</Typography>
+                        <Typography>{formatPrice(cartTotal)}</Typography>
+                    </SummaryRow>
+                </Summary>
+                <Button
+                    variant="contained"
+                    color="primary"
+                    size="large"
+                    disabled={stockMismatch}
+                >
+                    Place Order
+                </Button>
+            </CartSummary>
         </Cart>
     );
 };

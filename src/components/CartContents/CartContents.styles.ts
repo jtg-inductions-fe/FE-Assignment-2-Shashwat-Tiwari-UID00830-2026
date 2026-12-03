@@ -2,44 +2,61 @@
  * This file contains the styled components for the cartcontents component
  */
 
-import { Link } from 'react-router-dom';
-
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const Cart = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    padding: theme.spacing(4, 2),
-    width: '100%',
-    maxWidth: theme.typography.pxToRem(640),
-    margin: '0 auto',
-    maxHeight: theme.typography.pxToRem(600),
-    backgroundColor: theme.palette.background.default,
-    gap: theme.spacing(10),
+    justifyContent: 'space-between',
+    [theme.breakpoints.up('md')]: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+    },
 }));
 export const ItemContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(5),
     overflowY: 'auto',
-    minHeight: theme.typography.pxToRem(650),
     borderBottom: theme.borders.Border,
+    height: theme.typography.pxToRem(600),
+    [theme.breakpoints.up('md')]: {
+        borderBottom: 'none',
+        height: 'auto',
+        maxHeight: theme.typography.pxToRem(770),
+    },
 }));
 export const Heading = styled(Typography)(({ theme }) => ({
-    color: theme.palette.primary.main,
-    fontWeight: theme.typography.fontWeightMedium,
+    color: theme.palette.secondary.dark,
+    fontWeight: theme.typography.fontWeightBold,
+    borderBottom: theme.borders.Border,
 }));
 
 export const Line = styled(Box)(({ theme }) => ({
     display: 'flex',
-    flexDirection: 'column',
+    alignItems: 'center',
     gap: theme.spacing(2),
     padding: theme.spacing(3),
     border: theme.borders.Border,
     borderRadius: theme.customShape.borderRadius,
 }));
-
+export const LineImage = styled('img')(({ theme }) => ({
+    width: theme.spacing(20),
+    height: theme.spacing(20),
+    borderRadius: theme.customShape.borderRadius,
+    [theme.breakpoints.up('md')]: {
+        width: theme.spacing(30),
+        height: theme.spacing(30),
+    },
+}));
+export const LineDetails = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    flex: 1,
+    gap: theme.spacing(2),
+    padding: theme.spacing(3),
+}));
 export const LineTop = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-between',
@@ -69,7 +86,7 @@ export const QtyControl = styled(Box)(({ theme }) => ({
 }));
 
 export const Qty = styled(Typography)(({ theme }) => ({
-    minWidth: theme.spacing(8),
+    minWidth: theme.spacing(4),
     textAlign: 'center',
     fontWeight: theme.typography.fontWeightMedium,
 }));
@@ -90,12 +107,38 @@ export const SummaryRow = styled(Box)(({ theme }) => ({
     gap: theme.spacing(2),
 }));
 
-export const BackLink = styled(Link)(({ theme }) => ({
+export const Title = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
-    textDecoration: 'none',
-    '&:hover': { textDecoration: 'underline' },
 }));
 
-export const Title = styled(Typography)(({ theme }) => ({
+export const CartDetails = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    padding: theme.spacing(4, 2),
+    width: '100%',
+    maxWidth: theme.typography.pxToRem(900),
+    gap: theme.spacing(10),
+    backgroundColor: theme.palette.background.default,
+}));
+
+export const CartSummary = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(10),
+    padding: theme.spacing(6, 10),
+    width: '100%',
+    borderRadius: theme.customShape.borderRadius,
+    backgroundColor: theme.palette.background.default,
+    [theme.breakpoints.up('md')]: {
+        height: theme.spacing(45),
+        marginTop: theme.spacing(40),
+        maxWidth: theme.typography.pxToRem(500),
+    },
+    [theme.breakpoints.up('xl')]: {
+        border: theme.borders.Border,
+    },
+}));
+
+export const RestaurantName = styled('span')(({ theme }) => ({
     color: theme.palette.primary.main,
 }));
