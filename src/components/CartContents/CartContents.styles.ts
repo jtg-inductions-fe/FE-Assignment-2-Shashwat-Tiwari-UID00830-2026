@@ -130,7 +130,7 @@ export const CartSummary = styled(Box)(({ theme }) => ({
     borderRadius: theme.customShape.borderRadius,
     backgroundColor: theme.palette.background.default,
     [theme.breakpoints.up('md')]: {
-        height: theme.spacing(45),
+        height: theme.spacing(65),
         marginTop: theme.spacing(40),
         maxWidth: theme.typography.pxToRem(500),
     },
@@ -141,4 +141,10 @@ export const CartSummary = styled(Box)(({ theme }) => ({
 
 export const RestaurantName = styled('span')(({ theme }) => ({
     color: theme.palette.primary.main,
+}));
+
+export const TotalRow = styled(SummaryRow)(({ theme }) => ({
+    paddingTop: theme.spacing(2),
+    borderTop: theme.borders.Border,
+    fontWeight: theme.typography.fontWeightMedium,
 }));
