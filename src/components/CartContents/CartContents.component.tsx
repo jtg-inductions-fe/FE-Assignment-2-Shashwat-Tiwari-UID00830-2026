@@ -38,6 +38,7 @@ import {
     StockWarning,
     Summary,
     SummaryRow,
+    TotalRow,
 } from '@/components/CartContents/CartContents.styles';
 import { EmptyState } from '@/components/EmptyState.component';
 import { DISCOVER_ROUTE, ORDERS_ROUTE } from '@/constant';
@@ -45,6 +46,8 @@ import {
     CartItems,
     changeQuantity,
     removeItem,
+    selectBookingFee,
+    selectTotal,
     subTotal,
 } from '@/state/slices/cartSlice';
 import { clearCart } from '@/state/slices/cartSlice';
@@ -62,6 +65,8 @@ export const CartContents = () => {
     const [isPlacing, setIsPlacing] = useState(false);
     const cartItems = useSelector(CartItems);
     const cartTotal = useSelector(subTotal);
+    const bookingFee = useSelector(selectBookingFee);
+    const total = useSelector(selectTotal);
     const restaurant = useSelector((state: RootState) =>
         state.restaurants.items.find((r) => r.id === state.cart.restaurantId),
     );
@@ -101,6 +106,8 @@ export const CartContents = () => {
                 quantity: quantity,
             })),
             total: cartTotal,
+            subTotal: total,
+            bookingFee: bookingFee,
             createdAt: new Date().toString(),
             status: 'Pending',
         };
@@ -234,6 +241,14 @@ export const CartContents = () => {
                         <Typography>Total</Typography>
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
+                    <SummaryRow>
+                        <Muted>Booking fee</Muted>
+                        <Typography>{formatPrice(bookingFee)}</Typography>
+                    </SummaryRow>
+                    <TotalRow>
+                        <Typography>Total</Typography>
+                        <Typography>{formatPrice(total)}</Typography>
+                    </TotalRow>
                 </Summary>
                 {error && <Alert severity="error">{error}</Alert>}
                 <Button

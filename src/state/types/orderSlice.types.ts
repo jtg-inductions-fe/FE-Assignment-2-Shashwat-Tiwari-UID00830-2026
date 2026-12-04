@@ -24,7 +24,9 @@ export interface Order {
     restaurantId: string;
     restaurantName: string;
     items: OrderItem[];
+    bookingFee: number;
     total: number;
+    subTotal: number;
     createdAt: string;
     status: OrderStatus;
 }
