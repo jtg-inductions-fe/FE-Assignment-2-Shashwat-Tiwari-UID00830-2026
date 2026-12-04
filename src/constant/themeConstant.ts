@@ -46,3 +46,9 @@ export const SCALING_FACTOR = 4;
  * @constant
  */
 export const BORDER_RADIUS = 20;
+
+/**
+ * Border radius for circular designs
+ * @constant
+ */
+export const CIRCLE_BORDER_RADIUS = '50%';

@@ -11,6 +11,7 @@ import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import RemoveIcon from '@mui/icons-material/Remove';
 import {
+    Alert,
     Breadcrumbs,
     Button,
     IconButton,
@@ -80,11 +81,11 @@ export const CartContents = () => {
         );
         if (unavailable) {
             const { name, stock } = unavailable.item;
-            setError(
-                stock === 0
-                    ? `${name} is out of stock`
-                    : `Only ${stock} of ${name} left`,
-            );
+            if (stock === 0) {
+                setError(`${name} is out of stock.`);
+            } else {
+                setError(`Only ${stock} of ${name} left`);
+            }
             return;
         }
         const order: Order = {
@@ -234,11 +235,14 @@ export const CartContents = () => {
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
                 </Summary>
+                {error && <Alert severity="error">{error}</Alert>}
                 <Button
                     variant="contained"
                     color="primary"
                     size="large"
                     disabled={stockMismatch}
+                    loading={isPlacing}
+                    onClick={() => void handlePlaceOrder()}
                 >
                     Place Order
                 </Button>

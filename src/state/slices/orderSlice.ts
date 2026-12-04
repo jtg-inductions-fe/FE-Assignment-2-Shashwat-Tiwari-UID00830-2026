@@ -50,5 +50,5 @@ export const selectMyOrders = createSelector(
     },
 );
 
-export const { addOrder } = orderSlice.actions;
+export const { addOrder, updateOrderStatus } = orderSlice.actions;
 export default orderSlice.reducer;

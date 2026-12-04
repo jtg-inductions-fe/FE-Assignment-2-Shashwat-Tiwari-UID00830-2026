@@ -18,7 +18,7 @@ import {
     ProfileButton,
 } from '@/components/Header/Header.styles';
 import { logout } from '@/state/slices/authSlice';
-import { CartCount, clearCart } from '@/state/slices/cartSlice';
+import { CartCount } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
 
 export const Header = () => {
@@ -30,7 +30,6 @@ export const Header = () => {
     const handleLogout = () => {
         setAnchorEl(null);
         dispatch(logout());
-        dispatch(clearCart());
         void navigate('/login');
     };
     const role = user?.role;

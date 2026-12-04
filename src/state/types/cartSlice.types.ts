@@ -5,6 +5,7 @@
 import { MenuItem } from '@/state/types/menuSlice.types';
 
 export interface CartEntry {
+    userId: string;
     itemId: string;
     quantity: number;
 }
