@@ -2,13 +2,16 @@
  * This file contains the cart contents: item rows,price summary and place order button
  */
 
+import { useState } from 'react';
+
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import RemoveIcon from '@mui/icons-material/Remove';
 import {
+    Alert,
     Breadcrumbs,
     Button,
     IconButton,
@@ -37,23 +40,86 @@ import {
     SummaryRow,
 } from '@/components/CartContents/CartContents.styles';
 import { EmptyState } from '@/components/EmptyState.component';
-import { DISCOVER_ROUTE } from '@/constant';
+import { DISCOVER_ROUTE, ORDERS_ROUTE } from '@/constant';
 import {
     CartItems,
     changeQuantity,
     removeItem,
     subTotal,
 } from '@/state/slices/cartSlice';
+import { clearCart } from '@/state/slices/cartSlice';
+import { decreaseStock } from '@/state/slices/menuSlice';
+import { addOrder } from '@/state/slices/orderSlice';
 import { RootState } from '@/state/store';
+import { Order } from '@/state/types/orderSlice.types';
 import { formatPrice } from '@/utils/format';
 
 export const CartContents = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
+    const user = useSelector((state: RootState) => state.auth.user);
+    const [error, setError] = useState('');
+    const [isPlacing, setIsPlacing] = useState(false);
     const cartItems = useSelector(CartItems);
     const cartTotal = useSelector(subTotal);
     const restaurant = useSelector((state: RootState) =>
         state.restaurants.items.find((r) => r.id === state.cart.restaurantId),
     );
+    const handlePlaceOrder = async () => {
+        setIsPlacing(true);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        setError('');
+        if (!user) {
+            return;
+        }
+        if (!restaurant) {
+            setError('This restaurant is no longer available');
+            return;
+        }
+        const unavailable = cartItems.find(
+            ({ item, quantity }) => quantity > item.stock,
+        );
+        if (unavailable) {
+            const { name, stock } = unavailable.item;
+            if (stock === 0) {
+                setError(`${name} is out of stock.`);
+            } else {
+                setError(`Only ${stock} of ${name} left`);
+            }
+            return;
+        }
+        const order: Order = {
+            id: `O-${Date.now()}`,
+            customerId: user.id,
+            customerName: user.name,
+            restaurantId: restaurant.id,
+            restaurantName: restaurant.name,
+            items: cartItems.map(({ item, quantity }) => ({
+                itemId: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: quantity,
+            })),
+            total: cartTotal,
+            createdAt: new Date().toString(),
+            status: 'Pending',
+        };
+        dispatch(addOrder(order));
+        dispatch(
+            decreaseStock(
+                cartItems.map(({ item, quantity }) => ({
+                    itemId: item.id,
+                    quantity: quantity,
+                })),
+            ),
+        );
+        dispatch(clearCart());
+        void navigate(ORDERS_ROUTE, {
+            replace: true,
+            state: { placeOrderId: order.id },
+        });
+        setIsPlacing(false);
+    };
     if (cartItems.length === 0) {
         return (
             <EmptyState>
@@ -169,11 +235,14 @@ export const CartContents = () => {
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
                 </Summary>
+                {error && <Alert severity="error">{error}</Alert>}
                 <Button
                     variant="contained"
                     color="primary"
                     size="large"
                     disabled={stockMismatch}
+                    loading={isPlacing}
+                    onClick={() => void handlePlaceOrder()}
                 >
                     Place Order
                 </Button>

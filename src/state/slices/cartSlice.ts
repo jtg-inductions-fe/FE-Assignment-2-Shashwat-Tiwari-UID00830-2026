@@ -20,12 +20,13 @@ const cartSlice = createSlice({
         addItem: (
             state,
             action: PayloadAction<{
+                userId: string;
                 restaurantId: string;
                 itemId: string;
                 stock: number;
             }>,
         ) => {
-            const { restaurantId, itemId, stock } = action.payload;
+            const { restaurantId, itemId, stock, userId } = action.payload;
             if (state.restaurantId !== restaurantId) {
                 state.restaurantId = restaurantId;
                 state.items = [];
@@ -35,7 +36,7 @@ const cartSlice = createSlice({
             if (existing) {
                 if (existing.quantity < stock) existing.quantity += 1;
             } else {
-                state.items.push({ itemId, quantity: 1 });
+                state.items.push({ userId, itemId, quantity: 1 });
             }
         },
         changeQuantity: (
@@ -71,14 +72,19 @@ export const CartItems = createSelector(
     [
         (state: RootState) => state.cart.items,
         (state: RootState) => state.menu.items,
+        (state: RootState) => state.auth.user,
     ],
-    (entries, menuItems): CartItem[] =>
-        entries
+    (entries, menuItems, user): CartItem[] => {
+        if (!user) return [];
+
+        return entries
+            .filter((entry) => entry.userId === user.id)
             .map(({ itemId, quantity }) => ({
                 item: menuItems.find((item) => item.id === itemId),
                 quantity,
             }))
-            .filter((line) => line.item !== undefined) as CartItem[],
+            .filter((line) => line.item !== undefined) as CartItem[];
+    },
 );
 
 export const CartCount = createSelector([CartItems], (lines) =>

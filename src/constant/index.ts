@@ -3,6 +3,7 @@ export {
     HTML_FONT_SIZE,
     SCALING_FACTOR,
     BORDER_RADIUS,
+    CIRCLE_BORDER_RADIUS,
 } from './themeConstant';
 
 export {

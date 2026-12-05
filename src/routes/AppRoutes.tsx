@@ -16,7 +16,7 @@ import { Cart } from '@/pages/Cart/Cart.page';
 import { DiscoverPage } from '@/pages/Discover/Discover.page';
 import { LoginPage } from '@/pages/Login/Login.page';
 import { NotFoundPage } from '@/pages/NotFound/NotFound.page';
-import { Orders } from '@/pages/Orders.page';
+import { Orders } from '@/pages/Orders/Orders.page';
 import { RegisterPage } from '@/pages/Register/Register.page';
 import RestaurantDetailsPage from '@/pages/RestaurantDetails/RestaurantDetails.page';
 import { ProtectedRoute } from '@/routes/ProtectedRoutes';
