@@ -20,7 +20,7 @@ export const ItemContainer = styled(Box)(({ theme }) => ({
     gap: theme.spacing(5),
     overflowY: 'auto',
     borderBottom: theme.borders.Border,
-    height: theme.typography.pxToRem(600),
+    maxHeight: theme.typography.pxToRem(500),
     [theme.breakpoints.up('md')]: {
         borderBottom: 'none',
         height: 'auto',
@@ -124,13 +124,13 @@ export const CartDetails = styled(Box)(({ theme }) => ({
 export const CartSummary = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
+    alignSelf: 'flex-start',
     gap: theme.spacing(10),
     padding: theme.spacing(6, 10),
     width: '100%',
     borderRadius: theme.customShape.borderRadius,
     backgroundColor: theme.palette.background.default,
     [theme.breakpoints.up('md')]: {
-        height: theme.spacing(65),
         marginTop: theme.spacing(40),
         maxWidth: theme.typography.pxToRem(500),
     },
@@ -147,4 +147,43 @@ export const TotalRow = styled(SummaryRow)(({ theme }) => ({
     paddingTop: theme.spacing(2),
     borderTop: theme.borders.Border,
     fontWeight: theme.typography.fontWeightMedium,
+}));
+
+export const CouponContainer = styled(Box)(() => ({
+    display: 'flex',
+}));
+
+export const CouponInfo = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(0.5),
+    flex: 1,
+}));
+
+export const CouponCode = styled(Typography)(({ theme }) => ({
+    padding: theme.spacing(0.25, 1),
+    color: theme.palette.primary.main,
+    fontWeight: theme.typography.fontWeightBold,
+    fontSize: theme.typography.pxToRem(13),
+    letterSpacing: theme.typography.pxToRem(1),
+    textTransform: 'uppercase',
+}));
+
+export const CouponDescription = styled(Typography)(({ theme }) => ({
+    padding: theme.spacing(0.25, 1),
+    color: theme.palette.text.secondary,
+    fontSize: theme.typography.pxToRem(14),
+}));
+
+export const CouponDiscount = styled(Typography)(({ theme }) => ({
+    padding: theme.spacing(0.25, 1),
+
+    color: theme.palette.success.main,
+    fontWeight: theme.typography.fontWeightBold,
+    fontSize: theme.typography.pxToRem(14),
+}));
+
+export const BtnContainer = styled(Box)(() => ({
+    display: 'flex',
+    alignItems: 'center',
 }));

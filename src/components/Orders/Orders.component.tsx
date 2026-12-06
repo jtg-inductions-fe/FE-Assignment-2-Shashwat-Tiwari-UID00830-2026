@@ -89,12 +89,20 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                     ₹{order.bookingFee}
                                 </Typography>
                             </InfoRow>
+                            <InfoRow>
+                                <Typography fontWeight={400}>
+                                    Discount
+                                </Typography>
+                                <Typography fontWeight={400}>
+                                    -₹{order.discountAmount}
+                                </Typography>
+                            </InfoRow>
                             <TotalRow>
                                 <Typography fontWeight={600}>
                                     SubTotal
                                 </Typography>
                                 <Typography fontWeight={600}>
-                                    ₹{order.subTotal}
+                                    ₹{order.subTotal - order.discountAmount}
                                 </Typography>
                             </TotalRow>
                         </DetailsSection>

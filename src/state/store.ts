@@ -3,6 +3,7 @@
  */
 import authReducer from '@/state/slices/authSlice';
 import cartReducer from '@/state/slices/cartSlice';
+import CouponReducer from '@/state/slices/couponSlice';
 import menuReducer from '@/state/slices/menuSlice';
 import orderReducer from '@/state/slices/orderSlice';
 import restaurantReducer from '@/state/slices/restaurantSlice';
@@ -20,6 +21,7 @@ export const store = configureStore({
         menu: menuReducer,
         cart: cartReducer,
         orders: orderReducer,
+        coupons: CouponReducer,
     },
 });
 

@@ -51,3 +51,9 @@ export const PageHeader = styled(Box)(({ theme }) => ({
 export const Heading = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
 }));
+
+export const ButtonContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(4),
+    flexWrap: 'wrap',
+}));

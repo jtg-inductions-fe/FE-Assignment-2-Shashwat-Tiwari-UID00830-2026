@@ -12,4 +12,5 @@ export {
     LOGIN_ROUTE,
     REGISTER_ROUTE,
     ORDERS_ROUTE,
+    COUPONS_ROUTE,
 } from './RouteConstant';
