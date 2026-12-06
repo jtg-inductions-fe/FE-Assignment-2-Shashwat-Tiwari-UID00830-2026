@@ -11,7 +11,6 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import RemoveIcon from '@mui/icons-material/Remove';
 import {
     Accordion,
-    AccordionDetails,
     AccordionSummary,
     Alert,
     Breadcrumbs,
@@ -31,6 +30,7 @@ import {
     CouponDescription,
     CouponDiscount,
     CouponInfo,
+    CouponsList,
     Heading,
     ItemContainer,
     ItemName,
@@ -215,7 +215,7 @@ export const CartContentsComponent = ({
                             Available Coupons ({restaurantCoupons.length})
                         </Typography>
                     </AccordionSummary>
-                    <AccordionDetails>
+                    <CouponsList>
                         {restaurantCoupons.length === 0 ? (
                             <Muted>
                                 No coupons available for this restaurant.
@@ -253,7 +253,7 @@ export const CartContentsComponent = ({
                                 </CouponContainer>
                             ))
                         )}
-                    </AccordionDetails>
+                    </CouponsList>
                 </Accordion>
                 {appliedCoupon && (
                     <Alert

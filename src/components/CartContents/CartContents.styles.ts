@@ -1,8 +1,7 @@
 /**
  * This file contains the styled components for the cartcontents component
  */
-
-import { Box, Typography } from '@mui/material';
+import { AccordionDetails, Box, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const Cart = styled(Box)(({ theme }) => ({
@@ -149,10 +148,19 @@ export const TotalRow = styled(SummaryRow)(({ theme }) => ({
     fontWeight: theme.typography.fontWeightMedium,
 }));
 
-export const CouponContainer = styled(Box)(() => ({
+export const CouponContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
+    border: theme.borders.Border,
+    padding: theme.spacing(2, 4),
+    borderRadius: theme.customShape.borderRadius,
 }));
-
+export const CouponsList = styled(AccordionDetails)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(4),
+    maxHeight: theme.typography.pxToRem(400),
+    overflowY: 'auto',
+}));
 export const CouponInfo = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
