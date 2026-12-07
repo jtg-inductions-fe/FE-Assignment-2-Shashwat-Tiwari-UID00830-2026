@@ -4,7 +4,7 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionSummary, Box, Typography } from '@mui/material';
 
-import { EmptyState } from '@/components/EmptyState.component';
+import { EmptyState } from '@/components/EmptyState/EmptyState.component';
 import {
     AccordianContainer,
     DetailsSection,

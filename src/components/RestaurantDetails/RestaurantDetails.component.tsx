@@ -12,7 +12,7 @@ import StarIcon from '@mui/icons-material/Star';
 import { Alert, Button, Snackbar, Typography } from '@mui/material';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
-import { EmptyState } from '@/components/EmptyState.component';
+import { EmptyState } from '@/components/EmptyState/EmptyState.component';
 import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
 import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
 import {

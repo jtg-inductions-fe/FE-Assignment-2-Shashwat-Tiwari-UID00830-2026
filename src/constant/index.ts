@@ -14,3 +14,5 @@ export {
     ORDERS_ROUTE,
     COUPONS_ROUTE,
 } from './RouteConstant';
+
+export type { FOOD_TYPE } from './TypeConstants';

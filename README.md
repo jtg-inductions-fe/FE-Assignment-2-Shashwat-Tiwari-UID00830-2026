@@ -1,4 +1,4 @@
-## React Base Template
+## BITEBOX
 
 ## Getting Started
 

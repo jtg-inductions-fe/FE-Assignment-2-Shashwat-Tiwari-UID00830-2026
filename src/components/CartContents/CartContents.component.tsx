@@ -18,6 +18,9 @@ import {
     Typography,
 } from '@mui/material';
 
+import { CartContentsProps } from '@/components';
+import { EmptyState } from '@/components';
+import { QuantitySelector } from '@/components';
 import {
     BtnContainer,
     Cart,
@@ -44,12 +47,8 @@ import {
     SummaryRow,
     TotalRow,
 } from '@/components/CartContents/CartContents.styles';
-import { CartContentsProps } from '@/components/CartContents/CartContents.types';
-import { EmptyState } from '@/components/EmptyState.component';
 import { DISCOVER_ROUTE } from '@/constant';
 import { formatPrice } from '@/utils/format';
-
-import { QuantitySelector } from '../QuantitySelector/QuantitySelector.component';
 
 export const CartContentsComponent = ({
     cartItems,

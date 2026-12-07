@@ -15,12 +15,16 @@ export const LoginContainer = () => {
     const dispatch = useDispatch();
 
     const handleLogin = async (data: LoginFormValues) => {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        const user = authenticate(data.email, data.password);
-        if (!user) return false;
-        dispatch(loginSuccess(user));
-        void navigate('/discover');
-        return true;
+        try {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            const user = authenticate(data.email, data.password);
+            if (!user) return false;
+            dispatch(loginSuccess(user));
+            void navigate('/discover');
+            return true;
+        } catch {
+            throw new Error();
+        }
     };
 
     return <Login onLogin={handleLogin} />;

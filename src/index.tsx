@@ -10,7 +10,7 @@ import { Provider } from 'react-redux';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
 import { App } from '@/App';
-import { ErrorBoundary } from '@/components/ErrorBoundary.component';
+import { ErrorBoundary } from '@/components/ErrorBoundary/ErrorBoundary.component';
 import { store } from '@/state/store';
 import { theme } from '@theme';
 

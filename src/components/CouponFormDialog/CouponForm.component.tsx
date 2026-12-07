@@ -12,13 +12,12 @@ import {
     TextField,
 } from '@mui/material';
 
-import { CouponFormProps } from '@/components/CouponFormDialog/CouponForm.types';
+import { CouponFormProps } from '@/components';
+import { DialogForm } from '@/components/RestaurantFormDialog/RestaurantFormDialog.styles';
 import {
     CouponFormValues,
     couponSchema,
 } from '@/validations/couponValidations';
-
-import { DialogForm } from '../RestaurantFormDialog/RestaurantFormDialog.styles';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 

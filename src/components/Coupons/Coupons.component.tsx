@@ -24,7 +24,7 @@ import {
     CouponCode,
     CouponDescription,
 } from '../CartContents/CartContents.styles';
-import { EmptyState } from '../EmptyState.component';
+import { EmptyState } from '../EmptyState/EmptyState.component';
 
 export const CouponsComponent = ({
     coupons,

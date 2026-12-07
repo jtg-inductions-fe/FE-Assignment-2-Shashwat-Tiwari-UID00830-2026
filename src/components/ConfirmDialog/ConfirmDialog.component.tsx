@@ -10,7 +10,7 @@ import {
     DialogTitle,
 } from '@mui/material';
 
-import { ConfirmDialogProps } from '@/components/ConfirmDialog/ConfirmDialog.types';
+import { ConfirmDialogProps } from '@/components';
 
 export const ConfirmDialog = ({
     open,

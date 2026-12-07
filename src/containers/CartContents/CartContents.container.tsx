@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import { CartContentsComponent } from '@/components/CartContents/CartContents.component';
+import { CartContentsComponent } from '@/components';
 import { ORDERS_ROUTE } from '@/constant';
 import {
     CartItems,

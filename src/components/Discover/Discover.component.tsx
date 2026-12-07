@@ -26,12 +26,15 @@ import {
     Searchbar,
     SearchField,
 } from '@/components/Discover/Discover.styles';
-import { EmptyState } from '@/components/EmptyState.component';
+import {
+    DiscoverProps,
+    FoodFilter,
+} from '@/components/Discover/Discover.types';
+import { EmptyState } from '@/components/EmptyState/EmptyState.component';
 import { RestaurantCard } from '@/components/RestaurantCard/RestaurantCard.component';
 import { RestaurantFormDialog } from '@/components/RestaurantFormDialog/RestaurantFormDialog.component';
 import { COUPONS_ROUTE } from '@/constant';
 import { useDebounce } from '@/hooks/useDebounce';
-import { DiscoverProps, FoodFilter } from '@/pages/Discover/Discover.types';
 import { Restaurant } from '@/state/types/restaurantSlice.types';
 
 export const Discover = ({
