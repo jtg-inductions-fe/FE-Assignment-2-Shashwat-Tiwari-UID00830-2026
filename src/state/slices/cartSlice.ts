@@ -95,6 +95,16 @@ export const subTotal = createSelector([CartItems], (lines) =>
     lines.reduce((sum, { item, quantity }) => sum + item.price * quantity, 0),
 );
 
+export const selectBookingFee = createSelector([subTotal], (subtotal) => {
+    if (subtotal === 0) return 0;
+    return Math.max(20, subtotal * 0.01);
+});
+
+export const selectTotal = createSelector(
+    [subTotal, selectBookingFee],
+    (subtotal, fee) => subtotal + fee,
+);
+
 export const { addItem, changeQuantity, removeItem, clearCart } =
     cartSlice.actions;
 export default cartSlice.reducer;

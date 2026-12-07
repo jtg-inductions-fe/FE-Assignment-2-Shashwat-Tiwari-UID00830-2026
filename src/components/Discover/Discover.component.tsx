@@ -3,6 +3,8 @@
  */
 import { useState } from 'react';
 
+import { Link } from 'react-router-dom';
+
 import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -16,6 +18,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
 import {
+    ButtonContainer,
     CardGrid,
     Heading,
     PageHeader,
@@ -26,6 +29,7 @@ import {
 import { EmptyState } from '@/components/EmptyState.component';
 import { RestaurantCard } from '@/components/RestaurantCard/RestaurantCard.component';
 import { RestaurantFormDialog } from '@/components/RestaurantFormDialog/RestaurantFormDialog.component';
+import { COUPONS_ROUTE } from '@/constant';
 import { useDebounce } from '@/hooks/useDebounce';
 import { DiscoverProps, FoodFilter } from '@/pages/Discover/Discover.types';
 import { Restaurant } from '@/state/types/restaurantSlice.types';
@@ -74,14 +78,25 @@ export const Discover = ({
                     {isOwner ? 'Your restaurants' : 'Restaurants'}
                 </Heading>
                 {isOwner && (
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        startIcon={<AddIcon />}
-                        onClick={openAdd}
-                    >
-                        Add New Restaurant
-                    </Button>
+                    <ButtonContainer>
+                        <Button
+                            component={Link}
+                            to={COUPONS_ROUTE}
+                            variant="contained"
+                            color="secondary"
+                            startIcon={<AddIcon />}
+                        >
+                            Add Coupons for restaurant
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            startIcon={<AddIcon />}
+                            onClick={openAdd}
+                        >
+                            Add New Restaurant
+                        </Button>
+                    </ButtonContainer>
                 )}
             </PageHeader>
             <Searchbar>

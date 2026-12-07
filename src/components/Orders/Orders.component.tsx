@@ -75,10 +75,34 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                 ))}
                             </ItemsList>
 
-                            <TotalRow>
-                                <Typography fontWeight={600}>Total</Typography>
-                                <Typography fontWeight={600}>
+                            <InfoRow>
+                                <Typography fontWeight={400}>Total</Typography>
+                                <Typography fontWeight={400}>
                                     ₹{order.total}
+                                </Typography>
+                            </InfoRow>
+                            <InfoRow>
+                                <Typography fontWeight={400}>
+                                    Booking Fee
+                                </Typography>
+                                <Typography fontWeight={400}>
+                                    ₹{order.bookingFee}
+                                </Typography>
+                            </InfoRow>
+                            <InfoRow>
+                                <Typography fontWeight={400}>
+                                    Discount
+                                </Typography>
+                                <Typography fontWeight={400}>
+                                    -₹{order.discountAmount}
+                                </Typography>
+                            </InfoRow>
+                            <TotalRow>
+                                <Typography fontWeight={600}>
+                                    SubTotal
+                                </Typography>
+                                <Typography fontWeight={600}>
+                                    ₹{order.subTotal - order.discountAmount}
                                 </Typography>
                             </TotalRow>
                         </DetailsSection>

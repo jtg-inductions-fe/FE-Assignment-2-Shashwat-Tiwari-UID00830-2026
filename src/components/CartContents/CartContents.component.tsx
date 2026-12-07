@@ -1,16 +1,17 @@
 /**
- * This file contains the cart contents: item rows,price summary and place order button
+ * This file contains the rendering logic and UI for the cart contents.
  */
-
 import { useState } from 'react';
 
-import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import RemoveIcon from '@mui/icons-material/Remove';
 import {
+    Accordion,
+    AccordionSummary,
     Alert,
     Breadcrumbs,
     Button,
@@ -20,9 +21,16 @@ import {
 } from '@mui/material';
 
 import {
+    BtnContainer,
     Cart,
     CartDetails,
     CartSummary,
+    CouponCode,
+    CouponContainer,
+    CouponDescription,
+    CouponDiscount,
+    CouponInfo,
+    CouponsList,
     Heading,
     ItemContainer,
     ItemName,
@@ -38,88 +46,44 @@ import {
     StockWarning,
     Summary,
     SummaryRow,
+    TotalRow,
 } from '@/components/CartContents/CartContents.styles';
+import { CartContentsProps } from '@/components/CartContents/CartContents.types';
 import { EmptyState } from '@/components/EmptyState.component';
-import { DISCOVER_ROUTE, ORDERS_ROUTE } from '@/constant';
-import {
-    CartItems,
-    changeQuantity,
-    removeItem,
-    subTotal,
-} from '@/state/slices/cartSlice';
-import { clearCart } from '@/state/slices/cartSlice';
-import { decreaseStock } from '@/state/slices/menuSlice';
-import { addOrder } from '@/state/slices/orderSlice';
-import { RootState } from '@/state/store';
-import { Order } from '@/state/types/orderSlice.types';
+import { DISCOVER_ROUTE } from '@/constant';
 import { formatPrice } from '@/utils/format';
 
-export const CartContents = () => {
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
-    const user = useSelector((state: RootState) => state.auth.user);
+export const CartContentsComponent = ({
+    cartItems,
+    cartTotal,
+    bookingFee,
+    total,
+    restaurant,
+    restaurantCoupons,
+    onChangeQuantity,
+    onRemoveItem,
+    onPlaceOrder,
+    appliedCoupon,
+    setAppliedCoupon,
+}: CartContentsProps) => {
     const [error, setError] = useState('');
     const [isPlacing, setIsPlacing] = useState(false);
-    const cartItems = useSelector(CartItems);
-    const cartTotal = useSelector(subTotal);
-    const restaurant = useSelector((state: RootState) =>
-        state.restaurants.items.find((r) => r.id === state.cart.restaurantId),
-    );
+    const discount = appliedCoupon
+        ? (cartTotal * appliedCoupon.percentDiscount) / 100
+        : 0;
+    const discountedTotal = total - discount;
+
     const handlePlaceOrder = async () => {
         setIsPlacing(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
         setError('');
-        if (!user) {
-            return;
+        try {
+            const message = await onPlaceOrder();
+            if (message) setError(message);
+        } finally {
+            setIsPlacing(false);
         }
-        if (!restaurant) {
-            setError('This restaurant is no longer available');
-            return;
-        }
-        const unavailable = cartItems.find(
-            ({ item, quantity }) => quantity > item.stock,
-        );
-        if (unavailable) {
-            const { name, stock } = unavailable.item;
-            if (stock === 0) {
-                setError(`${name} is out of stock.`);
-            } else {
-                setError(`Only ${stock} of ${name} left`);
-            }
-            return;
-        }
-        const order: Order = {
-            id: `O-${Date.now()}`,
-            customerId: user.id,
-            customerName: user.name,
-            restaurantId: restaurant.id,
-            restaurantName: restaurant.name,
-            items: cartItems.map(({ item, quantity }) => ({
-                itemId: item.id,
-                name: item.name,
-                price: item.price,
-                quantity: quantity,
-            })),
-            total: cartTotal,
-            createdAt: new Date().toString(),
-            status: 'Pending',
-        };
-        dispatch(addOrder(order));
-        dispatch(
-            decreaseStock(
-                cartItems.map(({ item, quantity }) => ({
-                    itemId: item.id,
-                    quantity: quantity,
-                })),
-            ),
-        );
-        dispatch(clearCart());
-        void navigate(ORDERS_ROUTE, {
-            replace: true,
-            state: { placeOrderId: order.id },
-        });
-        setIsPlacing(false);
     };
+
     if (cartItems.length === 0) {
         return (
             <EmptyState>
@@ -134,9 +98,11 @@ export const CartContents = () => {
             </EmptyState>
         );
     }
+
     const stockMismatch = cartItems.some(
         ({ item, quantity }) => quantity > item.stock,
     );
+
     return (
         <Cart>
             <CartDetails>
@@ -179,12 +145,7 @@ export const CartContents = () => {
                                             size="small"
                                             aria-label={`Decrease Quantity of ${item.name}`}
                                             onClick={() =>
-                                                dispatch(
-                                                    changeQuantity({
-                                                        itemId: item.id,
-                                                        change: -1,
-                                                    }),
-                                                )
+                                                onChangeQuantity(item.id, -1)
                                             }
                                         >
                                             <RemoveIcon fontSize="small" />
@@ -195,12 +156,7 @@ export const CartContents = () => {
                                             aria-label={`Increase quantity of ${item.name}`}
                                             disabled={quantity >= item.stock}
                                             onClick={() =>
-                                                dispatch(
-                                                    changeQuantity({
-                                                        itemId: item.id,
-                                                        change: 1,
-                                                    }),
-                                                )
+                                                onChangeQuantity(item.id, 1)
                                             }
                                         >
                                             <AddIcon fontSize="small" />
@@ -208,9 +164,7 @@ export const CartContents = () => {
                                     </QtyControl>
                                     <IconButton
                                         aria-label={`Remove ${item.name}`}
-                                        onClick={() =>
-                                            dispatch(removeItem(item.id))
-                                        }
+                                        onClick={() => onRemoveItem(item.id)}
                                     >
                                         <DeleteOutlineIcon color="warning" />
                                     </IconButton>
@@ -234,7 +188,89 @@ export const CartContents = () => {
                         <Typography>Total</Typography>
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
+                    <SummaryRow>
+                        <Muted>Booking fee</Muted>
+                        <Typography>{formatPrice(bookingFee)}</Typography>
+                    </SummaryRow>
+                    {appliedCoupon && (
+                        <SummaryRow>
+                            <Muted>
+                                Coupon discount ({appliedCoupon.percentDiscount}
+                                %)
+                            </Muted>
+                            <Typography>-{formatPrice(discount)}</Typography>
+                        </SummaryRow>
+                    )}
+                    <TotalRow>
+                        <Typography>Total</Typography>
+                        <Typography>{formatPrice(discountedTotal)}</Typography>
+                    </TotalRow>
                 </Summary>
+                <Accordion>
+                    <AccordionSummary
+                        expandIcon={<ExpandMoreIcon />}
+                        aria-controls="coupons-content"
+                    >
+                        <Typography>
+                            Available Coupons ({restaurantCoupons.length})
+                        </Typography>
+                    </AccordionSummary>
+                    <CouponsList>
+                        {restaurantCoupons.length === 0 ? (
+                            <Muted>
+                                No coupons available for this restaurant.
+                            </Muted>
+                        ) : (
+                            restaurantCoupons.map((coupon) => (
+                                <CouponContainer key={coupon.id}>
+                                    <CouponInfo>
+                                        <CouponCode>
+                                            {coupon.couponId}
+                                        </CouponCode>
+                                        <CouponDescription>
+                                            {coupon.couponDescription}
+                                        </CouponDescription>
+                                        <CouponDiscount>
+                                            {coupon.percentDiscount}% off
+                                        </CouponDiscount>
+                                    </CouponInfo>
+                                    <BtnContainer>
+                                        <Button
+                                            size="small"
+                                            variant="outlined"
+                                            disabled={
+                                                appliedCoupon?.id === coupon.id
+                                            }
+                                            onClick={() =>
+                                                setAppliedCoupon(coupon)
+                                            }
+                                        >
+                                            {appliedCoupon?.id === coupon.id
+                                                ? 'Applied'
+                                                : 'Apply'}
+                                        </Button>
+                                    </BtnContainer>
+                                </CouponContainer>
+                            ))
+                        )}
+                    </CouponsList>
+                </Accordion>
+                {appliedCoupon && (
+                    <Alert
+                        severity="success"
+                        action={
+                            <Button
+                                color="inherit"
+                                size="small"
+                                onClick={() => setAppliedCoupon(null)}
+                            >
+                                Remove
+                            </Button>
+                        }
+                    >
+                        Coupon {appliedCoupon.couponId} applied!
+                    </Alert>
+                )}
                 {error && <Alert severity="error">{error}</Alert>}
                 <Button
                     variant="contained"

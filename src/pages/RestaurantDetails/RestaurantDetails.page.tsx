@@ -3,6 +3,4 @@
  */
 import { RestaurantDetailsContainer } from '@/containers/RestaurantDetails/RestaurantDetails.container';
 
-const RestaurantDetailsPage = () => <RestaurantDetailsContainer />;
-
-export default RestaurantDetailsPage;
+export const RestaurantDetailsPage = () => <RestaurantDetailsContainer />;
