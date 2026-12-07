@@ -1,10 +1,14 @@
 /**
  * This file contains the Reusable Empty state stylings
  */
-import { styled, Typography } from '@mui/material';
+import { Box, styled } from '@mui/material';
 
-export const EmptyState = styled(Typography)(({ theme }) => ({
-    padding: theme.spacing(8, 0),
+export const EmptyState = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: theme.spacing(3),
+    padding: theme.spacing(6, 0),
     textAlign: 'center',
     color: theme.palette.text.secondary,
 }));
