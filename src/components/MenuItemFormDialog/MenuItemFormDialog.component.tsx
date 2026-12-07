@@ -108,19 +108,19 @@ export const MenuItemFormDialog = ({
                     <TextField
                         {...register('name')}
                         label="Name"
-                        error={!!errors.name}
+                        error={Boolean(errors.name)}
                         helperText={errors.name?.message}
                     />
                     <TextField
                         {...register('description')}
                         label="Description"
-                        error={!!errors.description}
+                        error={Boolean(errors.description)}
                         helperText={errors.description?.message}
                     />
                     <TextField
                         {...register('category')}
                         label="Category"
-                        error={!!errors.category}
+                        error={Boolean(errors.category)}
                         helperText={errors.category?.message}
                     />
                     <Controller
@@ -136,19 +136,19 @@ export const MenuItemFormDialog = ({
                     <TextField
                         {...register('price')}
                         label="Price"
-                        error={!!errors.price}
+                        error={Boolean(errors.price)}
                         helperText={errors.price?.message}
                     />
                     <TextField
                         {...register('stock')}
                         label="Stock"
-                        error={!!errors.stock}
+                        error={Boolean(errors.stock)}
                         helperText={errors.stock?.message}
                     />
                     <TextField
                         {...register('image')}
                         label="Image URL"
-                        error={!!errors.image}
+                        error={Boolean(errors.image)}
                         helperText={errors.image?.message}
                     />
                 </DialogForm>

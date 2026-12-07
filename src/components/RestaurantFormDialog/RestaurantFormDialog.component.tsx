@@ -112,14 +112,14 @@ export const RestaurantFormDialog = ({
                     <TextField
                         {...register('name')}
                         label="Name"
-                        error={!!errors.name}
+                        error={Boolean(errors.name)}
                         helperText={errors.name?.message}
                     />
 
                     <TextField
                         {...register('cuisine')}
                         label="Cuisine"
-                        error={!!errors.cuisine}
+                        error={Boolean(errors.cuisine)}
                         helperText={errors.cuisine?.message}
                     />
 
@@ -127,7 +127,7 @@ export const RestaurantFormDialog = ({
                         select
                         label="Food type"
                         {...register('type')}
-                        error={!!errors.type}
+                        error={Boolean(errors.type)}
                         helperText={errors.type?.message}
                         defaultValue="non-veg"
                     >
@@ -138,28 +138,28 @@ export const RestaurantFormDialog = ({
                     <TextField
                         {...register('image')}
                         label="Image URL"
-                        error={!!errors.image}
+                        error={Boolean(errors.image)}
                         helperText={errors.image?.message}
                     />
 
                     <TextField
                         {...register('address')}
                         label="Address"
-                        error={!!errors.address}
+                        error={Boolean(errors.address)}
                         helperText={errors.address?.message}
                     />
                     <TextField
                         {...register('openHours')}
                         type="time"
                         label="Opens at"
-                        error={!!errors.openHours}
+                        error={Boolean(errors.openHours)}
                         helperText={errors.openHours?.message}
                     />
                     <TextField
                         {...register('closeHours')}
                         type="time"
                         label="Closes at"
-                        error={!!errors.closeHours}
+                        error={Boolean(errors.closeHours)}
                         helperText={errors.closeHours?.message}
                     />
                 </DialogForm>

@@ -13,6 +13,21 @@ export const DEFAULT_HOURS: StoreHours = {
 };
 
 /**
+ * This function takes input as a time string and creates a new date object to return the 12 hour formatted time
+ * @param time - the inputted time in string format
+ * @returns {object} - A date object contained the 12 hour formatted time
+ */
+
+const formatTime = (time: string) => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return new Date(2000, 0, 1, hours, minutes).toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+    });
+};
+
+/**
  * Tells whether the restaurant is open right now or not.
  * @param hours - the opening and closing hours of the store
  * @param now - current time
@@ -24,7 +39,7 @@ export const getOpenStatus = (hours: StoreHours, now = new Date()) => {
     return {
         isOpen,
         label: isOpen
-            ? `Open now - closes ${hours.closeHours}`
-            : `Closed now - opens ${hours.openHours}`,
+            ? `Open now - closes ${formatTime(hours.closeHours)}`
+            : `Closed now - opens ${formatTime(hours.openHours)}`,
     };
 };
