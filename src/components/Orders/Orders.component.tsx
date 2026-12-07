@@ -74,7 +74,6 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                     </ItemRow>
                                 ))}
                             </ItemsList>
-
                             <InfoRow>
                                 <Typography fontWeight={400}>Total</Typography>
                                 <Typography fontWeight={400}>

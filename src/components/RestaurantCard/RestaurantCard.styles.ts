@@ -58,3 +58,8 @@ export const OwnerActions = styled(Box)(({ theme }) => ({
     gap: theme.spacing(1),
     padding: theme.spacing(1, 2),
 }));
+
+export const CardFooter = styled(Box)(() => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+}));

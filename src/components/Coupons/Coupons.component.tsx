@@ -37,6 +37,7 @@ export const CouponsComponent = ({
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | undefined>();
     const [couponToDelete, setCouponToDelete] = useState<Coupon | null>(null);
     const handleAddClick = () => {
+        if (restaurants.length === 0) return;
         setSelectedCoupon(undefined);
         setOpen(true);
     };
@@ -50,12 +51,21 @@ export const CouponsComponent = ({
             <CouponsPageHeader>
                 <Typography variant="h3">Manage Coupons</Typography>
                 <Box>
-                    <Button variant="contained" onClick={handleAddClick}>
+                    <Button
+                        variant="contained"
+                        onClick={handleAddClick}
+                        disabled={restaurants.length === 0}
+                    >
                         Add Coupon
                     </Button>
                 </Box>
             </CouponsPageHeader>
-            {coupons.length === 0 ? (
+            {restaurants.length === 0 && (
+                <EmptyState>
+                    You need to add a restaurant before creating coupons.
+                </EmptyState>
+            )}
+            {restaurants.length !== 0 && coupons.length === 0 ? (
                 <EmptyState>
                     No Coupons available. Add your first coupon!
                 </EmptyState>

@@ -27,18 +27,24 @@ const formatTime = (time: string) => {
     });
 };
 
+export const isOpen = (hours: StoreHours) => {
+    const now = new Date();
+    const time = now.toTimeString().slice(0, 5);
+    return time >= hours.openHours && time < hours.closeHours;
+};
+
 /**
  * Tells whether the restaurant is open right now or not.
  * @param hours - the opening and closing hours of the store
  * @param now - current time
  * @returns {object} an object which contains details about the opening of restaurant.
  */
-export const getOpenStatus = (hours: StoreHours, now = new Date()) => {
-    const time = now.toTimeString().slice(0, 5);
-    const isOpen = time >= hours.openHours && time < hours.closeHours;
+
+export const getOpenStatus = (hours: StoreHours) => {
+    const open = isOpen(hours);
     return {
         isOpen,
-        label: isOpen
+        label: open
             ? `Open now - closes ${formatTime(hours.closeHours)}`
             : `Closed now - opens ${formatTime(hours.openHours)}`,
     };

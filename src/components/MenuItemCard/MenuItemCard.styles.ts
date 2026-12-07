@@ -29,10 +29,12 @@ export const CardBody = styled(Box)(({ theme }) => ({
 }));
 
 export const Name = styled(Typography)(({ theme }) => ({
+    ...theme.mixins.lineClamp(1),
     fontWeight: theme.typography.fontWeightMedium,
 }));
 
 export const Description = styled(Typography)(({ theme }) => ({
+    ...theme.mixins.lineClamp(2),
     color: theme.palette.text.secondary,
 }));
 

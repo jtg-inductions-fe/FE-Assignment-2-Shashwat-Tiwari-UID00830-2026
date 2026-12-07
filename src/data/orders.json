@@ -1,0 +1,86 @@
+[
+    {
+        "id": "o1",
+        "customerId": "u4",
+        "customerName": "Rahul",
+        "restaurantId": "r1",
+        "restaurantName": "Spice Route",
+        "items": [
+            {
+                "itemId": "m1",
+                "name": "Butter Chicken",
+                "price": 320,
+                "quantity": 2
+            }
+        ],
+        "bookingFee": 20,
+        "discountAmount": 50,
+        "subTotal": 640,
+        "total": 610,
+        "createdAt": "2026-12-07T12:30:00",
+        "status": "Pending"
+    },
+    {
+        "id": "o2",
+        "customerId": "u5",
+        "customerName": "Priya",
+        "restaurantId": "r2",
+        "restaurantName": "Green Bowl",
+        "items": [
+            {
+                "itemId": "m2",
+                "name": "Paneer Salad Bowl",
+                "price": 220,
+                "quantity": 1
+            }
+        ],
+        "bookingFee": 20,
+        "discountAmount": 0,
+        "subTotal": 220,
+        "total": 240,
+        "createdAt": "2026-12-07T12:45:00",
+        "status": "Accepted"
+    },
+    {
+        "id": "o3",
+        "customerId": "u6",
+        "customerName": "Aman",
+        "restaurantId": "r3",
+        "restaurantName": "Tandoor House",
+        "items": [
+            {
+                "itemId": "m3",
+                "name": "Chicken Biryani",
+                "price": 280,
+                "quantity": 2
+            }
+        ],
+        "bookingFee": 20,
+        "discountAmount": 30,
+        "subTotal": 560,
+        "total": 550,
+        "createdAt": "2026-12-07T13:00:00",
+        "status": "Preparing"
+    },
+    {
+        "id": "o4",
+        "customerId": "u7",
+        "customerName": "Neha Kapoor",
+        "restaurantId": "r4",
+        "restaurantName": "Pizza Corner",
+        "items": [
+            {
+                "itemId": "m4",
+                "name": "Margherita Pizza",
+                "price": 250,
+                "quantity": 1
+            }
+        ],
+        "bookingFee": 20,
+        "discountAmount": 0,
+        "subTotal": 250,
+        "total": 270,
+        "createdAt": "2026-12-07T13:15:00",
+        "status": "Out for delivery"
+    }
+]

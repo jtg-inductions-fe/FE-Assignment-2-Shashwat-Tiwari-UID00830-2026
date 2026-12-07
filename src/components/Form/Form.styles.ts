@@ -6,19 +6,15 @@ import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const PageRoot = styled('div')(({ theme }) => ({
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    ...theme.mixins.flexCenter(),
     padding: theme.spacing(4, 2),
     backgroundColor: theme.palette.primary.contrastText,
     height: '90vh',
 }));
 
 export const FormCard = styled(Box)(({ theme }) => ({
-    display: 'flex',
+    ...theme.mixins.flexCenter(),
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
     gap: theme.spacing(5),
     width: '100%',
     maxWidth: theme.typography.pxToRem(600),

@@ -13,6 +13,10 @@ export const PageRoot = styled('div')(({ theme }) => ({
     },
 }));
 
+export const Address = styled(Typography)(({ theme }) => ({
+    ...theme.mixins.lineClamp(2),
+}));
+
 export const Banner = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',

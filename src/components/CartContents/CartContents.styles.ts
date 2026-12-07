@@ -77,19 +77,6 @@ export const LineBottom = styled(Box)(({ theme }) => ({
     gap: theme.spacing(2),
 }));
 
-export const QtyControl = styled(Box)(({ theme }) => ({
-    display: 'flex',
-    alignItems: 'center',
-    border: theme.borders.Border,
-    borderRadius: theme.customShape.borderRadius,
-}));
-
-export const Qty = styled(Typography)(({ theme }) => ({
-    minWidth: theme.spacing(4),
-    textAlign: 'center',
-    fontWeight: theme.typography.fontWeightMedium,
-}));
-
 export const StockWarning = styled(Typography)(({ theme }) => ({
     color: theme.palette.error.main,
 }));

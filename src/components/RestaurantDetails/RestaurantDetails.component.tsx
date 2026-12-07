@@ -16,6 +16,7 @@ import { EmptyState } from '@/components/EmptyState.component';
 import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
 import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
 import {
+    Address,
     Banner,
     BannerActions,
     BannerImage,
@@ -93,10 +94,10 @@ export const RestaurantDetails = ({
                             <StarIcon />
                             {restaurant.rating}
                         </Rating>
-                        <Typography variant="body1">
+                        <Address variant="body1">
                             Location:&nbsp;
                             {restaurant.address}
-                        </Typography>
+                        </Address>
                     </Details>
                     <BannerActions>
                         <Typography variant="body1">{status.label}</Typography>

@@ -2,13 +2,14 @@
  * This file contains the order state
  */
 
+import localOrders from '@/data/orders.json';
 import { RootState } from '@/state/store';
 import { Order, OrderState, OrderStatus } from '@/state/types/orderSlice.types';
 
 import { createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState: OrderState = {
-    items: [],
+    items: localOrders as Order[],
 };
 
 const orderSlice = createSlice({

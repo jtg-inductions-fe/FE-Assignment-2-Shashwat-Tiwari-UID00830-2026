@@ -5,10 +5,8 @@ import { useState } from 'react';
 
 import { Link } from 'react-router-dom';
 
-import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import RemoveIcon from '@mui/icons-material/Remove';
 import {
     Accordion,
     AccordionSummary,
@@ -40,8 +38,6 @@ import {
     LineImage,
     LineTop,
     Muted,
-    Qty,
-    QtyControl,
     RestaurantName,
     StockWarning,
     Summary,
@@ -52,6 +48,8 @@ import { CartContentsProps } from '@/components/CartContents/CartContents.types'
 import { EmptyState } from '@/components/EmptyState.component';
 import { DISCOVER_ROUTE } from '@/constant';
 import { formatPrice } from '@/utils/format';
+
+import { QuantitySelector } from '../QuantitySelector/QuantitySelector.component';
 
 export const CartContentsComponent = ({
     cartItems,
@@ -140,28 +138,14 @@ export const CartContentsComponent = ({
                                     </ItemName>
                                 </LineTop>
                                 <LineBottom>
-                                    <QtyControl>
-                                        <IconButton
-                                            size="small"
-                                            aria-label={`Decrease Quantity of ${item.name}`}
-                                            onClick={() =>
-                                                onChangeQuantity(item.id, -1)
-                                            }
-                                        >
-                                            <RemoveIcon fontSize="small" />
-                                        </IconButton>
-                                        <Qty>{quantity}</Qty>
-                                        <IconButton
-                                            size="small"
-                                            aria-label={`Increase quantity of ${item.name}`}
-                                            disabled={quantity >= item.stock}
-                                            onClick={() =>
-                                                onChangeQuantity(item.id, 1)
-                                            }
-                                        >
-                                            <AddIcon fontSize="small" />
-                                        </IconButton>
-                                    </QtyControl>
+                                    <QuantitySelector
+                                        quantity={quantity}
+                                        itemName={item.name}
+                                        stock={item.stock}
+                                        onChangeQuantity={(change) =>
+                                            onChangeQuantity(item.id, change)
+                                        }
+                                    />
                                     <IconButton
                                         aria-label={`Remove ${item.name}`}
                                         onClick={() => onRemoveItem(item.id)}
