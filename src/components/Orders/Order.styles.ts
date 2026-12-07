@@ -15,12 +15,13 @@ export const OrderContainer = styled(Box)(({ theme }) => ({
 
 export const AccordianContainer = styled(AccordionDetails)(({ theme }) => ({
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: theme.spacing(5),
+    gridTemplateColumns: '1fr',
+    gap: theme.spacing(2),
     padding: theme.spacing(3),
     borderTop: theme.borders.Border,
-    [theme.breakpoints.down('md')]: {
-        gridTemplateColumns: '1fr',
+    [theme.breakpoints.up('md')]: {
+        gridTemplateColumns: '1fr 1fr',
+        gap: theme.spacing(10),
     },
 }));
 
