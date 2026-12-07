@@ -1,0 +1,114 @@
+[
+    {
+        "id": "c1",
+        "couponId": "Welcome10",
+        "restaurantId": "r1",
+        "couponDescription": "Welcome Discount",
+        "percentDiscount": 10
+    },
+    {
+        "id": "c2",
+        "couponId": "FLAT15",
+        "restaurantId": "r1",
+        "couponDescription": "Festive Special",
+        "percentDiscount": 15
+    },
+    {
+        "id": "c3",
+        "couponId": "SAVE20",
+        "restaurantId": "r1",
+        "couponDescription": "Special Savings",
+        "percentDiscount": 20
+    },
+    {
+        "id": "c4",
+        "couponId": "FIRST25",
+        "restaurantId": "r1",
+        "couponDescription": "First Order Discount",
+        "percentDiscount": 25
+    },
+    {
+        "id": "c5",
+        "couponId": "TASTY10",
+        "restaurantId": "r2",
+        "couponDescription": "Tasty Treats",
+        "percentDiscount": 10
+    },
+    {
+        "id": "c6",
+        "couponId": "FOOD15",
+        "restaurantId": "r2",
+        "couponDescription": "Foodie Special",
+        "percentDiscount": 15
+    },
+    {
+        "id": "c7",
+        "couponId": "MEAL20",
+        "restaurantId": "r2",
+        "couponDescription": "Meal Saver",
+        "percentDiscount": 20
+    },
+    {
+        "id": "c8",
+        "couponId": "DEAL25",
+        "restaurantId": "r2",
+        "couponDescription": "Exclusive Deal",
+        "percentDiscount": 25
+    },
+    {
+        "id": "c9",
+        "couponId": "PIZZA10",
+        "restaurantId": "r3",
+        "couponDescription": "Pizza Special",
+        "percentDiscount": 10
+    },
+    {
+        "id": "c10",
+        "couponId": "CHEF15",
+        "restaurantId": "r3",
+        "couponDescription": "Chef's Choice",
+        "percentDiscount": 15
+    },
+    {
+        "id": "c11",
+        "couponId": "YUMMY20",
+        "restaurantId": "r3",
+        "couponDescription": "Yummy Savings",
+        "percentDiscount": 20
+    },
+    {
+        "id": "c12",
+        "couponId": "ORDER25",
+        "restaurantId": "r3",
+        "couponDescription": "Big Order Discount",
+        "percentDiscount": 25
+    },
+    {
+        "id": "c13",
+        "couponId": "FRESH10",
+        "restaurantId": "r4",
+        "couponDescription": "Fresh Start",
+        "percentDiscount": 10
+    },
+    {
+        "id": "c14",
+        "couponId": "HUNGRY15",
+        "restaurantId": "r4",
+        "couponDescription": "Hungry Hours",
+        "percentDiscount": 15
+    },
+    {
+        "id": "c15",
+        "couponId": "TREAT20",
+        "restaurantId": "r4",
+        "couponDescription": "Special Treat",
+        "percentDiscount": 20
+    },
+    {
+        "id": "c16",
+        "couponId": "BONUS25",
+        "restaurantId": "r4",
+        "couponDescription": "Bonus Discount",
+        "percentDiscount": 25
+    }
+]

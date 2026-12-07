@@ -83,6 +83,15 @@ export const Header = () => {
                             >
                                 Hello {user?.name}!
                             </MenuItem>
+                            <MenuItem
+                                component={Link}
+                                to="/orders"
+                                onClick={() => setAnchorEl(null)}
+                            >
+                                {role === 'Owner'
+                                    ? 'Incoming orders'
+                                    : 'My orders'}
+                            </MenuItem>
                             <MenuItem onClick={handleLogout}>Logout</MenuItem>
                         </Menu>
                     </>

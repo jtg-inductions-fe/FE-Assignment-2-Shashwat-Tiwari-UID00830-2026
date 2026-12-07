@@ -19,5 +19,12 @@
         "email": "owner2@example.com",
         "password": "12345678",
         "role": "Owner"
+    },
+    {
+        "id": "u4",
+        "name": "Shashwat",
+        "email": "shashwat1@example.com",
+        "password": "12345678",
+        "role": "Customer"
     }
 ]

@@ -45,7 +45,7 @@ export const RestaurantDetailsContainer = () => {
     const cartItems = useSelector(CartItems);
     const categories = getCategories();
     const addToCart = (item: MenuItem) => {
-        if (!restaurant) return;
+        if (!restaurant || !user?.id) return;
         const inCart =
             cartItems.find((line) => line.item.id === item.id)?.quantity ?? 0;
         if (inCart >= item.stock) {
@@ -59,6 +59,7 @@ export const RestaurantDetailsContainer = () => {
                 restaurantId: restaurant?.id,
                 itemId: item.id,
                 stock: item.stock,
+                userId: user.id,
             }),
         );
         setMessage(`${item.name} added to cart`);
