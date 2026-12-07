@@ -14,7 +14,7 @@ export const PageRoot = styled('main')(({ theme }) => ({
 export const Searchbar = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(3),
+    gap: theme.spacing(4),
     [theme.breakpoints.up('md')]: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -50,4 +50,10 @@ export const PageHeader = styled(Box)(({ theme }) => ({
 
 export const Heading = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
+}));
+
+export const ButtonContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(4),
+    flexWrap: 'wrap',
 }));

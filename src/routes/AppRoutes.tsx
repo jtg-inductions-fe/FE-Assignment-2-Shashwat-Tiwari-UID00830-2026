@@ -6,19 +6,21 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 
 import {
     CART_ROUTE,
+    COUPONS_ROUTE,
     DISCOVER_ROUTE,
     LOGIN_ROUTE,
     ORDERS_ROUTE,
     REGISTER_ROUTE,
 } from '@/constant/index';
 import { Layout } from '@/layouts/Layout';
-import { Cart } from '@/pages/Cart.page';
+import { Cart } from '@/pages/Cart/Cart.page';
+import { CouponsPage } from '@/pages/Coupons/Coupons.page';
 import { DiscoverPage } from '@/pages/Discover/Discover.page';
 import { LoginPage } from '@/pages/Login/Login.page';
 import { NotFoundPage } from '@/pages/NotFound/NotFound.page';
-import { Orders } from '@/pages/Orders.page';
+import { Orders } from '@/pages/Orders/Orders.page';
 import { RegisterPage } from '@/pages/Register/Register.page';
-import RestaurantDetailsPage from '@/pages/RestaurantDetails/RestaurantDetails.page';
+import { RestaurantDetailsPage } from '@/pages/RestaurantDetails/RestaurantDetails.page';
 import { ProtectedRoute } from '@/routes/ProtectedRoutes';
 import { PublicRoute } from '@/routes/PublicRoutes';
 import { RootState } from '@/state/store';
@@ -53,6 +55,9 @@ export const AppRoutes = () => {
                 </Route>
                 <Route element={<ProtectedRoute allowedRoles={['Customer']} />}>
                     <Route path={CART_ROUTE} element={<Cart />} />
+                </Route>
+                <Route element={<ProtectedRoute allowedRoles={['Owner']} />}>
+                    <Route path={COUPONS_ROUTE} element={<CouponsPage />} />
                 </Route>
             </Route>
             <Route path="*" element={<NotFoundPage />} />

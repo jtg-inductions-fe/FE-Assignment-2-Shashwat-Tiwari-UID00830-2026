@@ -9,7 +9,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { Button, IconButton, Menu, MenuItem } from '@mui/material';
+import { Badge, Button, IconButton, Menu, MenuItem } from '@mui/material';
 
 import {
     ButtonStyles,
@@ -18,6 +18,7 @@ import {
     ProfileButton,
 } from '@/components/Header/Header.styles';
 import { logout } from '@/state/slices/authSlice';
+import { CartCount } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
 
 export const Header = () => {
@@ -26,12 +27,13 @@ export const Header = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const isCustomer = user?.role === 'Customer';
     const handleLogout = () => {
         setAnchorEl(null);
         dispatch(logout());
         void navigate('/login');
     };
+    const role = user?.role;
+    const cartCount = useSelector(CartCount);
     return (
         <HeaderStyle>
             <Logo to="/">
@@ -41,14 +43,19 @@ export const Header = () => {
             <ButtonStyles>
                 {isAuthenticated ? (
                     <>
-                        {isCustomer && (
+                        {role === 'Customer' && (
                             <IconButton
                                 component={Link}
                                 to="/cart"
                                 color="inherit"
-                                aria-label="Cart"
+                                aria-label={`Cart, ${cartCount} items`}
                             >
-                                <ShoppingCartIcon />
+                                <Badge
+                                    badgeContent={cartCount}
+                                    color="secondary"
+                                >
+                                    <ShoppingCartIcon />
+                                </Badge>
                             </IconButton>
                         )}
                         <ProfileButton
@@ -75,6 +82,15 @@ export const Header = () => {
                                 }}
                             >
                                 Hello {user?.name}!
+                            </MenuItem>
+                            <MenuItem
+                                component={Link}
+                                to="/orders"
+                                onClick={() => setAnchorEl(null)}
+                            >
+                                {role === 'Owner'
+                                    ? 'Incoming orders'
+                                    : 'My orders'}
                             </MenuItem>
                             <MenuItem onClick={handleLogout}>Logout</MenuItem>
                         </Menu>

@@ -3,6 +3,7 @@ export {
     HTML_FONT_SIZE,
     SCALING_FACTOR,
     BORDER_RADIUS,
+    CIRCLE_BORDER_RADIUS,
 } from './themeConstant';
 
 export {
@@ -11,4 +12,5 @@ export {
     LOGIN_ROUTE,
     REGISTER_ROUTE,
     ORDERS_ROUTE,
+    COUPONS_ROUTE,
 } from './RouteConstant';
