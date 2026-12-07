@@ -13,6 +13,7 @@ import {
     ItemsList,
     OrderContainer,
     SectionTitle,
+    StatusText,
     TotalRow,
 } from '@/components/Orders/Order.styles';
 import { OrderComponentProps } from '@/components/Orders/Orders.types';
@@ -35,15 +36,15 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                 <Accordion key={order.id}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                         <Box>
-                            <Typography>Order #{order.id}</Typography>
+                            <Typography>Order: #{order.id}</Typography>
 
                             <Typography variant="body1">
                                 {order.restaurantName}
                             </Typography>
 
-                            <Typography variant="body1">
+                            <StatusText variant="body1" status={order.status}>
                                 Status: {order.status}
-                            </Typography>
+                            </StatusText>
                         </Box>
                     </AccordionSummary>
 
@@ -68,7 +69,7 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                 {order.items.map((item) => (
                                     <ItemRow key={item.itemId}>
                                         <Typography>{item.name}</Typography>
-                                        <Typography color="text.secondary">
+                                        <Typography>
                                             x {item.quantity}
                                         </Typography>
                                     </ItemRow>

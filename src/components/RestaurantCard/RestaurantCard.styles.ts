@@ -62,4 +62,5 @@ export const OwnerActions = styled(Box)(({ theme }) => ({
 export const CardFooter = styled(Box)(() => ({
     display: 'flex',
     justifyContent: 'space-between',
+    alignItems: 'center',
 }));

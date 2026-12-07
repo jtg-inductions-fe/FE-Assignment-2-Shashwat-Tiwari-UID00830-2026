@@ -13,6 +13,19 @@ export const OrderContainer = styled(Box)(({ theme }) => ({
     gap: theme.spacing(5),
 }));
 
+export const StatusText = styled(Typography)<{ status: string }>(
+    ({ theme, status }) => ({
+        color:
+            status === 'Pending'
+                ? theme.palette.warning.main
+                : status === 'Rejected'
+                  ? theme.palette.error.main
+                  : status === 'Delivered'
+                    ? theme.palette.success.main
+                    : theme.palette.primary.main,
+    }),
+);
+
 export const AccordianContainer = styled(AccordionDetails)(({ theme }) => ({
     display: 'grid',
     gridTemplateColumns: '1fr',
@@ -21,7 +34,7 @@ export const AccordianContainer = styled(AccordionDetails)(({ theme }) => ({
     borderTop: theme.borders.Border,
     [theme.breakpoints.up('md')]: {
         gridTemplateColumns: '1fr 1fr',
-        gap: theme.spacing(10),
+        gap: theme.spacing(20),
     },
 }));
 
@@ -46,12 +59,13 @@ export const InfoRow = styled(Box)({
 export const ItemsList = styled('ul')(({ theme }) => ({
     padding: theme.spacing(1, 2),
     borderRadius: theme.shape.borderRadius,
+    backgroundColor: theme.palette.grey[200],
 }));
 
 export const ItemRow = styled('li')(({ theme }) => ({
     display: 'flex',
     justifyContent: 'space-between',
-    padding: theme.spacing(1, 0),
+    padding: theme.spacing(1),
 }));
 
 export const TotalRow = styled(InfoRow)(({ theme }) => ({

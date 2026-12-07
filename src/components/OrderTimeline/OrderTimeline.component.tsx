@@ -8,6 +8,7 @@ import {
     CompletedConnector,
     CompletedIndicator,
     CompletedStatusText,
+    OwnerTimelineActions,
     PendingConnector,
     PendingIndicator,
     PendingStatusText,
@@ -58,7 +59,7 @@ export const OrderTimeline = ({
             {isOwner && status !== 'Delivered' && (
                 <Box>
                     {status === 'Pending' && (
-                        <>
+                        <OwnerTimelineActions>
                             <Button
                                 variant="contained"
                                 color="success"
@@ -74,7 +75,7 @@ export const OrderTimeline = ({
                             >
                                 Reject Order
                             </Button>
-                        </>
+                        </OwnerTimelineActions>
                     )}
                     {status !== 'Pending' && nextStatus && (
                         <Button
