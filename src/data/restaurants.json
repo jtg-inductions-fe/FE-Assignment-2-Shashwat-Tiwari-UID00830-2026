@@ -9,8 +9,8 @@
         "rating": 4.4,
         "address": "Connaught Place, Delhi",
         "hours": {
-            "openHours": "11:00",
-            "closeHours": "23:00"
+            "openHours": "09:00",
+            "closeHours": "22:00"
         }
     },
     {
@@ -51,8 +51,8 @@
         "rating": 4.1,
         "address": "Saket, Delhi",
         "hours": {
-            "openHours": "11:00",
-            "closeHours": "23:00"
+            "openHours": "09:00",
+            "closeHours": "22:00"
         }
     }
 ]

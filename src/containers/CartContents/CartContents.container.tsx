@@ -73,10 +73,10 @@ export const CartContents = () => {
                 price: item.price,
                 quantity,
             })),
-            total: cartTotal,
+            itemTotal: cartTotal,
             discountAmount: discount,
-            subTotal: total,
             bookingFee,
+            finalTotal: Number(total.toFixed(2)),
             createdAt: new Date().toString(),
             status: 'Pending',
         };

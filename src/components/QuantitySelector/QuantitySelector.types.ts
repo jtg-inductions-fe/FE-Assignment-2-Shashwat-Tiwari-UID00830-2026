@@ -3,6 +3,7 @@
  */
 
 export interface QuantitySelectorProps {
+    isPlacing?: boolean;
     quantity: number;
     itemName: string;
     stock: number;

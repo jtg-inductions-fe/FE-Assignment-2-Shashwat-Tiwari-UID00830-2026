@@ -6,7 +6,7 @@
 import { useState } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
 import { RestaurantDetails } from '@/components/RestaurantDetails/RestaurantDetails.component';
 import { addItem, CartItems } from '@/state/slices/cartSlice';
@@ -25,7 +25,6 @@ export const RestaurantDetailsContainer = () => {
     );
     const menuItems = useSelector((state: RootState) => state.menu.items);
     const isCustomer = user?.role === 'Customer';
-    const isOwner = user?.role === 'Owner';
     const getCategories = () => {
         const grouped: Record<string, MenuItem[]> = {};
         menuItems
@@ -41,7 +40,6 @@ export const RestaurantDetailsContainer = () => {
     const cartRestaurantId = useSelector(
         (state: RootState) => state.cart.restaurantId,
     );
-
     const cartItems = useSelector(CartItems);
     const categories = getCategories();
     const addToCart = (item: MenuItem) => {
@@ -80,6 +78,10 @@ export const RestaurantDetailsContainer = () => {
         if (pendingItem) addToCart(pendingItem);
         setPendingItem(null);
     };
+    const isOwner = user?.role === 'Owner' && restaurant?.ownerId === user.id;
+    if (user?.role === 'Owner' && !isOwner) {
+        return <Navigate to="/discover" replace />;
+    }
     return (
         <RestaurantDetails
             restaurant={restaurant}

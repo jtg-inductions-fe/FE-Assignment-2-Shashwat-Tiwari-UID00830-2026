@@ -3,6 +3,8 @@
  */
 import { z } from 'zod';
 
+import { toMinutes } from '@/utils/hours';
+
 export const restaurantSchema = z
     .object({
         name: z.string().trim().min(2, 'Name must be atleast 2 Characters'),
@@ -13,8 +15,13 @@ export const restaurantSchema = z
         openHours: z.string().min(1, 'Opening time is required'),
         closeHours: z.string().min(1, 'Closing time is required'),
     })
-    .refine((values) => values.openHours < values.closeHours, {
-        message: 'Opening time must be before the closing time',
-    });
+    .refine(
+        (values) =>
+            toMinutes(values.openHours) !== toMinutes(values.closeHours),
+        {
+            message: 'Opening and closing times cannot be the same',
+            path: ['closeHours'],
+        },
+    );
 
 export type RestaurantFormValues = z.infer<typeof restaurantSchema>;

@@ -26,11 +26,27 @@ const formatTime = (time: string) => {
         hour12: true,
     });
 };
+/**
+ * This function converts the time into minutes
+ * @param time
+ * @returns The time in minutes
+ * */
+export const toMinutes = (time: string) => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+};
 
+/**
+ * This function returns the open status of restaurant
+ * @param hours - the store hours
+ * @returns {boolean} - Returns true/false based on the current time
+ */
 export const isOpen = (hours: StoreHours) => {
     const now = new Date();
-    const time = now.toTimeString().slice(0, 5);
-    return time >= hours.openHours && time < hours.closeHours;
+    const currentTime = now.getHours() * 60 + now.getMinutes();
+    const openTime = toMinutes(hours.openHours);
+    const closeTime = toMinutes(hours.closeHours);
+    return currentTime >= openTime && currentTime < closeTime;
 };
 
 /**
@@ -49,3 +65,15 @@ export const getOpenStatus = (hours: StoreHours) => {
             : `Closed now - opens ${formatTime(hours.openHours)}`,
     };
 };
+
+/**
+ * This function converts the Date into a user-readable date format.
+ * @param date
+ * @returns {Object} an object which contains the date in a readable format.
+ */
+export const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString('en-US', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+    });

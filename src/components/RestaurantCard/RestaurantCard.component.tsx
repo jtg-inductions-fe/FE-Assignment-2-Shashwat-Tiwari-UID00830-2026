@@ -4,9 +4,8 @@
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import ScheduleIcon from '@mui/icons-material/Schedule';
 import StarIcon from '@mui/icons-material/Star';
-import { IconButton } from '@mui/material';
+import { IconButton, Typography } from '@mui/material';
 
 import {
     CardBody,
@@ -47,15 +46,13 @@ export const RestaurantCard = ({
                             {FOOD_TYPE[restaurant.type]}
                         </FoodTypeLabel>
                         {Open ? (
-                            <ScheduleIcon
-                                color="success"
-                                aria-label="Restaurant is Open"
-                            />
+                            <Typography variant="body1" color="success.main">
+                                Open
+                            </Typography>
                         ) : (
-                            <ScheduleIcon
-                                color="error"
-                                aria-label="Restaurant is Closed"
-                            />
+                            <Typography variant="body1" color="error.main">
+                                Closed
+                            </Typography>
                         )}
                     </CardFooter>
                 </CardBody>
@@ -67,7 +64,7 @@ export const RestaurantCard = ({
                             onClick={() => onEdit(restaurant)}
                             aria-label="Edit restaurant"
                         >
-                            <EditIcon />
+                            <EditIcon color="warning" />
                         </IconButton>
                     )}
                     {onDelete && (
@@ -75,7 +72,7 @@ export const RestaurantCard = ({
                             onClick={() => onDelete(restaurant)}
                             aria-label="Delete restaurant"
                         >
-                            <DeleteIcon />
+                            <DeleteIcon color="error" />
                         </IconButton>
                     )}
                 </OwnerActions>

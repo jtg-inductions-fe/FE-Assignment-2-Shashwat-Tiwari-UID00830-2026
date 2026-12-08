@@ -29,7 +29,7 @@ export const saveToStorage = (key: string, value: unknown): void => {
     try {
         localStorage.setItem(key, JSON.stringify(value));
     } catch {
-        throw new Error();
+        throw new Error('Failed to save data to local storage');
     }
 };
 

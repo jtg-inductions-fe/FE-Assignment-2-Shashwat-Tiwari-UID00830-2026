@@ -138,6 +138,7 @@ export const CartContentsComponent = ({
                                 </LineTop>
                                 <LineBottom>
                                     <QuantitySelector
+                                        isPlacing={isPlacing}
                                         quantity={quantity}
                                         itemName={item.name}
                                         stock={item.stock}
@@ -168,13 +169,10 @@ export const CartContentsComponent = ({
             <CartSummary>
                 <Summary>
                     <SummaryRow>
-                        <Typography>Total</Typography>
+                        <Typography>Subtotal</Typography>
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
-                    <SummaryRow>
-                        <Muted>Booking fee</Muted>
-                        <Typography>{formatPrice(bookingFee)}</Typography>
-                    </SummaryRow>
+
                     {appliedCoupon && (
                         <SummaryRow>
                             <Muted>
@@ -184,11 +182,18 @@ export const CartContentsComponent = ({
                             <Typography>-{formatPrice(discount)}</Typography>
                         </SummaryRow>
                     )}
+
+                    <SummaryRow>
+                        <Muted>Booking fee</Muted>
+                        <Typography>{formatPrice(bookingFee)}</Typography>
+                    </SummaryRow>
+
                     <TotalRow>
                         <Typography>Total</Typography>
                         <Typography>{formatPrice(discountedTotal)}</Typography>
                     </TotalRow>
                 </Summary>
+
                 <Accordion>
                     <AccordionSummary
                         expandIcon={<ExpandMoreIcon />}

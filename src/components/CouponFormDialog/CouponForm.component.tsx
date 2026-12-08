@@ -28,6 +28,12 @@ export const CouponFormDialog = ({
     onSubmit,
     coupon,
 }: CouponFormProps) => {
+    const EMPTY_VALUES: CouponFormValues = {
+        restaurantId: '',
+        couponId: '',
+        couponDescription: '',
+        percentDiscount: 1,
+    };
     const {
         register,
         handleSubmit,
@@ -35,12 +41,7 @@ export const CouponFormDialog = ({
         reset,
     } = useForm<CouponFormValues>({
         resolver: zodResolver(couponSchema),
-        defaultValues: {
-            restaurantId: '',
-            couponId: '',
-            couponDescription: '',
-            percentDiscount: 1,
-        },
+        defaultValues: EMPTY_VALUES,
     });
     const handleFormSubmit = (data: CouponFormValues) => {
         const couponData = {
@@ -65,7 +66,9 @@ export const CouponFormDialog = ({
             <DialogTitle>{coupon ? 'Edit Coupon' : 'Add Coupon'}</DialogTitle>
             <DialogContent>
                 <DialogForm
-                    onSubmit={() => void handleSubmit(handleFormSubmit)}
+                    onSubmit={(event) =>
+                        void handleSubmit(handleFormSubmit)(event)
+                    }
                 >
                     <TextField
                         select

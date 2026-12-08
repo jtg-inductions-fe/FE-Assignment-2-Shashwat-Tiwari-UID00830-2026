@@ -76,10 +76,7 @@ export const CouponsComponent = ({
                             (item) => item.id === coupon.restaurantId,
                         );
                         return (
-                            <CouponCard
-                                key={coupon.couponId}
-                                variant="outlined"
-                            >
+                            <CouponCard key={coupon.id} variant="outlined">
                                 <CouponContent>
                                     <CouponHeader>
                                         <CouponCode>
@@ -122,28 +119,28 @@ export const CouponsComponent = ({
                             </CouponCard>
                         );
                     })}
-                    <CouponFormDialog
-                        open={open}
-                        restaurants={restaurants}
-                        coupon={selectedCoupon}
-                        onClose={() => setOpen(false)}
-                        onSubmit={selectedCoupon ? updateCoupon : addCoupon}
-                    />
-                    <ConfirmDialog
-                        open={Boolean(couponToDelete)}
-                        title="Delete Coupon?"
-                        message={`Are you sure you want to delete the coupon "${couponToDelete?.couponId}"? This action cannot be undone.`}
-                        confirmLabel="Delete"
-                        onCancel={() => setCouponToDelete(null)}
-                        onConfirm={() => {
-                            if (couponToDelete) {
-                                deleteCoupon(couponToDelete);
-                                setCouponToDelete(null);
-                            }
-                        }}
-                    />
                 </CouponContainer>
             )}
+            <CouponFormDialog
+                open={open}
+                restaurants={restaurants}
+                coupon={selectedCoupon}
+                onClose={() => setOpen(false)}
+                onSubmit={selectedCoupon ? updateCoupon : addCoupon}
+            />
+            <ConfirmDialog
+                open={Boolean(couponToDelete)}
+                title="Delete Coupon?"
+                message={`Are you sure you want to delete the coupon "${couponToDelete?.couponId}"? This action cannot be undone.`}
+                confirmLabel="Delete"
+                onCancel={() => setCouponToDelete(null)}
+                onConfirm={() => {
+                    if (couponToDelete) {
+                        deleteCoupon(couponToDelete);
+                        setCouponToDelete(null);
+                    }
+                }}
+            />
         </Page>
     );
 };

@@ -1,6 +1,7 @@
 /**
  * This file contains the styles for the Restaurant details page
  */
+import EditIcon from '@mui/icons-material/Edit';
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material';
 
@@ -119,4 +120,23 @@ export const Rating = styled(Typography)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     gap: theme.spacing(2),
+}));
+
+export const NameContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    marginRight: theme.spacing(2),
+}));
+
+export const BackButtonText = styled('span')(({ theme }) => ({
+    display: 'none',
+    [theme.breakpoints.up('lg')]: {
+        display: 'inline-block',
+    },
+}));
+
+export const EditIconContainer = styled(EditIcon)(({ theme }) => ({
+    [theme.breakpoints.up('lg')]: {
+        display: 'none',
+    },
 }));

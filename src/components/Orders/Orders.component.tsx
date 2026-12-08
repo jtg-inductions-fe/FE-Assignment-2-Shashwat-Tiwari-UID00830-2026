@@ -18,6 +18,7 @@ import {
 } from '@/components/Orders/Order.styles';
 import { OrderComponentProps } from '@/components/Orders/Orders.types';
 import { OrderTimelineContainer } from '@/containers/OrderTimeline/OrderTimeline.container';
+import { formatDate } from '@/utils/hours';
 export const Orders = ({ orders, user }: OrderComponentProps) => {
     if (orders.length === 0) {
         return (
@@ -35,7 +36,7 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
             {orders.map((order) => (
                 <Accordion key={order.id}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                        <Box>
+                        <Box width="100%">
                             <Typography>Order: #{order.id}</Typography>
 
                             <Typography variant="body1">
@@ -45,6 +46,16 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             <StatusText variant="body1" status={order.status}>
                                 Status: {order.status}
                             </StatusText>
+
+                            <InfoRow>
+                                <Typography color="text.secondary">
+                                    {formatDate(order.createdAt)}
+                                </Typography>
+
+                                <Typography fontWeight={600}>
+                                    ₹{order.finalTotal - order.discountAmount}
+                                </Typography>
+                            </InfoRow>
                         </Box>
                     </AccordionSummary>
 
@@ -78,7 +89,7 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             <InfoRow>
                                 <Typography fontWeight={400}>Total</Typography>
                                 <Typography fontWeight={400}>
-                                    ₹{order.total}
+                                    ₹{order.itemTotal}
                                 </Typography>
                             </InfoRow>
                             <InfoRow>
@@ -102,7 +113,7 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                     SubTotal
                                 </Typography>
                                 <Typography fontWeight={600}>
-                                    ₹{order.subTotal - order.discountAmount}
+                                    ₹{order.finalTotal - order.discountAmount}
                                 </Typography>
                             </TotalRow>
                         </DetailsSection>

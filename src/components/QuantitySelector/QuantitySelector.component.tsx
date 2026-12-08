@@ -6,6 +6,7 @@ import { Qty, QtyControl } from './QuantitySelector.styles';
 import { QuantitySelectorProps } from './QuantitySelector.types';
 
 export const QuantitySelector = ({
+    isPlacing,
     quantity,
     itemName,
     stock,
@@ -16,6 +17,7 @@ export const QuantitySelector = ({
             size="small"
             aria-label={`Decrease Quantity of ${itemName}`}
             onClick={() => onChangeQuantity(-1)}
+            disabled={isPlacing}
         >
             <RemoveIcon fontSize="small" />
         </IconButton>
@@ -25,7 +27,7 @@ export const QuantitySelector = ({
         <IconButton
             size="small"
             aria-label={`Increase Quantity of ${itemName}`}
-            disabled={quantity >= stock}
+            disabled={quantity >= stock || isPlacing}
             onClick={() => onChangeQuantity(1)}
         >
             <AddIcon fontSize="small" />

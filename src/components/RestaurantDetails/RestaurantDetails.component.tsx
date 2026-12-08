@@ -17,23 +17,27 @@ import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
 import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
 import {
     Address,
+    BackButtonText,
     Banner,
     BannerActions,
     BannerImage,
     BannerInfo,
     CategoryTitle,
     Details,
+    EditIconContainer,
     ItemGrid,
     MenuHeader,
+    NameContainer,
     PageRoot,
     Rating,
     Section,
 } from '@/components/RestaurantDetails/RestaurantDetails.styles';
 import { RestaurantDetailsProps } from '@/components/RestaurantDetails/RestaurantDetails.types';
-import { StoreHourDialog } from '@/components/StoreHoursDialog/StoreHourDialog.component';
 import { deleteMenuItem } from '@/state/slices/menuSlice';
 import { MenuItem } from '@/state/types/menuSlice.types';
 import { getOpenStatus } from '@/utils/hours';
+
+import { RestaurantFormDialog } from '../RestaurantFormDialog';
 
 export const RestaurantDetails = ({
     restaurant,
@@ -53,7 +57,7 @@ export const RestaurantDetails = ({
     const [itemFormOpen, setItemFormOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<MenuItem | null>(null);
-    const [hoursOpen, setHoursOpen] = useState(false);
+    const [editDetails, setEditDetails] = useState(false);
     if (!restaurant) {
         return (
             <PageRoot>
@@ -64,6 +68,7 @@ export const RestaurantDetails = ({
             </PageRoot>
         );
     }
+    const ownerId = restaurant.ownerId;
     const status = getOpenStatus(restaurant.hours);
     const openAddItem = () => {
         setEditingItem(null);
@@ -84,7 +89,20 @@ export const RestaurantDetails = ({
             <Banner>
                 <BannerImage src={restaurant.image} alt={restaurant.name} />
                 <BannerInfo>
-                    <Typography variant="h3">{restaurant.name}</Typography>
+                    <NameContainer>
+                        <Typography variant="h3">{restaurant.name}</Typography>
+                        {isOwner && (
+                            <Button
+                                variant="contained"
+                                onClick={() => setEditDetails(true)}
+                            >
+                                <EditIconContainer />
+                                <BackButtonText>
+                                    Edit Restaurants Details
+                                </BackButtonText>
+                            </Button>
+                        )}
+                    </NameContainer>
                     <Details>
                         <Typography variant="body1">
                             Cuisine: {restaurant.cuisine}
@@ -101,16 +119,6 @@ export const RestaurantDetails = ({
                     </Details>
                     <BannerActions>
                         <Typography variant="body1">{status.label}</Typography>
-                        {isOwner && (
-                            <Button
-                                variant="contained"
-                                color="primary"
-                                size="small"
-                                onClick={() => setHoursOpen(true)}
-                            >
-                                Edit Store Hours
-                            </Button>
-                        )}
                     </BannerActions>
                 </BannerInfo>
             </Banner>
@@ -170,10 +178,11 @@ export const RestaurantDetails = ({
                         onConfirm={onDeleteItem}
                         onCancel={() => setDeleteTarget(null)}
                     />
-                    <StoreHourDialog
-                        open={hoursOpen}
+                    <RestaurantFormDialog
+                        open={editDetails}
                         restaurant={restaurant}
-                        onClose={() => setHoursOpen(false)}
+                        ownerId={ownerId}
+                        onClose={() => setEditDetails(false)}
                         onSaved={setMessage}
                     />
                 </>

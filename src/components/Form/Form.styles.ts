@@ -9,7 +9,7 @@ export const PageRoot = styled('div')(({ theme }) => ({
     ...theme.mixins.flexCenter(),
     padding: theme.spacing(4, 2),
     backgroundColor: theme.palette.primary.contrastText,
-    height: '90vh',
+    minHeight: '90vh',
 }));
 
 export const FormCard = styled(Box)(({ theme }) => ({

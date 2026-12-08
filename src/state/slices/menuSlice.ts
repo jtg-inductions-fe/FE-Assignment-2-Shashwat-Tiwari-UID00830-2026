@@ -37,6 +37,15 @@ const menuSlice = createSlice({
                 if (item) item.stock = Math.max(0, item.stock - quantity);
             });
         },
+        increaseStock: (
+            state,
+            action: PayloadAction<{ itemId: string; quantity: number }[]>,
+        ) => {
+            action.payload.forEach(({ itemId, quantity }) => {
+                const item = state.items.find((i) => i.id === itemId);
+                if (item) item.stock += quantity;
+            });
+        },
     },
 });
 
@@ -46,5 +55,6 @@ export const {
     deleteMenuItem,
     deleteMenuItemsByRestaurant,
     decreaseStock,
+    increaseStock,
 } = menuSlice.actions;
 export default menuSlice.reducer;

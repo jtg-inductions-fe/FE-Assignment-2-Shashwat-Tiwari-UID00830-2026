@@ -38,6 +38,8 @@ import { useDebounce } from '@/hooks/useDebounce';
 import { Restaurant } from '@/state/types/restaurantSlice.types';
 
 export const Discover = ({
+    setError,
+    error,
     user,
     restaurants,
     onDeleteRestaurant,
@@ -168,6 +170,15 @@ export const Discover = ({
             >
                 <Alert severity="success" variant="filled">
                     {message}
+                </Alert>
+            </Snackbar>
+            <Snackbar
+                open={error !== ''}
+                autoHideDuration={3000}
+                onClose={() => setError('')}
+            >
+                <Alert severity="error" variant="filled">
+                    {error}
                 </Alert>
             </Snackbar>
         </PageRoot>
