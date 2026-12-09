@@ -13,6 +13,7 @@ import {
     ItemRow,
     ItemsList,
     OrderContainer,
+    OrderDetailsContainer,
     SectionTitle,
     StatusText,
     TotalRow,
@@ -39,15 +40,22 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                 <Accordion key={order.id}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                         <Box width="100%">
+                            <OrderDetailsContainer>
+                                <Typography
+                                    variant="body1"
+                                    color="primary"
+                                    fontWeight="Bold"
+                                >
+                                    {order.restaurantName}
+                                </Typography>
+                                <StatusText
+                                    variant="body1"
+                                    status={order.status}
+                                >
+                                    {order.status}
+                                </StatusText>
+                            </OrderDetailsContainer>
                             <Typography>Order: #{order.id}</Typography>
-
-                            <Typography variant="body1">
-                                {order.restaurantName}
-                            </Typography>
-
-                            <StatusText variant="body1" status={order.status}>
-                                Status: {order.status}
-                            </StatusText>
 
                             <InfoRow>
                                 <Typography color="text.secondary">
@@ -66,10 +74,10 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             <SectionTitle>Order Details</SectionTitle>
                             {user?.role === 'Owner' && (
                                 <InfoRow>
-                                    <Typography color="text.secondary">
+                                    <Typography color="text.primary">
                                         Customer
                                     </Typography>
-                                    <Typography fontWeight={500}>
+                                    <Typography fontWeight="Bold">
                                         {order.customerName}
                                     </Typography>
                                 </InfoRow>
@@ -89,7 +97,9 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                 ))}
                             </ItemsList>
                             <InfoRow>
-                                <Typography fontWeight={400}>Total</Typography>
+                                <Typography fontWeight={400}>
+                                    Item Total
+                                </Typography>
                                 <Typography fontWeight={400}>
                                     ₹{order.itemTotal}
                                 </Typography>
@@ -112,7 +122,7 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             </InfoRow>
                             <TotalRow>
                                 <Typography fontWeight={600}>
-                                    SubTotal
+                                    Grand Total
                                 </Typography>
                                 <Typography fontWeight={600}>
                                     ₹{order.finalTotal - order.discountAmount}

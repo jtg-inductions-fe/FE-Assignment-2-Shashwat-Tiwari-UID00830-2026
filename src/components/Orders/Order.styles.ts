@@ -47,7 +47,7 @@ export const DetailsSection = styled(Box)(({ theme }) => ({
 export const SectionTitle = styled(Typography)(({ theme }) => ({
     fontSize: theme.typography.pxToRem(13),
     fontWeight: theme.typography.fontWeightBold,
-    color: theme.palette.text.secondary,
+    color: theme.palette.text.primary,
 }));
 
 export const InfoRow = styled(Box)({
@@ -71,4 +71,9 @@ export const ItemRow = styled('li')(({ theme }) => ({
 export const TotalRow = styled(InfoRow)(({ theme }) => ({
     paddingTop: theme.spacing(2),
     borderTop: theme.borders.Border,
+}));
+
+export const OrderDetailsContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(4),
 }));

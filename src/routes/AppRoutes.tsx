@@ -57,7 +57,10 @@ export const AppRoutes = () => {
                     <Route path={CART_ROUTE} element={<Cart />} />
                 </Route>
                 <Route element={<ProtectedRoute allowedRoles={['Owner']} />}>
-                    <Route path={COUPONS_ROUTE} element={<CouponsPage />} />
+                    <Route
+                        path={`${DISCOVER_ROUTE}/:id${COUPONS_ROUTE}`}
+                        element={<CouponsPage />}
+                    />
                 </Route>
             </Route>
             <Route path="*" element={<NotFoundPage />} />

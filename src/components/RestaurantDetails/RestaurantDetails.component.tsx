@@ -5,7 +5,7 @@
 import { useState } from 'react';
 
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
@@ -32,10 +32,14 @@ import {
     PageRoot,
     Rating,
     Section,
+    Toolkit,
 } from '@/components/RestaurantDetails/RestaurantDetails.styles';
+import { COUPONS_ROUTE, DISCOVER_ROUTE } from '@/constant';
 import { deleteMenuItem } from '@/state/slices/menuSlice';
 import { MenuItem } from '@/state/types/menuSlice.types';
 import { getOpenStatus } from '@/utils/hours';
+
+import { ButtonContainer } from '../Discover/Discover.styles';
 
 export const RestaurantDetails = ({
     restaurant,
@@ -51,7 +55,9 @@ export const RestaurantDetails = ({
     warning,
     setWarning,
 }: RestaurantDetailsProps) => {
+    const { id } = useParams();
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const [itemFormOpen, setItemFormOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<MenuItem | null>(null);
@@ -92,12 +98,27 @@ export const RestaurantDetails = ({
                             {restaurant.name}
                         </Typography>
                         {isOwner && (
-                            <IconButtonContainer
-                                onClick={() => setEditDetails(true)}
-                                aria-label="edit details"
-                            >
-                                <EditIcon />
-                            </IconButtonContainer>
+                            <Toolkit>
+                                <Button
+                                    variant="contained"
+                                    color="primary"
+                                    size="medium"
+                                    startIcon={<AddIcon />}
+                                    onClick={() =>
+                                        void navigate(
+                                            `${DISCOVER_ROUTE}/${id}/${COUPONS_ROUTE}`,
+                                        )
+                                    }
+                                >
+                                    Coupons
+                                </Button>
+                                <IconButtonContainer
+                                    onClick={() => setEditDetails(true)}
+                                    aria-label="edit details"
+                                >
+                                    <EditIcon />
+                                </IconButtonContainer>
+                            </Toolkit>
                         )}
                     </NameContainer>
                     <Details>
@@ -124,14 +145,16 @@ export const RestaurantDetails = ({
                     <Typography variant="h3" component="h2">
                         Menu
                     </Typography>
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        startIcon={<AddIcon />}
-                        onClick={openAddItem}
-                    >
-                        Add Menu Item
-                    </Button>
+                    <ButtonContainer>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            startIcon={<AddIcon />}
+                            onClick={openAddItem}
+                        >
+                            Add Menu Item
+                        </Button>
+                    </ButtonContainer>
                 </MenuHeader>
             )}
             {categories.length === 0 ? (
@@ -195,6 +218,10 @@ export const RestaurantDetails = ({
                 open={message !== ''}
                 autoHideDuration={3000}
                 onClose={() => setMessage('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="success" variant="filled">
                     {message}
@@ -215,6 +242,10 @@ export const RestaurantDetails = ({
                 open={warning !== ''}
                 autoHideDuration={3000}
                 onClose={() => setWarning('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="warning" variant="filled">
                     {warning}

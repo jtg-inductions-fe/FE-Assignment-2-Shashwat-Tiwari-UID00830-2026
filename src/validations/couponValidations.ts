@@ -4,7 +4,6 @@
 import { z } from 'zod';
 
 export const couponSchema = z.object({
-    restaurantId: z.string().min(1, 'Please select a restaurant'),
     couponId: z.string().trim().min(5, 'A 5 Character Coupon ID is required'),
     couponDescription: z.string().trim().min(1, 'Description is required'),
     percentDiscount: z

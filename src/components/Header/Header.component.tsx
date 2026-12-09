@@ -9,7 +9,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { Badge, Button, IconButton, Menu, MenuItem } from '@mui/material';
+import { Badge, IconButton, Menu, MenuItem } from '@mui/material';
 
 import {
     ButtonStyles,
@@ -102,26 +102,7 @@ export const Header = () => {
                         </Menu>
                     </>
                 ) : (
-                    <>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            size="large"
-                            component={Link}
-                            to="/login"
-                        >
-                            Log In
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            size="large"
-                            component={Link}
-                            to="/register"
-                        >
-                            Sign Up
-                        </Button>
-                    </>
+                    <></>
                 )}
             </ButtonStyles>
         </HeaderStyle>

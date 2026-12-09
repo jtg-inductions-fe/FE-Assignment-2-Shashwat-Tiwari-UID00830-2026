@@ -111,6 +111,8 @@ export const MenuItemFormDialog = ({
                     <TextField
                         {...register('description')}
                         label="Description"
+                        multiline
+                        rows={1}
                         error={Boolean(errors.description)}
                         helperText={errors.description?.message}
                     />

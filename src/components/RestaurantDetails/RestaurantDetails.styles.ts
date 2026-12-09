@@ -133,9 +133,25 @@ export const EditButtonText = styled('span')(({ theme }) => ({
 export const IconButtonContainer = styled(IconButton)(({ theme }) => ({
     backgroundColor: theme.palette.primary.main,
     color: theme.palette.primary.contrastText,
-    borderRadius: 0,
+    height: theme.typography.pxToRem(40),
+    width: theme.typography.pxToRem(40),
+    borderRadius: theme.customShape.circularBorderRadius,
+    '&:hover': {
+        backgroundColor: theme.palette.primary.dark,
+    },
+}));
+
+export const ButtonContainer = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(10),
+}));
+
+export const Toolkit = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(4),
+    alignItems: 'center',
     [theme.breakpoints.up('md')]: {
         position: 'relative',
-        top: -50,
+        top: -60,
     },
 }));

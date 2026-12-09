@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useParams } from 'react-router-dom';
 
-import { RestaurantDetails } from '@/components/RestaurantDetails/RestaurantDetails.component';
+import { RestaurantDetails } from '@/components';
 import { addItem, CartItems } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
 import { MenuItem } from '@/state/types/menuSlice.types';

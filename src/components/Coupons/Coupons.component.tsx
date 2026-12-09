@@ -1,5 +1,8 @@
 import { useState } from 'react';
 
+import { useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { Box, Button, IconButton, Typography } from '@mui/material';
@@ -8,6 +11,7 @@ import { ConfirmDialog } from '@/components';
 import { CouponFormDialog } from '@/components';
 import { CouponProps } from '@/components';
 import { EmptyState } from '@/components';
+import { RootState } from '@/state/store';
 import { Coupon } from '@/state/types/couponSlice.types';
 
 import {
@@ -16,7 +20,6 @@ import {
     CouponContainer,
     CouponContent,
     CouponHeader,
-    CouponRestaurant,
     CouponsPageHeader,
     DiscountChip,
     Page,
@@ -33,9 +36,13 @@ export const CouponsComponent = ({
     updateCoupon,
     deleteCoupon,
 }: CouponProps) => {
+    const { id } = useParams<{ id: string }>();
     const [open, setOpen] = useState(false);
     const [selectedCoupon, setSelectedCoupon] = useState<Coupon | undefined>();
     const [couponToDelete, setCouponToDelete] = useState<Coupon | null>(null);
+    const restaurant = useSelector((state: RootState) =>
+        state.restaurants.items.find((r) => r.id === id),
+    );
     const handleAddClick = () => {
         if (restaurants.length === 0) return;
         setSelectedCoupon(undefined);
@@ -49,8 +56,11 @@ export const CouponsComponent = ({
     return (
         <Page>
             <CouponsPageHeader>
-                <Typography variant="h3" component="h1" color="primary">
-                    Manage Coupons
+                <Typography variant="h3" component="h1" color="secondary.dark">
+                    Manage Coupons for&nbsp;
+                    <Typography component="span" variant="h3" color="primary">
+                        {restaurant?.name}
+                    </Typography>
                 </Typography>
                 <Box>
                     <Button
@@ -73,65 +83,52 @@ export const CouponsComponent = ({
                 </EmptyState>
             ) : (
                 <CouponContainer>
-                    {coupons.map((coupon) => {
-                        const restaurant = restaurants.find(
-                            (item) => item.id === coupon.restaurantId,
-                        );
-                        return (
-                            <CouponCard key={coupon.id} variant="outlined">
-                                <CouponContent>
-                                    <CouponHeader>
-                                        <CouponCode>
-                                            {coupon.couponId}
-                                        </CouponCode>
-                                        <DiscountChip
-                                            label={`${coupon.percentDiscount}% OFF`}
-                                            color="success"
-                                            size="small"
-                                        />
-                                    </CouponHeader>
-
-                                    <CouponDescription>
-                                        {coupon.couponDescription}
-                                    </CouponDescription>
-
-                                    <CouponRestaurant>
-                                        Restaurant: {restaurant?.name}
-                                    </CouponRestaurant>
-                                </CouponContent>
-
-                                <CouponActions>
-                                    <IconButton
+                    {coupons.map((coupon) => (
+                        <CouponCard key={coupon.id} variant="outlined">
+                            <CouponContent>
+                                <CouponHeader>
+                                    <CouponCode>{coupon.couponId}</CouponCode>
+                                    <DiscountChip
+                                        label={`${coupon.percentDiscount}% OFF`}
+                                        color="success"
                                         size="small"
-                                        aria-label="Edit coupon"
-                                        onClick={() => handleEditClick(coupon)}
-                                    >
-                                        <EditIcon
-                                            fontSize="small"
-                                            color="warning"
-                                        />
-                                    </IconButton>
-                                    <IconButton
-                                        size="small"
-                                        aria-label="Delete coupon"
-                                        onClick={() =>
-                                            setCouponToDelete(coupon)
-                                        }
-                                    >
-                                        <DeleteIcon
-                                            fontSize="small"
-                                            color="error"
-                                        />
-                                    </IconButton>
-                                </CouponActions>
-                            </CouponCard>
-                        );
-                    })}
+                                    />
+                                </CouponHeader>
+
+                                <CouponDescription>
+                                    {coupon.couponDescription}
+                                </CouponDescription>
+                            </CouponContent>
+
+                            <CouponActions>
+                                <IconButton
+                                    size="small"
+                                    aria-label="Edit coupon"
+                                    onClick={() => handleEditClick(coupon)}
+                                >
+                                    <EditIcon
+                                        fontSize="small"
+                                        color="warning"
+                                    />
+                                </IconButton>
+                                <IconButton
+                                    size="small"
+                                    aria-label="Delete coupon"
+                                    onClick={() => setCouponToDelete(coupon)}
+                                >
+                                    <DeleteIcon
+                                        fontSize="small"
+                                        color="error"
+                                    />
+                                </IconButton>
+                            </CouponActions>
+                        </CouponCard>
+                    ))}
                 </CouponContainer>
             )}
             <CouponFormDialog
+                restaurantId={id!}
                 open={open}
-                restaurants={restaurants}
                 coupon={selectedCoupon}
                 onClose={() => setOpen(false)}
                 onSubmit={selectedCoupon ? updateCoupon : addCoupon}

@@ -10,6 +10,7 @@ import { FormComponent } from '@/components';
 import { RegisterProps } from '@/components';
 import { Form } from '@/components/Form/Form.styles';
 import { RadioGroupStyles } from '@/components/Register/Register.styles';
+import { LOGIN_ROUTE } from '@/constant';
 import { RegisterFormValues, registerSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -48,7 +49,7 @@ export const Register = ({ onRegister }: RegisterProps) => {
             subtitle="Sign up to start ordering"
             footer={
                 <>
-                    Already a member? <Link to="/login">Log in</Link>
+                    Already a member? <Link to={LOGIN_ROUTE}>Log in</Link>
                 </>
             }
         >

@@ -19,7 +19,7 @@
         "name": "Green Bowl",
         "cuisine": "Healthy",
         "type": "veg",
-        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
         "rating": 4.2,
         "address": "Hauz Khas, Delhi",
         "hours": {
@@ -47,12 +47,124 @@
         "name": "Pizza Corner",
         "cuisine": "Italian",
         "type": "veg",
-        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
         "rating": 4.1,
         "address": "Saket, Delhi",
         "hours": {
             "openHours": "09:00",
             "closeHours": "22:00"
+        }
+    },
+    {
+        "id": "r5",
+        "ownerId": "u4",
+        "name": "Burger Hub",
+        "cuisine": "American",
+        "type": "non-veg",
+        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "rating": 4.3,
+        "address": "Connaught Place, Delhi",
+        "hours": {
+            "openHours": "10:00",
+            "closeHours": "23:00"
+        }
+    },
+    {
+        "id": "r6",
+        "ownerId": "u5",
+        "name": "Green Bowl",
+        "cuisine": "Healthy",
+        "type": "veg",
+        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "rating": 4.5,
+        "address": "Hauz Khas, Delhi",
+        "hours": {
+            "openHours": "08:00",
+            "closeHours": "21:00"
+        }
+    },
+    {
+        "id": "r7",
+        "ownerId": "u6",
+        "name": "Sushi Station",
+        "cuisine": "Japanese",
+        "type": "non-veg",
+        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "rating": 4.6,
+        "address": "Vasant Kunj, Delhi",
+        "hours": {
+            "openHours": "12:00",
+            "closeHours": "23:00"
+        }
+    },
+    {
+        "id": "r8",
+        "ownerId": "u7",
+        "name": "Spice Route",
+        "cuisine": "Indian",
+        "type": "veg",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
+        "rating": 4.2,
+        "address": "Lajpat Nagar, Delhi",
+        "hours": {
+            "openHours": "11:00",
+            "closeHours": "22:30"
+        }
+    },
+    {
+        "id": "r9",
+        "ownerId": "u8",
+        "name": "Taco Fiesta",
+        "cuisine": "Mexican",
+        "type": "non-veg",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
+        "rating": 4.4,
+        "address": "Greater Kailash, Delhi",
+        "hours": {
+            "openHours": "11:00",
+            "closeHours": "23:00"
+        }
+    },
+    {
+        "id": "r10",
+        "ownerId": "u9",
+        "name": "The Pasta House",
+        "cuisine": "Italian",
+        "type": "veg",
+        "image": "https://www.saveur.com/uploads/2013/04/JTPSD2ONPYISBHIP4CJ5HDW55A_01.webp?format=auto&optimize=high&width=1440",
+        "rating": 4.3,
+        "address": "Rajouri Garden, Delhi",
+        "hours": {
+            "openHours": "10:00",
+            "closeHours": "22:00"
+        }
+    },
+    {
+        "id": "r11",
+        "ownerId": "u10",
+        "name": "Dragon Wok",
+        "cuisine": "Chinese",
+        "type": "non-veg",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
+        "rating": 4.1,
+        "address": "Dwarka, Delhi",
+        "hours": {
+            "openHours": "11:30",
+            "closeHours": "22:30"
+        }
+    },
+    {
+        "id": "r12",
+        "ownerId": "u11",
+        "name": "South Spice",
+        "cuisine": "South Indian",
+        "type": "veg",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW8wJcBUPX9sNooHCjqKOtsQN-yE1scd1NXXAxxC6nyA&s",
+        "rating": 4.7,
+        "address": "Janakpuri, Delhi",
+        "hours": {
+            "openHours": "07:00",
+            "closeHours": "21:00"
         }
     }
 ]

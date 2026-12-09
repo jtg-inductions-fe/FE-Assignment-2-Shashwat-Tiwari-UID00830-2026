@@ -1,9 +1,7 @@
 /**
  * This file contains the rendering logic and UI for the Discover page.
  */
-import { useState } from 'react';
-
-import { Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 
 import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from '@mui/icons-material/Search';
@@ -21,7 +19,6 @@ import { EmptyState } from '@/components';
 import { RestaurantCard } from '@/components';
 import { RestaurantFormDialog } from '@/components';
 import {
-    ButtonContainer,
     CardGrid,
     PageHeader,
     PageRoot,
@@ -33,7 +30,6 @@ import {
     DiscoverProps,
     FoodFilter,
 } from '@/components/Discover/Discover.types';
-import { COUPONS_ROUTE } from '@/constant';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Restaurant } from '@/state/types/restaurantSlice.types';
 
@@ -54,12 +50,17 @@ export const Discover = ({
     const debouncedSearch = useDebounce(search);
     const term = debouncedSearch.trim().toLowerCase();
 
-    const results = restaurants.filter((restaurant) => {
-        if (isOwner && restaurant.ownerId !== user?.id) return false;
-        if (filter === 'veg' && restaurant.type !== 'veg') return false;
-        if (filter === 'non-veg' && restaurant.type !== 'non-veg') return false;
-        return restaurant.name.toLowerCase().includes(term);
-    });
+    const results = useMemo(
+        () =>
+            restaurants.filter((restaurant) => {
+                if (isOwner && restaurant.ownerId !== user?.id) return false;
+                if (filter === 'veg' && restaurant.type !== 'veg') return false;
+                if (filter === 'non-veg' && restaurant.type !== 'non-veg')
+                    return false;
+                return restaurant.name.toLowerCase().includes(term);
+            }),
+        [restaurants, isOwner, user?.id, filter, term],
+    );
 
     const openAdd = () => {
         setEditing(null);
@@ -83,25 +84,14 @@ export const Discover = ({
                     {isOwner ? 'Your restaurants' : 'Restaurants'}
                 </Typography>
                 {isOwner && (
-                    <ButtonContainer>
-                        <Button
-                            component={Link}
-                            to={COUPONS_ROUTE}
-                            variant="contained"
-                            color="secondary"
-                            startIcon={<AddIcon />}
-                        >
-                            Add Coupons for restaurant
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            startIcon={<AddIcon />}
-                            onClick={openAdd}
-                        >
-                            Add New Restaurant
-                        </Button>
-                    </ButtonContainer>
+                    <Button
+                        variant="contained"
+                        color="secondary"
+                        startIcon={<AddIcon />}
+                        onClick={openAdd}
+                    >
+                        Add New Restaurant
+                    </Button>
                 )}
             </PageHeader>
             <Searchbar>
@@ -169,6 +159,10 @@ export const Discover = ({
                 open={message !== ''}
                 autoHideDuration={3000}
                 onClose={() => setMessage('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="success" variant="filled">
                     {message}
@@ -178,6 +172,10 @@ export const Discover = ({
                 open={error !== ''}
                 autoHideDuration={3000}
                 onClose={() => setError('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="error" variant="filled">
                     {error}
