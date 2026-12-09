@@ -4,7 +4,7 @@
 
 import { useEffect } from 'react';
 
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 
 import {
@@ -22,7 +22,7 @@ import {
     addRestaurant,
     updateRestaurant,
 } from '@/state/slices/restaurantSlice';
-import { DEFAULT_HOURS } from '@/utils/hours';
+import { DEFAULT_HOURS } from '@/utils';
 import {
     RestaurantFormValues,
     restaurantSchema,
@@ -55,6 +55,7 @@ export const RestaurantFormDialog = ({
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors, isSubmitting },
     } = useForm<RestaurantFormValues>({
         resolver: zodResolver(restaurantSchema),
@@ -82,7 +83,7 @@ export const RestaurantFormDialog = ({
         const { openHours, closeHours, ...details } = data;
         const hours = { openHours, closeHours };
         if (restaurant) {
-            dispatch(updateRestaurant({ ...restaurant, ...data }));
+            dispatch(updateRestaurant({ ...restaurant, ...details, hours }));
             onSaved('Restaurant updated');
         } else {
             dispatch(
@@ -123,17 +124,16 @@ export const RestaurantFormDialog = ({
                         helperText={errors.cuisine?.message}
                     />
 
-                    <TextField
-                        select
-                        label="Food type"
-                        {...register('type')}
-                        error={Boolean(errors.type)}
-                        helperText={errors.type?.message}
-                        defaultValue="non-veg"
-                    >
-                        <MenuItem value="veg">Veg</MenuItem>
-                        <MenuItem value="non-veg">Non-veg</MenuItem>
-                    </TextField>
+                    <Controller
+                        name="type"
+                        control={control}
+                        render={({ field }) => (
+                            <TextField {...field} select label="Food type">
+                                <MenuItem value="veg">Veg</MenuItem>
+                                <MenuItem value="non-veg">Non-veg</MenuItem>
+                            </TextField>
+                        )}
+                    />
 
                     <TextField
                         {...register('image')}

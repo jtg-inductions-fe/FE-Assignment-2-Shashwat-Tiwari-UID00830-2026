@@ -27,7 +27,6 @@ export const ItemContainer = styled(Box)(({ theme }) => ({
     },
 }));
 export const Heading = styled(Typography)(({ theme }) => ({
-    color: theme.palette.secondary.dark,
     fontWeight: theme.typography.fontWeightBold,
     borderBottom: theme.borders.Border,
 }));
@@ -39,6 +38,7 @@ export const Line = styled(Box)(({ theme }) => ({
     padding: theme.spacing(3),
     border: theme.borders.Border,
     borderRadius: theme.customShape.borderRadius,
+    backgroundColor: theme.palette.background.paper,
 }));
 export const LineImage = styled('img')(({ theme }) => ({
     width: theme.spacing(20),
@@ -75,19 +75,6 @@ export const LineBottom = styled(Box)(({ theme }) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: theme.spacing(2),
-}));
-
-export const QtyControl = styled(Box)(({ theme }) => ({
-    display: 'flex',
-    alignItems: 'center',
-    border: theme.borders.Border,
-    borderRadius: theme.customShape.borderRadius,
-}));
-
-export const Qty = styled(Typography)(({ theme }) => ({
-    minWidth: theme.spacing(4),
-    textAlign: 'center',
-    fontWeight: theme.typography.fontWeightMedium,
 }));
 
 export const StockWarning = styled(Typography)(({ theme }) => ({
@@ -128,7 +115,7 @@ export const CartSummary = styled(Box)(({ theme }) => ({
     padding: theme.spacing(6, 10),
     width: '100%',
     borderRadius: theme.customShape.borderRadius,
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.palette.background.paper,
     [theme.breakpoints.up('md')]: {
         marginTop: theme.spacing(40),
         maxWidth: theme.typography.pxToRem(500),
@@ -158,7 +145,7 @@ export const CouponsList = styled(AccordionDetails)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(4),
-    maxHeight: theme.typography.pxToRem(400),
+    maxHeight: theme.typography.pxToRem(300),
     overflowY: 'auto',
 }));
 export const CouponInfo = styled(Box)(({ theme }) => ({
@@ -169,16 +156,13 @@ export const CouponInfo = styled(Box)(({ theme }) => ({
 }));
 
 export const CouponCode = styled(Typography)(({ theme }) => ({
-    padding: theme.spacing(0.25, 1),
     color: theme.palette.primary.main,
     fontWeight: theme.typography.fontWeightBold,
-    fontSize: theme.typography.pxToRem(13),
     letterSpacing: theme.typography.pxToRem(1),
     textTransform: 'uppercase',
 }));
 
 export const CouponDescription = styled(Typography)(({ theme }) => ({
-    padding: theme.spacing(0.25, 1),
     color: theme.palette.text.secondary,
     fontSize: theme.typography.pxToRem(14),
 }));

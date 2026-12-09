@@ -5,7 +5,13 @@
             "@/*": ["*"],
             "@assets/*": ["assets/*"],
             "@constant": ["constant/index"],
-            "@theme": ["theme/index"]
+            "@theme": ["theme/index"],
+            "@components": ["src/components/index"],
+            "@containers": ["src/containers/index"],
+            "@pages": ["src/pages/index"],
+            "@services": ["src/services/index"],
+            "@utils": ["src/utils/index"],
+            "@validations": ["src/validations/index"]
         }
     }
 }

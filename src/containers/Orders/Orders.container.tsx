@@ -3,7 +3,7 @@
  */
 import { useSelector } from 'react-redux';
 
-import { Orders } from '@/components/Orders/Orders.component';
+import { Orders } from '@/components';
 import { selectMyOrders } from '@/state/slices/orderSlice';
 import type { RootState } from '@/state/store';
 

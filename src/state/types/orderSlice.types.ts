@@ -26,8 +26,8 @@ export interface Order {
     items: OrderItem[];
     bookingFee: number;
     discountAmount: number;
-    total: number;
-    subTotal: number;
+    itemTotal: number;
+    finalTotal: number;
     createdAt: string;
     status: OrderStatus;
 }

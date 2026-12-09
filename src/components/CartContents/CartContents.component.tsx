@@ -5,10 +5,8 @@ import { useState } from 'react';
 
 import { Link } from 'react-router-dom';
 
-import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import RemoveIcon from '@mui/icons-material/Remove';
 import {
     Accordion,
     AccordionSummary,
@@ -20,6 +18,9 @@ import {
     Typography,
 } from '@mui/material';
 
+import { CartContentsProps } from '@/components';
+import { EmptyState } from '@/components';
+import { QuantitySelector } from '@/components';
 import {
     BtnContainer,
     Cart,
@@ -40,18 +41,14 @@ import {
     LineImage,
     LineTop,
     Muted,
-    Qty,
-    QtyControl,
     RestaurantName,
     StockWarning,
     Summary,
     SummaryRow,
     TotalRow,
 } from '@/components/CartContents/CartContents.styles';
-import { CartContentsProps } from '@/components/CartContents/CartContents.types';
-import { EmptyState } from '@/components/EmptyState.component';
 import { DISCOVER_ROUTE } from '@/constant';
-import { formatPrice } from '@/utils/format';
+import { formatPrice } from '@/utils';
 
 export const CartContentsComponent = ({
     cartItems,
@@ -111,11 +108,11 @@ export const CartContentsComponent = ({
                         component={Link}
                         to={DISCOVER_ROUTE}
                         underline="hover"
-                        color="primary"
+                        color="primary.dark"
                     >
                         Discover
                     </MuiLink>
-                    <Typography color="primary">Your Cart</Typography>
+                    <Typography color="primary.dark">Your Cart</Typography>
                 </Breadcrumbs>
                 <Heading variant="h3">
                     Your Order from{' '}
@@ -140,28 +137,15 @@ export const CartContentsComponent = ({
                                     </ItemName>
                                 </LineTop>
                                 <LineBottom>
-                                    <QtyControl>
-                                        <IconButton
-                                            size="small"
-                                            aria-label={`Decrease Quantity of ${item.name}`}
-                                            onClick={() =>
-                                                onChangeQuantity(item.id, -1)
-                                            }
-                                        >
-                                            <RemoveIcon fontSize="small" />
-                                        </IconButton>
-                                        <Qty>{quantity}</Qty>
-                                        <IconButton
-                                            size="small"
-                                            aria-label={`Increase quantity of ${item.name}`}
-                                            disabled={quantity >= item.stock}
-                                            onClick={() =>
-                                                onChangeQuantity(item.id, 1)
-                                            }
-                                        >
-                                            <AddIcon fontSize="small" />
-                                        </IconButton>
-                                    </QtyControl>
+                                    <QuantitySelector
+                                        isPlacing={isPlacing}
+                                        quantity={quantity}
+                                        itemName={item.name}
+                                        stock={item.stock}
+                                        onChangeQuantity={(change) =>
+                                            onChangeQuantity(item.id, change)
+                                        }
+                                    />
                                     <IconButton
                                         aria-label={`Remove ${item.name}`}
                                         onClick={() => onRemoveItem(item.id)}
@@ -185,13 +169,10 @@ export const CartContentsComponent = ({
             <CartSummary>
                 <Summary>
                     <SummaryRow>
-                        <Typography>Total</Typography>
+                        <Typography>Subtotal</Typography>
                         <Typography>{formatPrice(cartTotal)}</Typography>
                     </SummaryRow>
-                    <SummaryRow>
-                        <Muted>Booking fee</Muted>
-                        <Typography>{formatPrice(bookingFee)}</Typography>
-                    </SummaryRow>
+
                     {appliedCoupon && (
                         <SummaryRow>
                             <Muted>
@@ -201,11 +182,18 @@ export const CartContentsComponent = ({
                             <Typography>-{formatPrice(discount)}</Typography>
                         </SummaryRow>
                     )}
+
+                    <SummaryRow>
+                        <Muted>Booking fee</Muted>
+                        <Typography>{formatPrice(bookingFee)}</Typography>
+                    </SummaryRow>
+
                     <TotalRow>
                         <Typography>Total</Typography>
                         <Typography>{formatPrice(discountedTotal)}</Typography>
                     </TotalRow>
                 </Summary>
+
                 <Accordion>
                     <AccordionSummary
                         expandIcon={<ExpandMoreIcon />}

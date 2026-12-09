@@ -17,13 +17,10 @@ import {
     TextField,
 } from '@mui/material';
 
-import { MenuItemFormDialogProps } from '@/components/MenuItemFormDialog/MenuItemFormDialog.types';
+import { MenuItemFormDialogProps } from '@/components';
 import { DialogForm } from '@/components/RestaurantFormDialog/RestaurantFormDialog.styles';
 import { addMenuItem, updateMenuItem } from '@/state/slices/menuSlice';
-import {
-    MenuItemFormValues,
-    menuItemSchema,
-} from '@/validations/menuItemValidations';
+import { MenuItemFormValues, menuItemSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -114,6 +111,8 @@ export const MenuItemFormDialog = ({
                     <TextField
                         {...register('description')}
                         label="Description"
+                        multiline
+                        rows={1}
                         error={Boolean(errors.description)}
                         helperText={errors.description?.message}
                     />

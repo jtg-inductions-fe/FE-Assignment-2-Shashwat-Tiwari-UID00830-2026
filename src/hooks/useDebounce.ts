@@ -1,5 +1,5 @@
 /**
- * Returns value only after the delay has stopped changing.
+ * Returns value only after the input has stopped changing.
  */
 
 import { useEffect, useState } from 'react';

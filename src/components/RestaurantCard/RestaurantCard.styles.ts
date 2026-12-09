@@ -11,8 +11,11 @@ export const CardBox = styled(Box)(({ theme }) => ({
     flexDirection: 'column',
     overflow: 'hidden',
     borderRadius: theme.customShape.borderRadius,
-    backgroundColor: theme.palette.background.default,
-    border: theme.borders.Border,
+    backgroundColor: theme.palette.background.paper,
+    boxShadow: theme.shadows[6],
+    '&:hover , &:focus-visible': {
+        boxShadow: theme.shadows[10],
+    },
 }));
 
 export const CardLink = styled(Link)({
@@ -57,4 +60,11 @@ export const OwnerActions = styled(Box)(({ theme }) => ({
     justifyContent: 'flex-end',
     gap: theme.spacing(1),
     padding: theme.spacing(1, 2),
+    borderTop: theme.borders.Border,
+}));
+
+export const CardFooter = styled(Box)(() => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
 }));

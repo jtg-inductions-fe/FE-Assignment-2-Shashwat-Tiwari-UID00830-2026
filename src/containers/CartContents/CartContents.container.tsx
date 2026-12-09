@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import { CartContentsComponent } from '@/components/CartContents/CartContents.component';
+import { CartContentsComponent } from '@/components';
 import { ORDERS_ROUTE } from '@/constant';
 import {
     CartItems,
@@ -41,7 +41,7 @@ export const CartContents = () => {
         ? (cartTotal * appliedCoupon.percentDiscount) / 100
         : 0;
     const restaurantCoupons = coupons.filter(
-        (coupon) => coupon.restaurantId === restaurant?.id,
+        (coupon) => coupon.id === restaurant?.id,
     );
     const handleChangeQuantity = (itemId: string, change: -1 | 1) => {
         dispatch(changeQuantity({ itemId, change }));
@@ -73,10 +73,10 @@ export const CartContents = () => {
                 price: item.price,
                 quantity,
             })),
-            total: cartTotal,
+            itemTotal: cartTotal,
             discountAmount: discount,
-            subTotal: total,
             bookingFee,
+            finalTotal: Number(total.toFixed(2)),
             createdAt: new Date().toString(),
             status: 'Pending',
         };

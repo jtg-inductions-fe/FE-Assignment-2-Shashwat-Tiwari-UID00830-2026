@@ -21,14 +21,15 @@ export const CouponCard = styled(Card)(({ theme }) => ({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: theme.spacing(2),
-    padding: theme.spacing(1.5, 2),
+    padding: theme.spacing(2, 4),
     borderRadius: theme.customShape.borderRadius,
+    boxShadow: theme.shadows[1],
 }));
 
 export const CouponContent = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(0.75),
+    gap: theme.spacing(5),
     flex: 1,
 }));
 
@@ -36,20 +37,18 @@ export const CouponHeader = styled(Box)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: theme.spacing(1),
+    gap: theme.spacing(4),
 }));
 
 export const DiscountChip = styled(Chip)(({ theme }) => ({
     height: theme.typography.pxToRem(24),
-    fontSize: theme.typography.pxToRem(12),
     fontWeight: theme.typography.fontWeightBold,
     letterSpacing: theme.typography.pxToRem(0.5),
     borderRadius: theme.typography.pxToRem(12),
 }));
 
-export const CouponMeta = styled(Typography)(({ theme }) => ({
-    color: theme.palette.text.disabled,
-    fontSize: theme.typography.pxToRem(13),
+export const CouponRestaurant = styled(Typography)(({ theme }) => ({
+    color: theme.palette.text.secondary,
 }));
 
 export const CouponActions = styled(Box)(({ theme }) => ({

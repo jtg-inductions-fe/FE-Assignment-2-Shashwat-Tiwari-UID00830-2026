@@ -4,7 +4,8 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionSummary, Box, Typography } from '@mui/material';
 
-import { EmptyState } from '@/components/EmptyState.component';
+import { EmptyState } from '@/components';
+import { OrderComponentProps } from '@/components';
 import {
     AccordianContainer,
     DetailsSection,
@@ -12,11 +13,13 @@ import {
     ItemRow,
     ItemsList,
     OrderContainer,
+    OrderDetailsContainer,
     SectionTitle,
+    StatusText,
     TotalRow,
 } from '@/components/Orders/Order.styles';
-import { OrderComponentProps } from '@/components/Orders/Orders.types';
-import { OrderTimelineContainer } from '@/containers/OrderTimeline/OrderTimeline.container';
+import { OrderTimelineContainer } from '@/containers';
+import { formatDate } from '@/utils/hours';
 export const Orders = ({ orders, user }: OrderComponentProps) => {
     if (orders.length === 0) {
         return (
@@ -29,21 +32,40 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
 
     return (
         <OrderContainer>
-            <Typography variant="h3">My Orders</Typography>
+            <Typography variant="h3" component="h1" color="primary">
+                My Orders
+            </Typography>
 
             {orders.map((order) => (
                 <Accordion key={order.id}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                        <Box>
-                            <Typography>Order #{order.id}</Typography>
+                        <Box width="100%">
+                            <OrderDetailsContainer>
+                                <Typography
+                                    variant="body1"
+                                    color="primary"
+                                    fontWeight="Bold"
+                                >
+                                    {order.restaurantName}
+                                </Typography>
+                                <StatusText
+                                    variant="body1"
+                                    status={order.status}
+                                >
+                                    {order.status}
+                                </StatusText>
+                            </OrderDetailsContainer>
+                            <Typography>Order: #{order.id}</Typography>
 
-                            <Typography variant="body1">
-                                {order.restaurantName}
-                            </Typography>
+                            <InfoRow>
+                                <Typography color="text.secondary">
+                                    {formatDate(order.createdAt)}
+                                </Typography>
 
-                            <Typography variant="body1">
-                                Status: {order.status}
-                            </Typography>
+                                <Typography fontWeight={600}>
+                                    ₹{order.finalTotal - order.discountAmount}
+                                </Typography>
+                            </InfoRow>
                         </Box>
                     </AccordionSummary>
 
@@ -52,10 +74,10 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             <SectionTitle>Order Details</SectionTitle>
                             {user?.role === 'Owner' && (
                                 <InfoRow>
-                                    <Typography color="text.secondary">
+                                    <Typography color="text.primary">
                                         Customer
                                     </Typography>
-                                    <Typography fontWeight={500}>
+                                    <Typography fontWeight="Bold">
                                         {order.customerName}
                                     </Typography>
                                 </InfoRow>
@@ -68,17 +90,18 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                 {order.items.map((item) => (
                                     <ItemRow key={item.itemId}>
                                         <Typography>{item.name}</Typography>
-                                        <Typography color="text.secondary">
+                                        <Typography>
                                             x {item.quantity}
                                         </Typography>
                                     </ItemRow>
                                 ))}
                             </ItemsList>
-
                             <InfoRow>
-                                <Typography fontWeight={400}>Total</Typography>
                                 <Typography fontWeight={400}>
-                                    ₹{order.total}
+                                    Item Total
+                                </Typography>
+                                <Typography fontWeight={400}>
+                                    ₹{order.itemTotal}
                                 </Typography>
                             </InfoRow>
                             <InfoRow>
@@ -99,10 +122,10 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                             </InfoRow>
                             <TotalRow>
                                 <Typography fontWeight={600}>
-                                    SubTotal
+                                    Grand Total
                                 </Typography>
                                 <Typography fontWeight={600}>
-                                    ₹{order.subTotal - order.discountAmount}
+                                    ₹{order.finalTotal - order.discountAmount}
                                 </Typography>
                             </TotalRow>
                         </DetailsSection>

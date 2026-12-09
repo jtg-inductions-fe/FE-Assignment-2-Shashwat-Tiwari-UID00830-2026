@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { useForm } from 'react-hook-form';
+import { useSelector } from 'react-redux';
 
 import {
     Button,
@@ -8,27 +9,31 @@ import {
     DialogActions,
     DialogContent,
     DialogTitle,
-    MenuItem,
     TextField,
 } from '@mui/material';
 
-import { CouponFormProps } from '@/components/CouponFormDialog/CouponForm.types';
-import {
-    CouponFormValues,
-    couponSchema,
-} from '@/validations/couponValidations';
-
-import { DialogForm } from '../RestaurantFormDialog/RestaurantFormDialog.styles';
+import { CouponFormProps } from '@/components';
+import { DialogForm } from '@/components/RestaurantFormDialog/RestaurantFormDialog.styles';
+import { RootState } from '@/state/store';
+import { CouponFormValues, couponSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 
 export const CouponFormDialog = ({
+    restaurantId,
     open,
-    restaurants,
     onClose,
     onSubmit,
     coupon,
 }: CouponFormProps) => {
+    const restaurant = useSelector((state: RootState) =>
+        state.restaurants.items.find((r) => r.id === restaurantId),
+    );
+    const EMPTY_VALUES: CouponFormValues = {
+        couponId: '',
+        couponDescription: '',
+        percentDiscount: 1,
+    };
     const {
         register,
         handleSubmit,
@@ -36,15 +41,11 @@ export const CouponFormDialog = ({
         reset,
     } = useForm<CouponFormValues>({
         resolver: zodResolver(couponSchema),
-        defaultValues: {
-            restaurantId: '',
-            couponId: '',
-            couponDescription: '',
-            percentDiscount: 1,
-        },
+        defaultValues: EMPTY_VALUES,
     });
     const handleFormSubmit = (data: CouponFormValues) => {
         const couponData = {
+            restaurantId,
             ...data,
             id: coupon?.id ?? `c${Date.now()}`,
         };
@@ -54,7 +55,6 @@ export const CouponFormDialog = ({
     useEffect(() => {
         if (open) {
             reset({
-                restaurantId: coupon?.restaurantId ?? '',
                 couponId: coupon?.couponId ?? '',
                 couponDescription: coupon?.couponDescription ?? '',
                 percentDiscount: coupon?.percentDiscount ?? 1,
@@ -63,26 +63,17 @@ export const CouponFormDialog = ({
     }, [open, coupon, reset]);
     return (
         <Dialog open={open} onClose={onClose}>
-            <DialogTitle>{coupon ? 'Edit Coupon' : 'Add Coupon'}</DialogTitle>
+            <DialogTitle>
+                {coupon
+                    ? `Edit Coupon for ${restaurant?.name}`
+                    : `Add Coupon for ${restaurant?.name}`}
+            </DialogTitle>
             <DialogContent>
                 <DialogForm
-                    onSubmit={() => void handleSubmit(handleFormSubmit)}
+                    onSubmit={(event) =>
+                        void handleSubmit(handleFormSubmit)(event)
+                    }
                 >
-                    <TextField
-                        select
-                        fullWidth
-                        label="Restaurant"
-                        {...register('restaurantId')}
-                        error={Boolean(errors.restaurantId)}
-                        helperText={errors.restaurantId?.message}
-                    >
-                        {restaurants.map((restaurant) => (
-                            <MenuItem key={restaurant.id} value={restaurant.id}>
-                                {restaurant.name}
-                            </MenuItem>
-                        ))}
-                    </TextField>
-
                     <TextField
                         label="Coupon ID"
                         fullWidth

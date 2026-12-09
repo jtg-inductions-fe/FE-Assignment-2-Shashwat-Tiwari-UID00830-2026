@@ -67,3 +67,8 @@ export const RejectedStatusText = styled(Typography)(({ theme }) => ({
     fontWeight: theme.typography.fontWeightBold,
     color: theme.palette.error.main,
 }));
+
+export const OwnerTimelineActions = styled(Box)(({ theme }) => ({
+    display: 'flex',
+    gap: theme.spacing(4),
+}));

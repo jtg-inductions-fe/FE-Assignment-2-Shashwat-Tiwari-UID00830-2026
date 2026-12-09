@@ -1,6 +1,6 @@
 {
-    "name": "react-mui-base-template",
-    "description": "",
+    "name": "BiteBox",
+    "description": "BiteBox is a food ordering platform built with React, TypeScript, and Material UI, featuring role-based authentication for customers and restaurant owners, restaurant discovery, menu management, cart functionality, coupon management, and order tracking",
     "private": true,
     "version": "0.0.0",
     "type": "module",

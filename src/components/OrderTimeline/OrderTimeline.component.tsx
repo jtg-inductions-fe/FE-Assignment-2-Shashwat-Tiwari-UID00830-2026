@@ -4,10 +4,12 @@
 
 import { Box, Button } from '@mui/material';
 
+import { OrderTimelineProps } from '@/components';
 import {
     CompletedConnector,
     CompletedIndicator,
     CompletedStatusText,
+    OwnerTimelineActions,
     PendingConnector,
     PendingIndicator,
     PendingStatusText,
@@ -16,9 +18,8 @@ import {
     TimelineContainer,
     TimelineRow,
 } from '@/components/OrderTimeline/OrderTimeline.styles';
-import { OrderTimelineProps } from '@/components/OrderTimeline/OrderTimeline.types';
 import type { OrderStatus } from '@/state/types/orderSlice.types';
-import { ORDER_FLOW } from '@/utils/orderStatus';
+import { ORDER_FLOW } from '@/utils';
 
 export const OrderTimeline = ({
     status,
@@ -58,7 +59,7 @@ export const OrderTimeline = ({
             {isOwner && status !== 'Delivered' && (
                 <Box>
                     {status === 'Pending' && (
-                        <>
+                        <OwnerTimelineActions>
                             <Button
                                 variant="contained"
                                 color="success"
@@ -74,7 +75,7 @@ export const OrderTimeline = ({
                             >
                                 Reject Order
                             </Button>
-                        </>
+                        </OwnerTimelineActions>
                     )}
                     {status !== 'Pending' && nextStatus && (
                         <Button

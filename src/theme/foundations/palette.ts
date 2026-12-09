@@ -40,6 +40,7 @@ export const palette: PaletteOptions = {
     },
     background: {
         default: COLORS.BACKGROUND.DEFAULT,
+        paper: COLORS.BACKGROUND.PAPER,
     },
     divider: COLORS.DIVIDER,
 };

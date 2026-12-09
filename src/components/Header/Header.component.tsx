@@ -9,10 +9,11 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { Badge, Button, IconButton, Menu, MenuItem } from '@mui/material';
+import { Badge, IconButton, Menu, MenuItem } from '@mui/material';
 
 import {
     ButtonStyles,
+    CompanyName,
     HeaderStyle,
     Logo,
     ProfileButton,
@@ -37,8 +38,13 @@ export const Header = () => {
     return (
         <HeaderStyle>
             <Logo to="/">
-                <img src="/logo.svg" alt="Logo" height="70" width="70" />
-                BiteBox
+                <img
+                    src="/logo.svg"
+                    alt="Company-Logo"
+                    height="70"
+                    width="70"
+                />
+                <CompanyName>BiteBox</CompanyName>
             </Logo>
             <ButtonStyles>
                 {isAuthenticated ? (
@@ -96,26 +102,7 @@ export const Header = () => {
                         </Menu>
                     </>
                 ) : (
-                    <>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            size="large"
-                            component={Link}
-                            to="/login"
-                        >
-                            Log In
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            size="large"
-                            component={Link}
-                            to="/register"
-                        >
-                            Sign Up
-                        </Button>
-                    </>
+                    <></>
                 )}
             </ButtonStyles>
         </HeaderStyle>

@@ -14,7 +14,14 @@ export const menuItemSchema = z.object({
         .trim()
         .min(1, 'Price is required')
         .refine((value) => Number(value) > 0, 'Price must be greater than 0'),
-    stock: z.string().trim().min(1, 'Stock is required'),
+    stock: z
+        .string()
+        .trim()
+        .min(1, 'Stock is required')
+        .refine(
+            (value) => Number.isInteger(Number(value)) && Number(value) >= 0,
+            'Stock must be a non-negative whole number',
+        ),
     image: z.url('Enter a valid URL'),
 });
 

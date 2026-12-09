@@ -5,34 +5,41 @@
 import { useState } from 'react';
 
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
 import StarIcon from '@mui/icons-material/Star';
 import { Alert, Button, Snackbar, Typography } from '@mui/material';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
-import { EmptyState } from '@/components/EmptyState.component';
-import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
-import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
+import { ConfirmDialog } from '@/components';
+import { EmptyState } from '@/components';
+import { MenuItemCard } from '@/components';
+import { MenuItemFormDialog } from '@/components';
+import { RestaurantDetailsProps } from '@/components';
+import { RestaurantFormDialog } from '@/components';
 import {
+    Address,
     Banner,
     BannerActions,
     BannerImage,
     BannerInfo,
-    CategoryTitle,
     Details,
+    IconButtonContainer,
     ItemGrid,
     MenuHeader,
+    NameContainer,
     PageRoot,
     Rating,
     Section,
+    Toolkit,
 } from '@/components/RestaurantDetails/RestaurantDetails.styles';
-import { RestaurantDetailsProps } from '@/components/RestaurantDetails/RestaurantDetails.types';
-import { StoreHourDialog } from '@/components/StoreHoursDialog/StoreHourDialog.component';
+import { COUPONS_ROUTE, DISCOVER_ROUTE } from '@/constant';
 import { deleteMenuItem } from '@/state/slices/menuSlice';
 import { MenuItem } from '@/state/types/menuSlice.types';
 import { getOpenStatus } from '@/utils/hours';
+
+import { ButtonContainer } from '../Discover/Discover.styles';
 
 export const RestaurantDetails = ({
     restaurant,
@@ -48,11 +55,13 @@ export const RestaurantDetails = ({
     warning,
     setWarning,
 }: RestaurantDetailsProps) => {
+    const { id } = useParams();
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const [itemFormOpen, setItemFormOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<MenuItem | null>(null);
-    const [hoursOpen, setHoursOpen] = useState(false);
+    const [editDetails, setEditDetails] = useState(false);
     if (!restaurant) {
         return (
             <PageRoot>
@@ -63,6 +72,7 @@ export const RestaurantDetails = ({
             </PageRoot>
         );
     }
+    const ownerId = restaurant.ownerId;
     const status = getOpenStatus(restaurant.hours);
     const openAddItem = () => {
         setEditingItem(null);
@@ -83,7 +93,34 @@ export const RestaurantDetails = ({
             <Banner>
                 <BannerImage src={restaurant.image} alt={restaurant.name} />
                 <BannerInfo>
-                    <Typography variant="h3">{restaurant.name}</Typography>
+                    <NameContainer>
+                        <Typography variant="h3" component="h1">
+                            {restaurant.name}
+                        </Typography>
+                        {isOwner && (
+                            <Toolkit>
+                                <Button
+                                    variant="contained"
+                                    color="primary"
+                                    size="medium"
+                                    startIcon={<AddIcon />}
+                                    onClick={() =>
+                                        void navigate(
+                                            `${DISCOVER_ROUTE}/${id}/${COUPONS_ROUTE}`,
+                                        )
+                                    }
+                                >
+                                    Coupons
+                                </Button>
+                                <IconButtonContainer
+                                    onClick={() => setEditDetails(true)}
+                                    aria-label="edit details"
+                                >
+                                    <EditIcon />
+                                </IconButtonContainer>
+                            </Toolkit>
+                        )}
+                    </NameContainer>
                     <Details>
                         <Typography variant="body1">
                             Cuisine: {restaurant.cuisine}
@@ -93,37 +130,31 @@ export const RestaurantDetails = ({
                             <StarIcon />
                             {restaurant.rating}
                         </Rating>
-                        <Typography variant="body1">
+                        <Address variant="body1">
                             Location:&nbsp;
                             {restaurant.address}
-                        </Typography>
+                        </Address>
                     </Details>
                     <BannerActions>
                         <Typography variant="body1">{status.label}</Typography>
-                        {isOwner && (
-                            <Button
-                                variant="contained"
-                                color="primary"
-                                size="small"
-                                onClick={() => setHoursOpen(true)}
-                            >
-                                Edit Store Hours
-                            </Button>
-                        )}
                     </BannerActions>
                 </BannerInfo>
             </Banner>
             {isOwner && (
                 <MenuHeader>
-                    <Typography variant="h3">Menu</Typography>
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        startIcon={<AddIcon />}
-                        onClick={openAddItem}
-                    >
-                        Add Menu Item
-                    </Button>
+                    <Typography variant="h3" component="h2">
+                        Menu
+                    </Typography>
+                    <ButtonContainer>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            startIcon={<AddIcon />}
+                            onClick={openAddItem}
+                        >
+                            Add Menu Item
+                        </Button>
+                    </ButtonContainer>
                 </MenuHeader>
             )}
             {categories.length === 0 ? (
@@ -131,9 +162,14 @@ export const RestaurantDetails = ({
             ) : (
                 categories.map(([category, items]) => (
                     <Section key={category}>
-                        <CategoryTitle variant="subtitle1">
+                        <Typography
+                            variant="subtitle1"
+                            color="primary"
+                            component="h3"
+                            fontWeight="bold"
+                        >
                             {category}
-                        </CategoryTitle>
+                        </Typography>
                         <ItemGrid>
                             {items.map((item) => (
                                 <MenuItemCard
@@ -169,10 +205,11 @@ export const RestaurantDetails = ({
                         onConfirm={onDeleteItem}
                         onCancel={() => setDeleteTarget(null)}
                     />
-                    <StoreHourDialog
-                        open={hoursOpen}
+                    <RestaurantFormDialog
+                        open={editDetails}
                         restaurant={restaurant}
-                        onClose={() => setHoursOpen(false)}
+                        ownerId={ownerId}
+                        onClose={() => setEditDetails(false)}
                         onSaved={setMessage}
                     />
                 </>
@@ -181,6 +218,10 @@ export const RestaurantDetails = ({
                 open={message !== ''}
                 autoHideDuration={3000}
                 onClose={() => setMessage('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="success" variant="filled">
                     {message}
@@ -201,6 +242,10 @@ export const RestaurantDetails = ({
                 open={warning !== ''}
                 autoHideDuration={3000}
                 onClose={() => setWarning('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="warning" variant="filled">
                     {warning}

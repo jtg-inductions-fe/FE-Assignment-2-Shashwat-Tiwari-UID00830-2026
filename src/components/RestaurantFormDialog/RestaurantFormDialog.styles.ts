@@ -11,7 +11,10 @@ export const DialogForm = styled('form')(({ theme }) => ({
     flexDirection: 'column',
     gap: theme.spacing(4),
     paddingTop: theme.spacing(2),
-    maxheight: typography.typographyUtil.pxToRem(600),
-    width: typography.typographyUtil.pxToRem(400),
+    maxHeight: typography.typographyUtil.pxToRem(650),
+    width: typography.typographyUtil.pxToRem(250),
     borderRadius: theme.customShape.borderRadius,
+    [theme.breakpoints.up('md')]: {
+        width: typography.typographyUtil.pxToRem(400),
+    },
 }));

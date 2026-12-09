@@ -1,9 +1,7 @@
 /**
  * This file contains the rendering logic and UI for the Discover page.
  */
-import { useState } from 'react';
-
-import { Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 
 import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from '@mui/icons-material/Search';
@@ -11,30 +9,33 @@ import {
     Alert,
     Button,
     Snackbar,
-    ToggleButton,
     ToggleButtonGroup,
+    Typography,
 } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
+import { ConfirmDialog } from '@/components';
+import { EmptyState } from '@/components';
+import { RestaurantCard } from '@/components';
+import { RestaurantFormDialog } from '@/components';
 import {
-    ButtonContainer,
     CardGrid,
-    Heading,
     PageHeader,
     PageRoot,
     Searchbar,
     SearchField,
+    StyledToggleButton,
 } from '@/components/Discover/Discover.styles';
-import { EmptyState } from '@/components/EmptyState.component';
-import { RestaurantCard } from '@/components/RestaurantCard/RestaurantCard.component';
-import { RestaurantFormDialog } from '@/components/RestaurantFormDialog/RestaurantFormDialog.component';
-import { COUPONS_ROUTE } from '@/constant';
+import {
+    DiscoverProps,
+    FoodFilter,
+} from '@/components/Discover/Discover.types';
 import { useDebounce } from '@/hooks/useDebounce';
-import { DiscoverProps, FoodFilter } from '@/pages/Discover/Discover.types';
 import { Restaurant } from '@/state/types/restaurantSlice.types';
 
 export const Discover = ({
+    setError,
+    error,
     user,
     restaurants,
     onDeleteRestaurant,
@@ -49,12 +50,17 @@ export const Discover = ({
     const debouncedSearch = useDebounce(search);
     const term = debouncedSearch.trim().toLowerCase();
 
-    const results = restaurants.filter((restaurant) => {
-        if (isOwner && restaurant.ownerId !== user?.id) return false;
-        if (filter === 'veg' && restaurant.type !== 'veg') return false;
-        if (filter === 'non-veg' && restaurant.type !== 'non-veg') return false;
-        return restaurant.name.toLowerCase().includes(term);
-    });
+    const results = useMemo(
+        () =>
+            restaurants.filter((restaurant) => {
+                if (isOwner && restaurant.ownerId !== user?.id) return false;
+                if (filter === 'veg' && restaurant.type !== 'veg') return false;
+                if (filter === 'non-veg' && restaurant.type !== 'non-veg')
+                    return false;
+                return restaurant.name.toLowerCase().includes(term);
+            }),
+        [restaurants, isOwner, user?.id, filter, term],
+    );
 
     const openAdd = () => {
         setEditing(null);
@@ -74,36 +80,25 @@ export const Discover = ({
     return (
         <PageRoot>
             <PageHeader>
-                <Heading variant="h3">
+                <Typography variant="h3" component="h1" color="primary">
                     {isOwner ? 'Your restaurants' : 'Restaurants'}
-                </Heading>
+                </Typography>
                 {isOwner && (
-                    <ButtonContainer>
-                        <Button
-                            component={Link}
-                            to={COUPONS_ROUTE}
-                            variant="contained"
-                            color="secondary"
-                            startIcon={<AddIcon />}
-                        >
-                            Add Coupons for restaurant
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            startIcon={<AddIcon />}
-                            onClick={openAdd}
-                        >
-                            Add New Restaurant
-                        </Button>
-                    </ButtonContainer>
+                    <Button
+                        variant="contained"
+                        color="secondary"
+                        startIcon={<AddIcon />}
+                        onClick={openAdd}
+                    >
+                        Add New Restaurant
+                    </Button>
                 )}
             </PageHeader>
             <Searchbar>
                 <SearchField
+                    label="Search for Restaurants"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Search for Restaurants"
                     slotProps={{
                         input: {
                             startAdornment: (
@@ -122,9 +117,11 @@ export const Discover = ({
                     }
                     aria-label="Food type"
                 >
-                    <ToggleButton value="all">All</ToggleButton>
-                    <ToggleButton value="veg">Veg</ToggleButton>
-                    <ToggleButton value="non-veg">Non-Veg</ToggleButton>
+                    <StyledToggleButton value="all">All</StyledToggleButton>
+                    <StyledToggleButton value="veg">Veg</StyledToggleButton>
+                    <StyledToggleButton value="non-veg">
+                        Non-Veg
+                    </StyledToggleButton>
                 </ToggleButtonGroup>
             </Searchbar>
             {results.length === 0 ? (
@@ -162,9 +159,26 @@ export const Discover = ({
                 open={message !== ''}
                 autoHideDuration={3000}
                 onClose={() => setMessage('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
             >
                 <Alert severity="success" variant="filled">
                     {message}
+                </Alert>
+            </Snackbar>
+            <Snackbar
+                open={error !== ''}
+                autoHideDuration={3000}
+                onClose={() => setError('')}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                }}
+            >
+                <Alert severity="error" variant="filled">
+                    {error}
                 </Alert>
             </Snackbar>
         </PageRoot>

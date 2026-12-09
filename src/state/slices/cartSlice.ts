@@ -32,7 +32,9 @@ const cartSlice = createSlice({
                 state.items = [];
             }
 
-            const existing = state.items.find((item) => item.itemId === itemId);
+            const existing = state.items.find(
+                (item) => item.itemId === itemId && item.userId === userId,
+            );
             if (existing) {
                 if (existing.quantity < stock) existing.quantity += 1;
             } else {
