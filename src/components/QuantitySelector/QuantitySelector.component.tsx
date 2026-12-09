@@ -2,8 +2,11 @@ import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { IconButton } from '@mui/material';
 
-import { Qty, QtyControl } from './QuantitySelector.styles';
-import { QuantitySelectorProps } from './QuantitySelector.types';
+import {
+    Qty,
+    QtyControl,
+} from '@/components/QuantitySelector/QuantitySelector.styles';
+import { QuantitySelectorProps } from '@/components/QuantitySelector/QuantitySelector.types';
 
 export const QuantitySelector = ({
     isPlacing,

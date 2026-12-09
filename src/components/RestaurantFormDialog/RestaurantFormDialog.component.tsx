@@ -22,7 +22,7 @@ import {
     addRestaurant,
     updateRestaurant,
 } from '@/state/slices/restaurantSlice';
-import { DEFAULT_HOURS } from '@/utils/hours';
+import { DEFAULT_HOURS } from '@/utils';
 import {
     RestaurantFormValues,
     restaurantSchema,

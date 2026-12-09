@@ -4,9 +4,10 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
-import { CouponFormDialog } from '@/components/CouponFormDialog/CouponForm.component';
-import { CouponProps } from '@/components/Coupons/Coupons.types';
+import { ConfirmDialog } from '@/components';
+import { CouponFormDialog } from '@/components';
+import { CouponProps } from '@/components';
+import { EmptyState } from '@/components';
 import { Coupon } from '@/state/types/couponSlice.types';
 
 import {
@@ -24,7 +25,6 @@ import {
     CouponCode,
     CouponDescription,
 } from '../CartContents/CartContents.styles';
-import { EmptyState } from '../EmptyState/EmptyState.component';
 
 export const CouponsComponent = ({
     coupons,

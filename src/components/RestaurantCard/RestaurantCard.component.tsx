@@ -21,7 +21,7 @@ import {
 } from '@/components/RestaurantCard/RestaurantCard.styles';
 import { DISCOVER_ROUTE } from '@/constant';
 import { FOOD_TYPE } from '@/constant/TypeConstants';
-import { isOpen } from '@/utils/hours';
+import { isOpen } from '@/utils';
 
 export const RestaurantCard = ({
     restaurant,

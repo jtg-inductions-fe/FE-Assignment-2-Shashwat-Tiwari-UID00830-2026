@@ -48,7 +48,7 @@ import {
     TotalRow,
 } from '@/components/CartContents/CartContents.styles';
 import { DISCOVER_ROUTE } from '@/constant';
-import { formatPrice } from '@/utils/format';
+import { formatPrice } from '@/utils';
 
 export const CartContentsComponent = ({
     cartItems,

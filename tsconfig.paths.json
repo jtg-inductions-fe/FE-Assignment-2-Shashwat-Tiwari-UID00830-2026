@@ -10,7 +10,8 @@
             "@containers": ["src/containers/index"],
             "@pages": ["src/pages/index"],
             "@services": ["src/services/index"],
-            "@utils": ["src/utils/index"]
+            "@utils": ["src/utils/index"],
+            "@validations": ["src/validations/index"]
         }
     }
 }

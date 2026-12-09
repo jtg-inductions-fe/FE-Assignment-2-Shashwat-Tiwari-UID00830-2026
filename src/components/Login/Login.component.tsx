@@ -6,10 +6,10 @@ import { Link } from 'react-router-dom';
 
 import { Button, TextField } from '@mui/material';
 
-import { FormComponent } from '@/components/Form/Form.component';
+import { FormComponent } from '@/components';
+import { LoginProps } from '@/components';
 import { Form } from '@/components/Form/Form.styles';
-import { LoginProps } from '@/components/Login/Login.types';
-import { LoginFormValues, loginSchema } from '@/validations/loginValidations';
+import { LoginFormValues, loginSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 

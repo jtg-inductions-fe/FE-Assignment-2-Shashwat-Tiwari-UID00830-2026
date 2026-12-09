@@ -5,8 +5,11 @@ import { Component, PropsWithChildren } from 'react';
 
 import { Button } from '@mui/material';
 
-import { ErrorAlert, ErrorContainer } from './ErrorBoundary.styles';
-import { State } from './ErrorBoundary.types';
+import {
+    ErrorAlert,
+    ErrorContainer,
+} from '@/components/ErrorBoundary/ErrorBoundary.styles';
+import { State } from '@/components/ErrorBoundary/ErrorBoundary.types';
 /**
  * Catches errors thrown while rendering, or in lifecycle methods of its
  * descendants, and shows a fallback alert instead of a blank screen.

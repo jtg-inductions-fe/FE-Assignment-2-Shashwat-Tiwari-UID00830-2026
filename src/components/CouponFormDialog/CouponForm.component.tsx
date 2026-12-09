@@ -14,10 +14,7 @@ import {
 
 import { CouponFormProps } from '@/components';
 import { DialogForm } from '@/components/RestaurantFormDialog/RestaurantFormDialog.styles';
-import {
-    CouponFormValues,
-    couponSchema,
-} from '@/validations/couponValidations';
+import { CouponFormValues, couponSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 

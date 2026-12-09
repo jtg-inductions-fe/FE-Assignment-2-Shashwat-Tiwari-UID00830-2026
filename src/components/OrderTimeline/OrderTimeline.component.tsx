@@ -4,6 +4,7 @@
 
 import { Box, Button } from '@mui/material';
 
+import { OrderTimelineProps } from '@/components';
 import {
     CompletedConnector,
     CompletedIndicator,
@@ -17,9 +18,8 @@ import {
     TimelineContainer,
     TimelineRow,
 } from '@/components/OrderTimeline/OrderTimeline.styles';
-import { OrderTimelineProps } from '@/components/OrderTimeline/OrderTimeline.types';
 import type { OrderStatus } from '@/state/types/orderSlice.types';
-import { ORDER_FLOW } from '@/utils/orderStatus';
+import { ORDER_FLOW } from '@/utils';
 
 export const OrderTimeline = ({
     status,

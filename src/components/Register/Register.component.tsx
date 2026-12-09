@@ -6,14 +6,11 @@ import { Link } from 'react-router-dom';
 
 import { Button, FormControlLabel, Radio, TextField } from '@mui/material';
 
-import { FormComponent } from '@/components/Form/Form.component';
+import { FormComponent } from '@/components';
+import { RegisterProps } from '@/components';
 import { Form } from '@/components/Form/Form.styles';
 import { RadioGroupStyles } from '@/components/Register/Register.styles';
-import { RegisterProps } from '@/components/Register/Register.types';
-import {
-    RegisterFormValues,
-    registerSchema,
-} from '@/validations/registerValidations';
+import { RegisterFormValues, registerSchema } from '@/validations';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 

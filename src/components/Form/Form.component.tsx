@@ -3,13 +3,13 @@
  */
 import { Typography } from '@mui/material';
 
+import { FormProps } from '@/components';
 import {
     FooterText,
     FormCard,
     PageRoot,
     Subtitle,
 } from '@/components/Form/Form.styles';
-import { FormProps } from '@/components/Form/Form.types';
 
 export const FormComponent = ({
     title,

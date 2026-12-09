@@ -4,7 +4,8 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionSummary, Box, Typography } from '@mui/material';
 
-import { EmptyState } from '@/components/EmptyState/EmptyState.component';
+import { EmptyState } from '@/components';
+import { OrderComponentProps } from '@/components';
 import {
     AccordianContainer,
     DetailsSection,
@@ -16,8 +17,7 @@ import {
     StatusText,
     TotalRow,
 } from '@/components/Orders/Order.styles';
-import { OrderComponentProps } from '@/components/Orders/Orders.types';
-import { OrderTimelineContainer } from '@/containers/OrderTimeline/OrderTimeline.container';
+import { OrderTimelineContainer } from '@/containers';
 import { formatDate } from '@/utils/hours';
 export const Orders = ({ orders, user }: OrderComponentProps) => {
     if (orders.length === 0) {

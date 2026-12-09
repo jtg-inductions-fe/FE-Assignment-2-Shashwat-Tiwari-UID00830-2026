@@ -16,7 +16,10 @@ import {
 } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
+import { ConfirmDialog } from '@/components';
+import { EmptyState } from '@/components';
+import { RestaurantCard } from '@/components';
+import { RestaurantFormDialog } from '@/components';
 import {
     ButtonContainer,
     CardGrid,
@@ -30,9 +33,6 @@ import {
     DiscoverProps,
     FoodFilter,
 } from '@/components/Discover/Discover.types';
-import { EmptyState } from '@/components/EmptyState/EmptyState.component';
-import { RestaurantCard } from '@/components/RestaurantCard/RestaurantCard.component';
-import { RestaurantFormDialog } from '@/components/RestaurantFormDialog/RestaurantFormDialog.component';
 import { COUPONS_ROUTE } from '@/constant';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Restaurant } from '@/state/types/restaurantSlice.types';

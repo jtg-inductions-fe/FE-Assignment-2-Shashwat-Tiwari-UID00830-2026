@@ -22,7 +22,7 @@ import {
 import { OwnerActions } from '@/components/MenuItemCard/MenuItemCard.styles';
 import { changeQuantity } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
-import { formatPrice } from '@/utils/format';
+import { formatPrice } from '@/utils';
 export const MenuItemCard = ({
     item,
     onAddToCart,
