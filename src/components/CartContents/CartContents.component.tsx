@@ -108,11 +108,11 @@ export const CartContentsComponent = ({
                         component={Link}
                         to={DISCOVER_ROUTE}
                         underline="hover"
-                        color="primary"
+                        color="primary.dark"
                     >
                         Discover
                     </MuiLink>
-                    <Typography color="primary">Your Cart</Typography>
+                    <Typography color="primary.dark">Your Cart</Typography>
                 </Breadcrumbs>
                 <Heading variant="h3">
                     Your Order from{' '}

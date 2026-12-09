@@ -7,6 +7,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { Button, IconButton, Typography } from '@mui/material';
 
+import { MenuItemCardProps } from '@/components';
+import { QuantitySelector } from '@/components';
 import {
     CardBody,
     CardBox,
@@ -18,8 +20,6 @@ import {
     OutOfStock,
 } from '@/components/MenuItemCard/MenuItemCard.styles';
 import { OwnerActions } from '@/components/MenuItemCard/MenuItemCard.styles';
-import { MenuItemCardProps } from '@/components/MenuItemCard/MenuItemCard.types';
-import { QuantitySelector } from '@/components/QuantitySelector/QuantitySelector.component';
 import { changeQuantity } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
 import { formatPrice } from '@/utils/format';
@@ -35,9 +35,11 @@ export const MenuItemCard = ({
     const dispatch = useDispatch();
     return (
         <CardBox>
-            <CardImage src={item.image} alt={item.name} />
+            <CardImage src={item.image} alt="Menu Food Image" />
             <CardBody>
-                <Name>{item.name}</Name>
+                <Typography variant="body1" component="h2" fontWeight="bold">
+                    {item.name}
+                </Typography>
                 <FoodTypeLabel isVeg={item.type === 'veg'}>
                     {item.type === 'veg' ? 'Veg' : 'Non-veg'}
                 </FoodTypeLabel>
@@ -85,7 +87,7 @@ export const MenuItemCard = ({
                                 aria-label="Edit item"
                                 onClick={() => onEdit(item)}
                             >
-                                <EditIcon />
+                                <EditIcon color="warning" />
                             </IconButton>
                         )}
                         {onDelete && (
@@ -93,7 +95,7 @@ export const MenuItemCard = ({
                                 aria-label="Delete item"
                                 onClick={() => onDelete(item)}
                             >
-                                <DeleteIcon />
+                                <DeleteIcon color="error" />
                             </IconButton>
                         )}
                     </div>

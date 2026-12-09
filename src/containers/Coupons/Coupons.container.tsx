@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-import { CouponsComponent } from '@/components/Coupons/Coupons.component';
+import { CouponsComponent } from '@/components';
 import {
     addCoupons,
     deleteCoupons,

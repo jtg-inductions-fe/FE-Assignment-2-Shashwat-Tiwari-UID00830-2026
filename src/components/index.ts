@@ -54,8 +54,5 @@ export type { RestaurantDetailsProps } from './RestaurantDetails';
 export { RestaurantFormDialog } from './RestaurantFormDialog';
 export type { RestaurantFormDialogProps } from './RestaurantFormDialog';
 
-export { StoreHourDialog } from './StoreHoursDialog';
-export type { StoreHourDialogProps } from './StoreHoursDialog';
-
 export { EmptyState } from './EmptyState/EmptyState.component';
 export { ErrorBoundary } from './ErrorBoundary/ErrorBoundary.component';

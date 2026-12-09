@@ -9,9 +9,12 @@ export const CardBox = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    border: theme.borders.Border,
     borderRadius: theme.customShape.borderRadius,
-    backgroundColor: theme.palette.background.default,
+    backgroundColor: theme.palette.background.paper,
+    boxShadow: theme.shadows[6],
+    '&:hover , &:focus-visible': {
+        boxShadow: theme.shadows[10],
+    },
 }));
 
 export const CardImage = styled('img')(() => ({
@@ -29,7 +32,6 @@ export const CardBody = styled(Box)(({ theme }) => ({
 }));
 
 export const Name = styled(Typography)(({ theme }) => ({
-    ...theme.mixins.lineClamp(1),
     fontWeight: theme.typography.fontWeightMedium,
 }));
 

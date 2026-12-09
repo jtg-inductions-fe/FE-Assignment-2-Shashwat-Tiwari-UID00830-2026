@@ -8,23 +8,24 @@ import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
 import StarIcon from '@mui/icons-material/Star';
 import { Alert, Button, Snackbar, Typography } from '@mui/material';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.component';
-import { EmptyState } from '@/components/EmptyState/EmptyState.component';
-import { MenuItemCard } from '@/components/MenuItemCard/MenuItemCard.component';
-import { MenuItemFormDialog } from '@/components/MenuItemFormDialog/MenuItemFormDialog.component';
+import { ConfirmDialog } from '@/components';
+import { EmptyState } from '@/components';
+import { MenuItemCard } from '@/components';
+import { MenuItemFormDialog } from '@/components';
+import { RestaurantDetailsProps } from '@/components';
+import { RestaurantFormDialog } from '@/components';
 import {
     Address,
-    BackButtonText,
     Banner,
     BannerActions,
     BannerImage,
     BannerInfo,
-    CategoryTitle,
     Details,
-    EditIconContainer,
+    IconButtonContainer,
     ItemGrid,
     MenuHeader,
     NameContainer,
@@ -32,12 +33,9 @@ import {
     Rating,
     Section,
 } from '@/components/RestaurantDetails/RestaurantDetails.styles';
-import { RestaurantDetailsProps } from '@/components/RestaurantDetails/RestaurantDetails.types';
 import { deleteMenuItem } from '@/state/slices/menuSlice';
 import { MenuItem } from '@/state/types/menuSlice.types';
 import { getOpenStatus } from '@/utils/hours';
-
-import { RestaurantFormDialog } from '../RestaurantFormDialog';
 
 export const RestaurantDetails = ({
     restaurant,
@@ -90,17 +88,16 @@ export const RestaurantDetails = ({
                 <BannerImage src={restaurant.image} alt={restaurant.name} />
                 <BannerInfo>
                     <NameContainer>
-                        <Typography variant="h3">{restaurant.name}</Typography>
+                        <Typography variant="h3" component="h1">
+                            {restaurant.name}
+                        </Typography>
                         {isOwner && (
-                            <Button
-                                variant="contained"
+                            <IconButtonContainer
                                 onClick={() => setEditDetails(true)}
+                                aria-label="edit details"
                             >
-                                <EditIconContainer />
-                                <BackButtonText>
-                                    Edit Restaurants Details
-                                </BackButtonText>
-                            </Button>
+                                <EditIcon />
+                            </IconButtonContainer>
                         )}
                     </NameContainer>
                     <Details>
@@ -124,7 +121,9 @@ export const RestaurantDetails = ({
             </Banner>
             {isOwner && (
                 <MenuHeader>
-                    <Typography variant="h3">Menu</Typography>
+                    <Typography variant="h3" component="h2">
+                        Menu
+                    </Typography>
                     <Button
                         variant="contained"
                         color="secondary"
@@ -140,9 +139,14 @@ export const RestaurantDetails = ({
             ) : (
                 categories.map(([category, items]) => (
                     <Section key={category}>
-                        <CategoryTitle variant="subtitle1">
+                        <Typography
+                            variant="subtitle1"
+                            color="primary"
+                            component="h3"
+                            fontWeight="bold"
+                        >
                             {category}
-                        </CategoryTitle>
+                        </Typography>
                         <ItemGrid>
                             {items.map((item) => (
                                 <MenuItemCard

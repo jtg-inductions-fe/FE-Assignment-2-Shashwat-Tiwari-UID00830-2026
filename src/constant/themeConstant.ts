@@ -25,7 +25,8 @@ export const COLORS = {
     WARNING: { MAIN: '#b45309', CONTRAST_TEXT: '#ffffff' },
     INFO: { MAIN: '#0369a1', CONTRAST_TEXT: '#ffffff' },
     BACKGROUND: {
-        DEFAULT: '#f7f7f7',
+        DEFAULT: '#f7f5f0',
+        PAPER: '#faf7f7',
     },
     DIVIDER: '#a8aaaf',
 };

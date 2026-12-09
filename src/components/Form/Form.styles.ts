@@ -8,7 +8,7 @@ import { styled } from '@mui/material/styles';
 export const PageRoot = styled('div')(({ theme }) => ({
     ...theme.mixins.flexCenter(),
     padding: theme.spacing(4, 2),
-    backgroundColor: theme.palette.primary.contrastText,
+    backgroundColor: theme.palette.background.default,
     minHeight: '90vh',
 }));
 
@@ -22,6 +22,7 @@ export const FormCard = styled(Box)(({ theme }) => ({
     maxHeight: theme.typography.pxToRem(800),
     padding: theme.spacing(4, 3),
     backgroundColor: theme.palette.primary.contrastText,
+    boxShadow: theme.shadows[4],
     [theme.breakpoints.up('sm')]: {
         padding: theme.spacing(5),
         border: theme.borders.Border,
@@ -31,10 +32,10 @@ export const FormCard = styled(Box)(({ theme }) => ({
 
 export const Title = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
-    marginBottom: theme.spacing(1),
 }));
 
 export const Subtitle = styled(Typography)(({ theme }) => ({
+    marginTop: theme.spacing(1),
     color: theme.palette.text.secondary,
     marginBottom: theme.spacing(4),
 }));

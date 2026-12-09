@@ -11,8 +11,8 @@ import {
     Alert,
     Button,
     Snackbar,
-    ToggleButton,
     ToggleButtonGroup,
+    Typography,
 } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
@@ -20,11 +20,11 @@ import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog.componen
 import {
     ButtonContainer,
     CardGrid,
-    Heading,
     PageHeader,
     PageRoot,
     Searchbar,
     SearchField,
+    StyledToggleButton,
 } from '@/components/Discover/Discover.styles';
 import {
     DiscoverProps,
@@ -79,9 +79,9 @@ export const Discover = ({
     return (
         <PageRoot>
             <PageHeader>
-                <Heading variant="h3">
+                <Typography variant="h3" component="h1" color="primary">
                     {isOwner ? 'Your restaurants' : 'Restaurants'}
-                </Heading>
+                </Typography>
                 {isOwner && (
                     <ButtonContainer>
                         <Button
@@ -106,9 +106,9 @@ export const Discover = ({
             </PageHeader>
             <Searchbar>
                 <SearchField
+                    label="Search for Restaurants"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Search for Restaurants"
                     slotProps={{
                         input: {
                             startAdornment: (
@@ -127,9 +127,11 @@ export const Discover = ({
                     }
                     aria-label="Food type"
                 >
-                    <ToggleButton value="all">All</ToggleButton>
-                    <ToggleButton value="veg">Veg</ToggleButton>
-                    <ToggleButton value="non-veg">Non-Veg</ToggleButton>
+                    <StyledToggleButton value="all">All</StyledToggleButton>
+                    <StyledToggleButton value="veg">Veg</StyledToggleButton>
+                    <StyledToggleButton value="non-veg">
+                        Non-Veg
+                    </StyledToggleButton>
                 </ToggleButtonGroup>
             </Searchbar>
             {results.length === 0 ? (

@@ -1,11 +1,10 @@
 /**
  * This file contains the styles for the Restaurant details page
  */
-import EditIcon from '@mui/icons-material/Edit';
-import { Box, Typography } from '@mui/material';
+import { Box, IconButton, Typography } from '@mui/material';
 import { styled } from '@mui/material';
 
-export const PageRoot = styled('div')(({ theme }) => ({
+export const PageRoot = styled('section')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(3),
@@ -22,12 +21,12 @@ export const Banner = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    minHeight: 400,
+    minHeight: theme.spacing(100),
     border: theme.borders.Border,
     backgroundColor: theme.palette.secondary.dark,
-    margin: theme.spacing(4, 5),
-    borderRadius: theme.customShape.borderRadius,
+    boxShadow: theme.shadows[23],
     [theme.breakpoints.up('md')]: {
+        borderRadius: theme.customShape.borderRadius,
         margin: theme.spacing(10, 20),
         alignItems: 'center',
         flexDirection: 'row',
@@ -66,10 +65,6 @@ export const Section = styled(Box)(({ theme }) => ({
     [theme.breakpoints.up('md')]: {
         margin: theme.spacing(2, 20),
     },
-}));
-
-export const CategoryTitle = styled(Typography)(({ theme }) => ({
-    color: theme.palette.primary.main,
 }));
 
 export const ItemGrid = styled(Box)(({ theme }) => ({
@@ -128,15 +123,19 @@ export const NameContainer = styled(Box)(({ theme }) => ({
     marginRight: theme.spacing(2),
 }));
 
-export const BackButtonText = styled('span')(({ theme }) => ({
+export const EditButtonText = styled('span')(({ theme }) => ({
     display: 'none',
     [theme.breakpoints.up('lg')]: {
         display: 'inline-block',
     },
 }));
 
-export const EditIconContainer = styled(EditIcon)(({ theme }) => ({
-    [theme.breakpoints.up('lg')]: {
-        display: 'none',
+export const IconButtonContainer = styled(IconButton)(({ theme }) => ({
+    backgroundColor: theme.palette.primary.main,
+    color: theme.palette.primary.contrastText,
+    borderRadius: 0,
+    [theme.breakpoints.up('md')]: {
+        position: 'relative',
+        top: -50,
     },
 }));

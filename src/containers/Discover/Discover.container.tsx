@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Discover } from '@/components/Discover/Discover.component';
+import { Discover } from '@/components';
 import { deleteMenuItemsByRestaurant } from '@/state/slices/menuSlice';
 import { deleteRestaurant } from '@/state/slices/restaurantSlice';
 import { RootState } from '@/state/store';
@@ -23,7 +23,12 @@ export const DiscoverContainer = () => {
         const hasActiveOrders = orders.some(
             (order) =>
                 order.restaurantId === id &&
-                ['Pending', 'Accepted', 'Preparing'].includes(order.status),
+                [
+                    'Pending',
+                    'Accepted',
+                    'Preparing',
+                    'Out for delivery',
+                ].includes(order.status),
         );
         if (hasActiveOrders) {
             setError(

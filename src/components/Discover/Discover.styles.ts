@@ -1,7 +1,7 @@
-import { Box, TextField, Typography } from '@mui/material';
+import { Box, TextField, ToggleButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const PageRoot = styled('main')(({ theme }) => ({
+export const PageRoot = styled('section')(({ theme }) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(5),
@@ -48,12 +48,22 @@ export const PageHeader = styled(Box)(({ theme }) => ({
     gap: theme.spacing(3),
 }));
 
-export const Heading = styled(Typography)(({ theme }) => ({
-    color: theme.palette.primary.main,
-}));
-
 export const ButtonContainer = styled(Box)(({ theme }) => ({
     display: 'flex',
     gap: theme.spacing(4),
     flexWrap: 'wrap',
+}));
+
+export const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
+    color: theme.palette.text.primary,
+    backgroundColor: theme.palette.background.paper,
+    border: theme.borders.Border,
+    borderRadius: theme.shape.borderRadius,
+    '&.Mui-selected': {
+        color: theme.palette.primary.contrastText,
+        backgroundColor: theme.palette.primary.main,
+    },
+    '&.Mui-selected:hover': {
+        backgroundColor: theme.palette.primary.dark,
+    },
 }));

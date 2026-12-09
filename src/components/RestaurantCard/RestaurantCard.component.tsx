@@ -7,6 +7,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import StarIcon from '@mui/icons-material/Star';
 import { IconButton, Typography } from '@mui/material';
 
+import { RestaurantCardProps } from '@/components';
 import {
     CardBody,
     CardBox,
@@ -18,7 +19,6 @@ import {
     Name,
     OwnerActions,
 } from '@/components/RestaurantCard/RestaurantCard.styles';
-import { RestaurantCardProps } from '@/components/RestaurantCard/RestaurantCard.types';
 import { DISCOVER_ROUTE } from '@/constant';
 import { FOOD_TYPE } from '@/constant/TypeConstants';
 import { isOpen } from '@/utils/hours';
@@ -32,7 +32,7 @@ export const RestaurantCard = ({
     return (
         <CardBox>
             <CardLink to={`${DISCOVER_ROUTE}/${restaurant.id}`}>
-                <CardImage src={restaurant.image} alt={restaurant.name} />
+                <CardImage src={restaurant.image} alt="Restaurant Banner" />
                 <CardBody>
                     <Name variant="body1">{restaurant.name}</Name>
                     <Desc variant="body1">

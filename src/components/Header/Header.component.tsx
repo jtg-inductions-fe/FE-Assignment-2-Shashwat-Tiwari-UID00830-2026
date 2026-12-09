@@ -13,6 +13,7 @@ import { Badge, Button, IconButton, Menu, MenuItem } from '@mui/material';
 
 import {
     ButtonStyles,
+    CompanyName,
     HeaderStyle,
     Logo,
     ProfileButton,
@@ -37,8 +38,13 @@ export const Header = () => {
     return (
         <HeaderStyle>
             <Logo to="/">
-                <img src="/logo.svg" alt="Logo" height="70" width="70" />
-                BiteBox
+                <img
+                    src="/logo.svg"
+                    alt="Company-Logo"
+                    height="70"
+                    width="70"
+                />
+                <CompanyName>BiteBox</CompanyName>
             </Logo>
             <ButtonStyles>
                 {isAuthenticated ? (

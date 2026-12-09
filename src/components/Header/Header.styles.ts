@@ -37,3 +37,10 @@ export const ButtonStyles = styled(Box)(({ theme }) => ({
 export const ProfileButton = styled(IconButton)(({ theme }) => ({
     backgroundColor: theme.palette.background.default,
 }));
+
+export const CompanyName = styled('span')(({ theme }) => ({
+    display: 'none',
+    [theme.breakpoints.up('md')]: {
+        display: 'inline',
+    },
+}));

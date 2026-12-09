@@ -31,7 +31,9 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
 
     return (
         <OrderContainer>
-            <Typography variant="h3">My Orders</Typography>
+            <Typography variant="h3" component="h1" color="primary">
+                My Orders
+            </Typography>
 
             {orders.map((order) => (
                 <Accordion key={order.id}>

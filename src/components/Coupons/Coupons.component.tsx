@@ -15,7 +15,7 @@ import {
     CouponContainer,
     CouponContent,
     CouponHeader,
-    CouponMeta,
+    CouponRestaurant,
     CouponsPageHeader,
     DiscountChip,
     Page,
@@ -49,7 +49,9 @@ export const CouponsComponent = ({
     return (
         <Page>
             <CouponsPageHeader>
-                <Typography variant="h3">Manage Coupons</Typography>
+                <Typography variant="h3" component="h1" color="primary">
+                    Manage Coupons
+                </Typography>
                 <Box>
                     <Button
                         variant="contained"
@@ -93,9 +95,9 @@ export const CouponsComponent = ({
                                         {coupon.couponDescription}
                                     </CouponDescription>
 
-                                    <CouponMeta>
+                                    <CouponRestaurant>
                                         Restaurant: {restaurant?.name}
-                                    </CouponMeta>
+                                    </CouponRestaurant>
                                 </CouponContent>
 
                                 <CouponActions>
@@ -104,7 +106,10 @@ export const CouponsComponent = ({
                                         aria-label="Edit coupon"
                                         onClick={() => handleEditClick(coupon)}
                                     >
-                                        <EditIcon fontSize="small" />
+                                        <EditIcon
+                                            fontSize="small"
+                                            color="warning"
+                                        />
                                     </IconButton>
                                     <IconButton
                                         size="small"
@@ -113,7 +118,10 @@ export const CouponsComponent = ({
                                             setCouponToDelete(coupon)
                                         }
                                     >
-                                        <DeleteIcon fontSize="small" />
+                                        <DeleteIcon
+                                            fontSize="small"
+                                            color="error"
+                                        />
                                     </IconButton>
                                 </CouponActions>
                             </CouponCard>
