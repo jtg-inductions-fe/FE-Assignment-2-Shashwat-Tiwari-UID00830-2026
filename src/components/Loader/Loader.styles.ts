@@ -1,10 +1,7 @@
 import { Box, styled } from '@mui/material';
 
 export const PageLoaderContainer = styled(Box)(({ theme }) => ({
-    display: 'flex',
-    flex: 1,
-    minHeight: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
+    ...theme.mixins.flexCenter(),
+    minHeight: '80vh',
     padding: theme.spacing(3),
 }));
