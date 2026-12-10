@@ -1,1 +1,2 @@
-export { CouponsPage } from './Coupons.page';
+import { CouponsPage } from './Coupons.page';
+export default CouponsPage;

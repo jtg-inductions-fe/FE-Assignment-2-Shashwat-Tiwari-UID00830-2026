@@ -41,7 +41,7 @@ export const CartContents = () => {
         ? (cartTotal * appliedCoupon.percentDiscount) / 100
         : 0;
     const restaurantCoupons = coupons.filter(
-        (coupon) => coupon.id === restaurant?.id,
+        (coupon) => coupon.restaurantId === restaurant?.id,
     );
     const handleChangeQuantity = (itemId: string, change: -1 | 1) => {
         dispatch(changeQuantity({ itemId, change }));

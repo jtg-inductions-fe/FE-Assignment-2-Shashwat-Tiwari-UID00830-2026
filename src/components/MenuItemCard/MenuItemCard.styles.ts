@@ -36,7 +36,7 @@ export const Name = styled(Typography)(({ theme }) => ({
 }));
 
 export const Description = styled(Typography)(({ theme }) => ({
-    ...theme.mixins.lineClamp(2),
+    ...theme.mixins.lineClamp(3),
     color: theme.palette.text.secondary,
 }));
 

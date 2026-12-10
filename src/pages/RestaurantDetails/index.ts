@@ -1,1 +1,2 @@
-export { RestaurantDetailsPage } from './RestaurantDetails.page';
+import { RestaurantDetailsPage } from './RestaurantDetails.page';
+export default RestaurantDetailsPage;

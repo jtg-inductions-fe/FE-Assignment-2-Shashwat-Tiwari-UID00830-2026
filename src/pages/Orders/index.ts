@@ -1,1 +1,2 @@
-export { Orders } from './Orders.page';
+import { Orders } from './Orders.page';
+export default Orders;

@@ -20,16 +20,29 @@ const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
+        /**
+         * This reducer stores the user object in the state object.
+         * @param state - the state object
+         * @param action - the dispatched action from the components
+         */
         registerSuccess: (state, action: PayloadAction<User>) => {
             state.user = action.payload;
             saveToStorage('user', action.payload);
         },
+        /**
+         * This reducer stores the user object in the state object.
+         * @param state - the state object
+         * @param action - the dispatched action from the components
+         */
 
         loginSuccess: (state, action: PayloadAction<User>) => {
             state.user = action.payload;
             saveToStorage('user', action.payload);
         },
-
+        /**
+         * This function removes the user object from the state, mimicing the logout functionality
+         * @param state - the state object
+         */
         logout: (state) => {
             state.user = null;
             removeFromStorage('user');

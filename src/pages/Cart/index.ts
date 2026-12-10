@@ -1,1 +1,2 @@
-export { Cart } from './Cart.page';
+import { Cart } from './Cart.page';
+export default Cart;

@@ -1,1 +1,2 @@
-export { RegisterPage } from './Register.page';
+import { RegisterPage } from './Register.page';
+export default RegisterPage;

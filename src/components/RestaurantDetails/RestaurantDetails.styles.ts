@@ -78,7 +78,7 @@ export const ItemGrid = styled(Box)(({ theme }) => ({
         gridTemplateColumns: 'repeat(3,1fr)',
     },
     [theme.breakpoints.up('lg')]: {
-        gridTemplateColumns: 'repeat(4,1fr)',
+        gridTemplateColumns: 'repeat(5,1fr)',
     },
 }));
 
@@ -133,8 +133,8 @@ export const EditButtonText = styled('span')(({ theme }) => ({
 export const IconButtonContainer = styled(IconButton)(({ theme }) => ({
     backgroundColor: theme.palette.primary.main,
     color: theme.palette.primary.contrastText,
-    height: theme.typography.pxToRem(40),
-    width: theme.typography.pxToRem(40),
+    height: theme.typography.pxToRem(35),
+    width: theme.typography.pxToRem(35),
     borderRadius: theme.customShape.circularBorderRadius,
     '&:hover': {
         backgroundColor: theme.palette.primary.dark,

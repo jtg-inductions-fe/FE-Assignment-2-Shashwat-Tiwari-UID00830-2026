@@ -56,3 +56,5 @@ export type { RestaurantFormDialogProps } from './RestaurantFormDialog';
 
 export { EmptyState } from './EmptyState/EmptyState.component';
 export { ErrorBoundary } from './ErrorBoundary/ErrorBoundary.component';
+
+export { PageLoader } from './Loader';

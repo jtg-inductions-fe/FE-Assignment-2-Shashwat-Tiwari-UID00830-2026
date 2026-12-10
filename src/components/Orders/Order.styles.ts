@@ -2,7 +2,7 @@
  * This file contains all the styles for the orders component
  */
 
-import { AccordionDetails, Box, styled, Typography } from '@mui/material';
+import { AccordionDetails, Box, Chip, styled, Typography } from '@mui/material';
 
 export const OrderContainer = styled(Box)(({ theme }) => ({
     maxWidth: theme.typography.pxToRem(1500),
@@ -13,7 +13,7 @@ export const OrderContainer = styled(Box)(({ theme }) => ({
     gap: theme.spacing(5),
 }));
 
-export const StatusText = styled(Typography)<{ status: string }>(
+export const StatusText = styled(Chip)<{ status: string }>(
     ({ theme, status }) => ({
         color:
             status === 'Pending'

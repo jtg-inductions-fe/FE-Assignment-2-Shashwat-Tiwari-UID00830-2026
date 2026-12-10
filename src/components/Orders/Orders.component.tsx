@@ -24,7 +24,9 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
     if (orders.length === 0) {
         return (
             <OrderContainer>
-                <Typography variant="h3">My Orders</Typography>
+                <Typography variant="h3" component="h1" color="primary">
+                    My Orders
+                </Typography>
                 <EmptyState>You do not have any orders yet.</EmptyState>
             </OrderContainer>
         );
@@ -49,11 +51,10 @@ export const Orders = ({ orders, user }: OrderComponentProps) => {
                                     {order.restaurantName}
                                 </Typography>
                                 <StatusText
-                                    variant="body1"
+                                    label={order.status}
                                     status={order.status}
-                                >
-                                    {order.status}
-                                </StatusText>
+                                    variant="filled"
+                                />
                             </OrderDetailsContainer>
                             <Typography>Order: #{order.id}</Typography>
 

@@ -1,1 +1,2 @@
-export { DiscoverPage } from './Discover.page';
+import { DiscoverPage } from './Discover.page';
+export default DiscoverPage;
