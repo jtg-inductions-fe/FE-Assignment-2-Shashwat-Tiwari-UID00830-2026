@@ -19,14 +19,14 @@ import { ProtectedRoute } from '@/routes/ProtectedRoutes';
 import { PublicRoute } from '@/routes/PublicRoutes';
 import { RootState } from '@/state/store';
 
-const Cart = lazy(() => import('../pages/Cart'));
-const CouponsPage = lazy(() => import('../pages/Coupons'));
-const DiscoverPage = lazy(() => import('../pages/Discover'));
-const LoginPage = lazy(() => import('../pages/Login'));
-const NotFoundPage = lazy(() => import('../pages/NotFound'));
-const Orders = lazy(() => import('../pages/Orders'));
-const RegisterPage = lazy(() => import('../pages/Register'));
-const RestaurantDetailsPage = lazy(() => import('../pages/RestaurantDetails'));
+const Cart = lazy(() => import('@/pages/Cart'));
+const CouponsPage = lazy(() => import('@/pages/Coupons'));
+const DiscoverPage = lazy(() => import('@/pages/Discover'));
+const LoginPage = lazy(() => import('@/pages/Login'));
+const NotFoundPage = lazy(() => import('@/pages/NotFound'));
+const Orders = lazy(() => import('@/pages/Orders'));
+const RegisterPage = lazy(() => import('@/pages/Register'));
+const RestaurantDetailsPage = lazy(() => import('@/pages/RestaurantDetails'));
 
 export const AppRoutes = () => {
     const isAuthenticated = useSelector(

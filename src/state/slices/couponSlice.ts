@@ -17,16 +17,12 @@ const couponSlice = createSlice({
     reducers: {
         /**
          * This reducer adds the coupon object to the state object
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         addCoupons: (state, action: PayloadAction<Coupon>) => {
             state.Coupons.push(action.payload);
         },
         /**
          * This reducer finds an existing coupons in the state object and updates it
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         updateCoupons: (state, action: PayloadAction<Coupon>) => {
             const index = state.Coupons.findIndex(
@@ -38,8 +34,6 @@ const couponSlice = createSlice({
         },
         /**
          * This reducer finds the existing coupon object and deletes it
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         deleteCoupons: (state, action: PayloadAction<Coupon>) => {
             state.Coupons = state.Coupons.filter(

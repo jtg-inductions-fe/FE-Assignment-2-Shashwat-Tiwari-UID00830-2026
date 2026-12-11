@@ -14,8 +14,6 @@ export const DEFAULT_HOURS: StoreHours = {
 
 /**
  * This function takes input as a time string and creates a new date object to return the 12 hour formatted time
- * @param time - the inputted time in string format
- * @returns {object} - A date object contained the 12 hour formatted time
  */
 
 const formatTime = (time: string) => {
@@ -28,9 +26,7 @@ const formatTime = (time: string) => {
 };
 /**
  * This function converts the time into minutes
- * @param time
- * @returns The time in minutes
- * */
+ */
 export const toMinutes = (time: string) => {
     const [hours, minutes] = time.split(':').map(Number);
     return hours * 60 + minutes;
@@ -38,8 +34,6 @@ export const toMinutes = (time: string) => {
 
 /**
  * This function returns the open status of restaurant
- * @param hours - the store hours
- * @returns {boolean} - Returns true/false based on the current time
  */
 export const isOpen = (hours: StoreHours) => {
     const now = new Date();
@@ -51,9 +45,6 @@ export const isOpen = (hours: StoreHours) => {
 
 /**
  * Tells whether the restaurant is open right now or not.
- * @param hours - the opening and closing hours of the store
- * @param now - current time
- * @returns {object} an object which contains details about the opening of restaurant.
  */
 
 export const getOpenStatus = (hours: StoreHours) => {
@@ -68,8 +59,6 @@ export const getOpenStatus = (hours: StoreHours) => {
 
 /**
  * This function converts the Date into a user-readable date format.
- * @param date
- * @returns {Object} an object which contains the date in a readable format.
  */
 export const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-US', {

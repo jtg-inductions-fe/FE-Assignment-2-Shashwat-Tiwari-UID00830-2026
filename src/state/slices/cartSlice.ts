@@ -19,8 +19,6 @@ const cartSlice = createSlice({
     reducers: {
         /**
          * This reducer adds the cart object to the state
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         addItem: (
             state,
@@ -48,8 +46,6 @@ const cartSlice = createSlice({
         },
         /**
          * this reducer changes the quantity of the item after a checkout
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         changeQuantity: (
             state,
@@ -72,8 +68,6 @@ const cartSlice = createSlice({
         },
         /**
          * This reducer removes the item whose it is passed as an action
-         * @param state - the state object
-         * @param action - the action dispatched by the component
          */
         removeItem: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter(
@@ -83,16 +77,12 @@ const cartSlice = createSlice({
         },
         /**
          * This reducer clears the cart
-         * @returns initial state
          */
         clearCart: () => initialState,
     },
 });
 /**
  * Selects and populates all cart items belonging to the users
- *
- * @param {Object} state - The Redux state
- * @returns {CartItem[]} Array of cart items with all the item information
  */
 export const CartItems = createSelector(
     [
@@ -115,9 +105,6 @@ export const CartItems = createSelector(
 
 /**
  * Calculates the total number of individual items in the user's cart
- *
- * @param {Object} state - The Redux state
- * @returns {number} Sum of quantities of items in the cart
  */
 export const CartCount = createSelector([CartItems], (lines) =>
     lines.reduce((sum, { quantity }) => sum + quantity, 0),
@@ -126,8 +113,6 @@ export const CartCount = createSelector([CartItems], (lines) =>
 /**
  * Calculates the pre-fee subtotal price of all items in the user's cart.
  *
- * @param {Object} state - The Redux state
- * @returns {number} Total cost of all items before booking fees
  */
 export const subTotal = createSelector([CartItems], (lines) =>
     lines.reduce((sum, { item, quantity }) => sum + item.price * quantity, 0),
@@ -137,8 +122,6 @@ export const subTotal = createSelector([CartItems], (lines) =>
  * Calculates the booking fee based on the cart subtotal.
  * returns the max value between 1% or 20
  *
- * @param {Object} state - The Redux root state
- * @returns {number} The calculated booking fee
  */
 export const selectBookingFee = createSelector([subTotal], (subtotal) => {
     if (subtotal === 0) return 0;
@@ -148,8 +131,6 @@ export const selectBookingFee = createSelector([subTotal], (subtotal) => {
 /**
  * Calculates the final checkout total including the subtotal and booking fee
  *
- * @param {Object} state - The Redux state
- * @returns {number} Final payable amount
  */
 export const selectTotal = createSelector(
     [subTotal, selectBookingFee],

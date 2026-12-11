@@ -13,16 +13,12 @@ const menuSlice = createSlice({
     reducers: {
         /**
          * This reducer adds the menu object to the state object
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         addMenuItem: (state, action: PayloadAction<MenuItem>) => {
             state.items.push(action.payload);
         },
         /**
          * This reducer finds the menu object in the state and updates it if found
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         updateMenuItem: (state, action: PayloadAction<MenuItem>) => {
             const index = state.items.findIndex(
@@ -32,16 +28,12 @@ const menuSlice = createSlice({
         },
         /**
          * This reducer deletes the menu object whose id is passed in the payload
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         deleteMenuItem: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter((m) => m.id !== action.payload);
         },
         /**
          * This reducer deletes the menu items of the restaurant which gets deleted by the owner
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         deleteMenuItemsByRestaurant: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter(
@@ -50,8 +42,6 @@ const menuSlice = createSlice({
         },
         /**
          * This reducer finds the present menu item in the state and decreases its quantity
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         decreaseStock: (
             state,
@@ -64,8 +54,6 @@ const menuSlice = createSlice({
         },
         /**
          * This reducer finds the present menu item in the state and increases its quantity
-         * @param state - The state object
-         * @param action - the action object passed by a component
          */
         increaseStock: (
             state,
