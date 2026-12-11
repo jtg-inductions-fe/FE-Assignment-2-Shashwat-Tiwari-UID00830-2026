@@ -17,38 +17,38 @@ export const TimelineRow = styled(Box)(({ theme }) => ({
 }));
 
 export const CompletedIndicator = styled(Box)(({ theme }) => ({
-    height: theme.spacing(4),
-    width: theme.spacing(4),
+    height: theme.typography.pxToRem(16),
+    width: theme.typography.pxToRem(16),
     borderRadius: theme.customShape.circularBorderRadius,
     border: theme.borders.GreenBorder,
     backgroundColor: theme.palette.success.main,
 }));
 
 export const PendingIndicator = styled(Box)(({ theme }) => ({
-    height: theme.spacing(4),
-    width: theme.spacing(4),
+    height: theme.typography.pxToRem(16),
+    width: theme.typography.pxToRem(16),
     borderRadius: theme.customShape.circularBorderRadius,
     border: theme.borders.GreyBorder,
 }));
 
 export const RejectedIndicator = styled(Box)(({ theme }) => ({
-    width: theme.spacing(4),
-    height: theme.spacing(4),
+    width: theme.typography.pxToRem(16),
+    height: theme.typography.pxToRem(16),
     borderRadius: theme.customShape.circularBorderRadius,
     border: theme.borders.RedBorder,
     backgroundColor: theme.palette.error.main,
 }));
 
 export const CompletedConnector = styled(Box)(({ theme }) => ({
-    width: theme.spacing(0.5),
-    height: theme.spacing(10),
+    width: theme.typography.pxToRem(2),
+    height: theme.typography.pxToRem(40),
     marginLeft: theme.spacing(1.75),
     backgroundColor: theme.palette.success.main,
 }));
 
 export const PendingConnector = styled(Box)(({ theme }) => ({
-    width: theme.spacing(0.5),
-    height: theme.spacing(10),
+    width: theme.typography.pxToRem(2),
+    height: theme.typography.pxToRem(40),
     marginLeft: theme.spacing(1.75),
     backgroundColor: theme.palette.grey[400],
 }));

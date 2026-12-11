@@ -4,30 +4,32 @@
  */
 export const COLORS = {
     PRIMARY: {
-        MAIN: '#0c37a4',
-        LIGHT: '#567cde',
-        DARK: '#08215f',
+        MAIN: '#881337',
+        LIGHT: '#be123c',
+        DARK: '#4c0519',
         CONTRAST_TEXT: '#ffffff',
     },
     SECONDARY: {
-        MAIN: '#78716c',
-        LIGHT: '#a8a29e',
-        DARK: '#44403c',
+        MAIN: '#854d0e',
+        LIGHT: '#ca8a04',
+        DARK: '#422006',
         CONTRAST_TEXT: '#ffffff',
     },
     TEXT: {
-        PRIMARY: '#101725',
-        SECONDARY: '#5b6475',
-        DISABLED: '#9aa3b2',
+        PRIMARY: '#1c1917',
+        SECONDARY: '#57534e',
+        DISABLED: '#a8a29e',
     },
+    BACKGROUND: {
+        DEFAULT: '#ffffff',
+        PAPER: '#fdf8f6',
+    },
+
     SUCCESS: { MAIN: '#15803d', CONTRAST_TEXT: '#ffffff' },
     ERROR: { MAIN: '#b91c1c', CONTRAST_TEXT: '#ffffff' },
     WARNING: { MAIN: '#b45309', CONTRAST_TEXT: '#ffffff' },
     INFO: { MAIN: '#0369a1', CONTRAST_TEXT: '#ffffff' },
-    BACKGROUND: {
-        DEFAULT: '#f7f5f0',
-        PAPER: '#faf7f7',
-    },
+
     DIVIDER: '#a8aaaf',
 };
 /**

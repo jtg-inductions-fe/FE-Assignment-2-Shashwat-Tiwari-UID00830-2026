@@ -16,9 +16,15 @@ const orderSlice = createSlice({
     name: 'orders',
     initialState,
     reducers: {
+        /**
+         * This reducer adds the order object to the state object
+         */
         addOrder: (state, action: PayloadAction<Order>) => {
             state.items.unshift(action.payload);
         },
+        /**
+         * This reducer finds the order in the state and updates it
+         */
         updateOrderStatus: (
             state,
             action: PayloadAction<{ id: string; status: OrderStatus }>,

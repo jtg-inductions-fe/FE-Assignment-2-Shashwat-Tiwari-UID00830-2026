@@ -38,6 +38,9 @@ export const CardGrid = styled(Box)(({ theme }) => ({
     [theme.breakpoints.up('lg')]: {
         gridTemplateColumns: 'repeat(4,1fr)',
     },
+    [theme.breakpoints.up('xl')]: {
+        gridTemplateColumns: 'repeat(5,1fr)',
+    },
 }));
 
 export const PageHeader = styled(Box)(({ theme }) => ({

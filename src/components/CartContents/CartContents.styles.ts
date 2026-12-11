@@ -41,12 +41,12 @@ export const Line = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.background.paper,
 }));
 export const LineImage = styled('img')(({ theme }) => ({
-    width: theme.spacing(20),
-    height: theme.spacing(20),
+    width: theme.typography.pxToRem(80),
+    height: theme.typography.pxToRem(80),
     borderRadius: theme.customShape.borderRadius,
     [theme.breakpoints.up('md')]: {
-        width: theme.spacing(30),
-        height: theme.spacing(30),
+        width: theme.typography.pxToRem(120),
+        height: theme.typography.pxToRem(120),
     },
 }));
 export const LineDetails = styled(Box)(({ theme }) => ({

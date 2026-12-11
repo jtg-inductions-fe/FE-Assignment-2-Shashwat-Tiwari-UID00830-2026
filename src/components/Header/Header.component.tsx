@@ -18,6 +18,7 @@ import {
     Logo,
     ProfileButton,
 } from '@/components/Header/Header.styles';
+import { ORDERS_ROUTE } from '@/constant';
 import { logout } from '@/state/slices/authSlice';
 import { CartCount } from '@/state/slices/cartSlice';
 import { RootState } from '@/state/store';
@@ -91,7 +92,7 @@ export const Header = () => {
                             </MenuItem>
                             <MenuItem
                                 component={Link}
-                                to="/orders"
+                                to={ORDERS_ROUTE}
                                 onClick={() => setAnchorEl(null)}
                             >
                                 {role === 'Owner'

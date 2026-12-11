@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { Link } from 'react-router-dom';
 
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteIcon from '@mui/icons-material/Delete';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
     Accordion,
@@ -150,7 +150,7 @@ export const CartContentsComponent = ({
                                         aria-label={`Remove ${item.name}`}
                                         onClick={() => onRemoveItem(item.id)}
                                     >
-                                        <DeleteOutlineIcon color="warning" />
+                                        <DeleteIcon color="error" />
                                     </IconButton>
                                 </LineBottom>
 

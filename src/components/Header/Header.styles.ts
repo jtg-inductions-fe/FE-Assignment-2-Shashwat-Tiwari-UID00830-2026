@@ -36,6 +36,9 @@ export const ButtonStyles = styled(Box)(({ theme }) => ({
 
 export const ProfileButton = styled(IconButton)(({ theme }) => ({
     backgroundColor: theme.palette.background.default,
+    '&:hover': {
+        backgroundColor: theme.palette.secondary.light,
+    },
 }));
 
 export const CompanyName = styled('span')(({ theme }) => ({

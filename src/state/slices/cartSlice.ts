@@ -17,6 +17,9 @@ const cartSlice = createSlice({
     name: 'cart',
     initialState,
     reducers: {
+        /**
+         * This reducer adds the cart object to the state
+         */
         addItem: (
             state,
             action: PayloadAction<{
@@ -41,6 +44,9 @@ const cartSlice = createSlice({
                 state.items.push({ userId, itemId, quantity: 1 });
             }
         },
+        /**
+         * this reducer changes the quantity of the item after a checkout
+         */
         changeQuantity: (
             state,
             action: PayloadAction<{
@@ -60,16 +66,24 @@ const cartSlice = createSlice({
             }
             if (state.items.length === 0) state.restaurantId = null;
         },
+        /**
+         * This reducer removes the item whose it is passed as an action
+         */
         removeItem: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter(
                 (e) => e.itemId !== action.payload,
             );
             if (state.items.length === 0) state.restaurantId = null;
         },
+        /**
+         * This reducer clears the cart
+         */
         clearCart: () => initialState,
     },
 });
-
+/**
+ * Selects and populates all cart items belonging to the users
+ */
 export const CartItems = createSelector(
     [
         (state: RootState) => state.cart.items,
@@ -89,19 +103,35 @@ export const CartItems = createSelector(
     },
 );
 
+/**
+ * Calculates the total number of individual items in the user's cart
+ */
 export const CartCount = createSelector([CartItems], (lines) =>
     lines.reduce((sum, { quantity }) => sum + quantity, 0),
 );
 
+/**
+ * Calculates the pre-fee subtotal price of all items in the user's cart.
+ *
+ */
 export const subTotal = createSelector([CartItems], (lines) =>
     lines.reduce((sum, { item, quantity }) => sum + item.price * quantity, 0),
 );
 
+/**
+ * Calculates the booking fee based on the cart subtotal.
+ * returns the max value between 1% or 20
+ *
+ */
 export const selectBookingFee = createSelector([subTotal], (subtotal) => {
     if (subtotal === 0) return 0;
     return Math.max(20, subtotal * 0.01);
 });
 
+/**
+ * Calculates the final checkout total including the subtotal and booking fee
+ *
+ */
 export const selectTotal = createSelector(
     [subTotal, selectBookingFee],
     (subtotal, fee) => subtotal + fee,

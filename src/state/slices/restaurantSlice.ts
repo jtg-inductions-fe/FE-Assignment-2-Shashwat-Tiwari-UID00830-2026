@@ -18,15 +18,24 @@ const restaurantSlice = createSlice({
     name: 'restaurants',
     initialState,
     reducers: {
+        /**
+         * This reducer adds the restaurants object in the state object
+         */
         addRestaurant: (state, action: PayloadAction<Restaurant>) => {
             state.items.push(action.payload);
         },
+        /**
+         * This reducer finds an existing restaurant object in the state object and updates it if found
+         */
         updateRestaurant: (state, action: PayloadAction<Restaurant>) => {
             const index = state.items.findIndex(
                 (r) => r.id === action.payload.id,
             );
             if (index !== -1) state.items[index] = action.payload;
         },
+        /**
+         * This reducer deletes the restaurant which matches the payload id
+         */
         deleteRestaurant: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter((r) => r.id !== action.payload);
         },
